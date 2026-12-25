@@ -1,43 +1,64 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ata — itsatnorz · Native Windows Tools from Mars</title>
 <meta name="description" content="Ata builds small, stubborn native tools for Windows. C++20 / Win32. Currently shipping from Mars.">
 <link rel="icon" href="avatar.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;background:#0b1026;color:#eef1ff;line-height:1.65}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,Segoe UI,Tahoma,sans-serif;background:#0b1026;color:#eef1ff;line-height:1.7;overflow-x:hidden}
 a{color:#ffb25e;text-decoration:none}a:hover{text-decoration:underline}
-.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;background:url(hero.webp) center/cover}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,16,38,.15),rgba(11,16,38,.92))}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;image-rendering:pixelated}
+.hero{position:relative;z-index:1;min-height:92vh;display:flex;align-items:flex-end;background:url(hero.webp) center/cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,16,38,.12),rgba(11,16,38,.94))}
 .wrap{position:relative;z-index:1;max-width:980px;margin:auto;padding:48px 24px;width:100%}
-.avatar{width:128px;height:128px;border-radius:50%;border:4px solid #ffb25e;object-fit:cover}
+.avatar{width:128px;height:128px;border-radius:50%;border:4px solid #ffb25e;object-fit:cover;animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.fade{opacity:0;transform:translateY(24px);animation:up .9s ease forwards}.fade:nth-child(2){animation-delay:.15s}.fade:nth-child(3){animation-delay:.3s}
+@keyframes up{to{opacity:1;transform:none}}
 h1{font-size:clamp(44px,8vw,84px);margin:12px 0 4px;letter-spacing:-2px}
-.tag{font-size:clamp(18px,3vw,26px);color:#cfd6ff;max-width:720px}
+.tag{font-size:clamp(18px,3vw,26px);color:#cfd6ff;max-width:760px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
-.chip{border:1px solid #ffffff33;background:#ffffff14;padding:7px 14px;border-radius:999px;font-weight:600}
-.btn{display:inline-block;background:#ff7a2f;color:white;padding:13px 24px;border-radius:12px;font-weight:800;margin-right:10px}
+.chip{border:1px solid #ffffff33;background:#ffffff14;padding:7px 14px;border-radius:999px;font-weight:600;transition:.25s}.chip:hover{transform:translateY(-3px);background:#ff7a2f33}
+.btn{display:inline-block;background:#ff7a2f;color:white;padding:13px 24px;border-radius:12px;font-weight:800;margin-inline-end:10px;transition:.25s}.btn:hover{transform:translateY(-2px);text-decoration:none}
 .btn.ghost{background:transparent;border:1px solid #ffffff55;color:#fff}
-main{max-width:980px;margin:auto;padding:56px 24px}
+.lang{position:fixed;top:16px;inset-inline-end:16px;z-index:5;background:#141b3dcc;color:#fff;border:1px solid #ffffff44;border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer;backdrop-filter:blur(8px)}
+main{position:relative;z-index:1;max-width:980px;margin:auto;padding:56px 24px}
 h2{font-size:34px;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
-.card{background:#141b3d;border:1px solid #ffffff1f;border-radius:18px;padding:24px}
+.card{background:#141b3d;border:1px solid #ffffff1f;border-radius:18px;padding:24px;transition:.3s}.card:hover{transform:translateY(-5px);border-color:#ffb25e88}
 .card h3{margin:0 0 8px;font-size:22px}.status{color:#ffb25e;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
-footer{border-top:1px solid #ffffff1f;padding:28px 24px;text-align:center;color:#aab3dd}
+footer{position:relative;z-index:1;border-top:1px solid #ffffff1f;padding:28px 24px;text-align:center;color:#aab3dd}
 code{background:#ffffff18;padding:2px 7px;border-radius:6px}
+[hidden]{display:none!important}
 </style></head><body>
+<canvas id="stars"></canvas>
+<button class="lang" id="langBtn">فارسی 🇮🇷</button>
 <header class="hero"><div class="wrap">
-<img class="avatar" src="avatar.png" alt="Duck astronaut avatar">
-<h1>Ata</h1><p class="tag">I build small, stubborn <b>native tools for Windows</b>.<br>No Electron. No bloat. Currently shipping from Mars. 🦆</p>
+<img class="avatar fade" src="avatar.png" alt="Duck astronaut avatar">
+<h1 class="fade">Ata</h1>
+<p class="tag fade" data-en="I build small, stubborn native tools for Windows. No Electron. No bloat. Currently shipping from Mars. 🦆" data-fa="ابزارهای بومی، کوچک و سرسخت برای ویندوز می‌سازم. بدون Electron، بدون اضافات. فعلاً از مریخ منتشر می‌کنم. 🦆"></p>
 <div class="chips"><span class="chip">C++20</span><span class="chip">Win32</span><span class="chip">GDI+</span><span class="chip">PowerShell</span><span class="chip">NSIS</span><span class="chip">GitHub Actions</span></div>
-<a class="btn" href="https://github.com/itsatnorz">GitHub ↗</a><a class="btn ghost" href="#projects">Projects</a>
+<a class="btn" href="https://github.com/itsatnorz">GitHub ↗</a><a class="btn ghost" href="#projects" data-en="Projects" data-fa="پروژه‌ها"></a>
 </div></header>
 <main>
-<section id="projects"><h2>🚀 Projects</h2><div class="grid">
-<article class="card"><div class="status">In development</div><h3>Antigravity Quick Switcher</h3><p>Native C++20/Win32 account switcher and quota monitor for Google Antigravity IDE. Local-first, honest about session files, no token parsing.</p><p><code>C++20</code> <code>Win32</code> <code>GDI+</code></p></article>
-<article class="card"><div class="status">Not public yet</div><h3>SubHardener</h3><p>Persian subtitle hardcoding desktop application — burn Persian subtitles into video, cleanly and natively.</p><p><code>Desktop</code> <code>Persian / RTL</code></p></article>
+<section id="projects"><h2 data-en="🚀 Projects" data-fa="🚀 پروژه‌ها"></h2><div class="grid">
+<article class="card"><div class="status" data-en="In development" data-fa="در حال توسعه"></div><h3>Antigravity Quick Switcher</h3><p data-en="Native C++20/Win32 account switcher and quota monitor for Google Antigravity IDE. Local-first, honest about session files, no token parsing." data-fa="سوئیچر بومی اکانت و پایش سهمیه برای Google Antigravity IDE با C++20 و Win32. محلی‌محور، صادق درباره فایل‌های نشست، بدون خواندن توکن."></p><p><code>C++20</code> <code>Win32</code> <code>GDI+</code></p></article>
+<article class="card"><div class="status" data-en="Not public yet" data-fa="هنوز عمومی نشده"></div><h3>SubHardener</h3><p data-en="Persian subtitle hardcoding desktop application — burn Persian subtitles into video, cleanly and natively." data-fa="برنامه دسکتاپ چسباندن زیرنویس فارسی روی ویدیو؛ تمیز، بومی و درست‌حسابی."></p><p><code>Desktop</code> <code>Persian / RTL</code></p></article>
 </div></section>
-<section style="margin-top:56px"><h2>🛠️ How I work</h2><div class="grid">
-<div class="card"><h3>Native first</h3><p>Small binaries, real Win32, no runtime baggage. If it can be 2 MB, it should not be 200 MB.</p></div>
-<div class="card"><h3>Honest by default</h3><p>No fake stats, no “100% safe” claims. If a tool touches your files, the README says so.</p></div>
-<div class="card"><h3>Persian / RTL matters</h3><p>Software should work properly for Persian users — subtitles, text direction, and all.</p></div>
+<section style="margin-top:56px"><h2 data-en="🛠️ How I work" data-fa="🛠️ روش کارم"></h2><div class="grid">
+<div class="card"><h3 data-en="Native first" data-fa="اول بومی"></h3><p data-en="Small binaries, real Win32, no runtime baggage. If it can be 2 MB, it should not be 200 MB." data-fa="باینری کوچک، Win32 واقعی، بدون بار اضافی. اگه می‌شه ۲ مگابایت باشه، نباید ۲۰۰ مگابایت بشه."></p></div>
+<div class="card"><h3 data-en="Honest by default" data-fa="صادق، پیش‌فرض"></h3><p data-en="No fake stats, no “100% safe” claims. If a tool touches your files, the README says so." data-fa="بدون آمار ساختگی و ادعای «۱۰۰٪ امن». اگه ابزاری به فایل‌هات دست می‌زنه، README همون رو می‌گه."></p></div>
+<div class="card"><h3 data-en="Persian / RTL matters" data-fa="فارسی و راست‌به‌چپ مهمه"></h3><p data-en="Software should work properly for Persian users — subtitles, text direction, and all." data-fa="نرم‌افزار باید برای کاربر فارسی‌زبان درست کار کنه؛ زیرنویس، جهت متن و همه‌چیز."></p></div>
 </div></section>
-<section style="margin-top:56px"><h2>📡 Telemetry</h2><div class="card"><p><code>Origin: Mars</code><br><code>Status: building native Windows tools</code><br><code>Reviewer: one very strict duck 🦆</code></p></div></section>
-</main><footer>Built by Ata · <a href="https://github.com/itsatnorz">github.com/itsatnorz</a> · Shipping from Mars</footer>
-</body></html>
+<section style="margin-top:56px"><h2 data-en="📡 Telemetry" data-fa="📡 تله‌متری"></h2><div class="card"><p><code>Origin: Mars</code><br><code>Status: building native Windows tools</code><br><code>Reviewer: one very strict duck 🦆</code></p></div></section>
+</main>
+<footer><span data-en="Built by Ata" data-fa="ساخته عطا"></span> · <a href="https://github.com/itsatnorz">github.com/itsatnorz</a> · <span data-en="Shipping from Mars" data-fa="انتشار از مریخ"></span></footer>
+<script>
+let lang=localStorage.getItem('lang')||'en';
+function apply(){document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';
+document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[lang]);
+document.getElementById('langBtn').textContent=lang==='fa'?'English 🇺🇸':'فارسی 🇮🇷';localStorage.setItem('lang',lang)}
+document.getElementById('langBtn').onclick=()=>{lang=lang==='fa'?'en':'fa';apply()};apply();
+// pixel stars
+const c=document.getElementById('stars'),x=c.getContext('2d');let s=[];
+function size(){c.width=innerWidth/3;c.height=innerHeight/3;s=Array.from({length:140},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()<.12?2:1,p:Math.random()*6.28}))}
+size();addEventListener('resize',size);
+(function draw(t){x.clearRect(0,0,c.width,c.height);s.forEach(o=>{x.globalAlpha=.35+.65*Math.abs(Math.sin(t/900+o.p));x.fillStyle=o.r>1?'#ffb25e':'#ffffff';x.fillRect(o.x,o.y,o.r,o.r)});requestAnimationFrame(draw)})(0);
+</script></body></html>
