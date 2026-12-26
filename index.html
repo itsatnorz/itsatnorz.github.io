@@ -33,6 +33,11 @@ a{color:#ffb25e}.lang{float:right;background:#ffffff12;border:1px solid #ffffff3
 .lang:hover{transform:translateY(-2px);border-color:#ffb25e99;box-shadow:0 0 24px #ff7a2f33}
 a{transition:color .25s,text-shadow .25s}a:hover{text-shadow:0 0 18px #ffb25e88}
 @media(hover:none){.hero:hover,.card:hover,.avatar:hover,.chip:hover,.btn:hover{transform:none}}
+.telemetry{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;padding:16px 20px;font:600 14px monospace;color:#cfd6ff}
+.demo{padding:24px}.screen{background:#050816;border:1px solid #ffffff22;border-radius:18px;padding:34px 18px;text-align:center;overflow:hidden}
+.sub{font-size:clamp(20px,4vw,30px);font-weight:800;transition:.45s}.sub.bad{letter-spacing:.18em;color:#ff8f8f;transform:scaleX(-1)}
+.sub.good{color:#fff;text-shadow:0 2px 18px #000,0 0 24px #ffb25e55}
+.toggle{margin-top:16px;background:#ff7a2f;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding:26px}.top{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><canvas id="stars"></canvas><main>
@@ -42,10 +47,14 @@ a{transition:color .25s,text-shadow .25s}a:hover{text-shadow:0 0 18px #ffb25e88}
 <div class="top"><img class="avatar" src="avatar.webp" alt="Duck astronaut avatar"><h1>Ata</h1></div>
 <p class="lead" data-en="I build small, honest desktop tools. Persian RTL is first-class, not an afterthought. Currently shipping from Mars. 🪐" data-fa="ابزارهای دسکتاپ کوچک و صادق می‌سازم. فارسی و راست‌به‌چپ برایم درجه‌یک است، نه فکرِ بعدی. فعلاً از مریخ منتشر می‌کنم. 🪐"></p>
 <div class="chips"><span class="chip">C++20</span><span class="chip">Win32</span><span class="chip">Rust</span><span class="chip">Tauri</span><span class="chip">Persian RTL</span></div>
-<a class="btn" href="https://github.com/itsatnorz/SubHardener/releases/tag/v1.3.0" data-en="Download SubHardener" data-fa="دانلود SubHardener"></a>
+<a class="btn" id="downloadBtn" href="https://github.com/itsatnorz/SubHardener/releases/tag/v1.3.0" data-en="Download SubHardener" data-fa="دانلود SubHardener"></a>
 <a class="btn ghost" href="https://github.com/itsatnorz">GitHub ↗</a>
 </section>
 
+<section class="glass telemetry"><span>🛰️ <span data-en="Mars relay" data-fa="ایستگاه مریخ"></span></span><span>London <b id="londonClock">--:--</b></span><span>Tehran <b id="tehranClock">--:--</b></span><span>SubHardener v1.3.0</span><span>🦆 Duck Approved</span></section>
+<h2 data-en="Live subtitle demo" data-fa="نمایش زنده زیرنویس"></h2>
+<section class="glass demo"><div class="screen"><div class="sub bad" id="demoSub">سلام دنیا! زیرنویس فارسی درست است.</div></div>
+<button class="toggle" id="demoBtn" data-en="Fix it with SubHardener 🦆" data-fa="با SubHardener درستش کن 🦆"></button></section>
 <h2 data-en="Projects" data-fa="پروژه‌ها"></h2>
 <div class="grid">
 <article class="glass card"><img loading="lazy" src="subhardener.webp" alt="SubHardener"><div class="body">
@@ -69,6 +78,11 @@ a{transition:color .25s,text-shadow .25s}a:hover{text-shadow:0 0 18px #ffb25e88}
 let lang=localStorage.getItem('lang')||'en';
 function apply(){document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[lang]);document.getElementById('langBtn').textContent=lang==='fa'?'English':'فارسی';localStorage.setItem('lang',lang)}
 document.getElementById('langBtn').onclick=()=>{lang=lang==='fa'?'en':'fa';apply()};apply();
+const os=/Win/.test(navigator.platform)?'Windows':/Linux/.test(navigator.platform)?'Ubuntu':'';
+if(os)document.getElementById('downloadBtn').dataset.en='Download for '+os,document.getElementById('downloadBtn').dataset.fa='دانلود برای '+os,apply();
+function clocks(){const f=tz=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:tz}).format(new Date());londonClock.textContent=f('Europe/London');tehranClock.textContent=f('Asia/Tehran')}
+clocks();setInterval(clocks,30000);
+let fixed=false;demoBtn.onclick=()=>{fixed=!fixed;demoSub.className='sub '+(fixed?'good':'bad');demoBtn.textContent=fixed?(lang==='fa'?'دوباره خرابش کن':'Break it again'):(lang==='fa'?'با SubHardener درستش کن 🦆':'Fix it with SubHardener 🦆')};
 const c=document.getElementById('stars'),x=c.getContext('2d');let s=[],mx=0,my=0;addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*14;my=(e.clientY/innerHeight-.5)*10});
 function size(){c.width=innerWidth;c.height=innerHeight;s=Array.from({length:170},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.6+.3,p:Math.random()*6.28,v:Math.random()*.08+.02}))}
 size();addEventListener('resize',size);
