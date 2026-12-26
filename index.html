@@ -1,6 +1,6 @@
 <!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ata — itsatnorz · Native Windows Tools from Mars</title>
-<meta name="description" content="Ata builds small, stubborn native tools for Windows. C++20 / Win32. Currently shipping from Mars.">
+<title>Ata — itsatnorz · Small Desktop Tools from Mars</title>
+<meta name="description" content="Ata builds small, honest desktop tools. C++20, Win32, Rust and Tauri. Persian RTL first-class. Shipping from Mars with one strict duck reviewer.">
 <link rel="icon" href="avatar.png">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,Segoe UI,Tahoma,sans-serif;background:#0b1026;color:#eef1ff;line-height:1.7;overflow-x:hidden}
@@ -33,20 +33,24 @@ code{background:#ffffff18;padding:2px 7px;border-radius:6px}
 .feat{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:14px;padding:14px 16px}
 .dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 [hidden]{display:none!important}
+.hero:before{content:"🦆  MARS RELAY · DUCK APPROVED";position:absolute;z-index:1;top:22px;inset-inline-start:24px;color:#ffd28a;font:800 12px/1.4 monospace;letter-spacing:.18em;text-shadow:0 2px 18px #000}
+.avatar{box-shadow:0 0 0 10px #ff7a2f22,0 24px 70px #0009}
+.card,.showcase{backdrop-filter:blur(8px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <canvas id="stars"></canvas>
 <button class="lang" id="langBtn">فارسی 🇮🇷</button>
 <header class="hero"><div class="wrap">
 <img class="avatar fade" src="avatar.png" alt="Duck astronaut avatar">
 <h1 class="fade">Ata</h1>
-<p class="tag fade" data-en="I build small, stubborn native tools for Windows. No Electron. No bloat. Currently shipping from Mars. 🦆" data-fa="ابزارهای بومی، کوچک و سرسخت برای ویندوز می‌سازم. بدون Electron، بدون اضافات. فعلاً از مریخ منتشر می‌کنم. 🦆"></p>
-<div class="chips"><span class="chip">C++20</span><span class="chip">Win32</span><span class="chip">GDI+</span><span class="chip">PowerShell</span><span class="chip">NSIS</span><span class="chip">GitHub Actions</span></div>
+<p class="tag fade" data-en="I build small, honest desktop tools. No telemetry. No bloat. Currently shipping from Mars. 🦆" data-fa="ابزارهای دسکتاپ کوچک و صادق می‌سازم. بدون تله‌متری، بدون اضافات. فعلاً از مریخ منتشر می‌کنم. 🦆"></p>
+<div class="chips"><span class="chip">C++20</span><span class="chip">Win32</span><span class="chip">Rust</span><span class="chip">Tauri</span><span class="chip">Persian RTL</span><span class="chip">GitHub Actions</span></div>
 <a class="btn" href="https://github.com/itsatnorz">GitHub ↗</a><a class="btn ghost" href="#projects" data-en="Projects" data-fa="پروژه‌ها"></a>
 </div></header>
 <main>
 <section class="showcase" id="subhardener">
-<img src="subhardener-banner.gif" alt="SubHardener duck fixing Persian subtitles">
-<div class="status" data-en="⭐ Featured · v1.1.0 released" data-fa="⭐ پروژه ویژه · نسخه ۱.۱.۰ منتشر شد"></div>
+<img loading="lazy" src="subhardener-banner.gif" alt="SubHardener duck fixing Persian subtitles">
+<div class="status" data-en="⭐ Featured · v1.3.0 released · Windows + Ubuntu" data-fa="⭐ پروژه ویژه · نسخه ۱.۳.۰ منتشر شد · ویندوز و اوبونتو"></div>
 <h2>SubHardener 🦆</h2>
 <p class="sub" data-en="No broken letters. No reversed punctuation. No drama." data-fa="بدون حروف جدا، بدون نقطه برعکس، بدون دردسر."></p>
 <p data-en="Burn Persian subtitles into video, properly — connected letters, ZWNJ, mixed Persian/English, old Windows-1256 files, styled ASS, multi-audio MKV, a multi-file queue, faster encoding with GPU support and ETA, and a fullscreen live preview. Fully offline, FFmpeg and Vazirmatn bundled." data-fa="زیرنویس فارسی رو درست روی فیلم بچسبون؛ حروف وصل، نیم‌فاصله، جمله‌های ترکیبی فارسی و انگلیسی، فایل‌های قدیمی Windows-1256، استایل ASS، MKV چندصدا، صف چندفایلی، انکد سریع‌تر با پشتیبانی GPU و نمایش زمان باقی‌مانده، و پیش‌نمایش تمام‌صفحه زنده. کاملاً آفلاین، با FFmpeg و فونت وزیرمتن داخلی."></p>
@@ -55,25 +59,25 @@ code{background:#ffffff18;padding:2px 7px;border-radius:6px}
 <div class="feat" data-en="⛶ Fullscreen preview — tune size, color &amp; background live" data-fa="⛶ پیش‌نمایش تمام‌صفحه — اندازه، رنگ و پس‌زمینه زنده"></div>
 <div class="feat" data-en="🕰️ Rescues old subtitles — Windows-1256 &amp; UTF-16 auto-detected" data-fa="🕰️ نجات زیرنویس‌های قدیمی — تشخیص خودکار Windows-1256 و UTF-16"></div>
 <div class="feat" data-en="≡ Multi-file queue — batch convert with auto-matched subtitles" data-fa="≡ صف چندفایلی — تبدیل گروهی با پیدا کردن خودکار زیرنویس"></div>
-<div class="feat" data-en="⚡ Faster encoding — GPU in Full, ETA while you wait" data-fa="⚡ انکد سریع‌تر — GPU در نسخه کامل و نمایش زمان باقی‌مانده"></div>
-<div class="feat" data-en="🛡️ Offline &amp; private — your files never leave your PC" data-fa="🛡️ آفلاین و خصوصی — فایل‌هات از سیستمت بیرون نمی‌رن"></div>
+<div class="feat" data-en="⚡ CPU/GPU control — Eco Mode, explicit GPU, honest ETA" data-fa="⚡ کنترل CPU/GPU — حالت Eco، GPU صریح و ETA صادقانه"></div>
+<div class="feat" data-en="🦆 Duck Mode — zero-asset theme, real audit line" data-fa="🦆 حالت اردکی — تم بدون فایل اضافه، ممیزی واقعی"></div>
 </div>
 <div class="dl">
-<a class="btn" href="https://github.com/itsatnorz/SubHardener/releases/tag/v1.1.0" data-en="🪶 Download Lite (~25 MB)" data-fa="🪶 دانلود نسخه سبک (~۲۵ مگ)"></a>
-<a class="btn ghost" href="https://github.com/itsatnorz/SubHardener/releases/tag/v1.1.0" data-en="🐘 Download Full (~125 MB)" data-fa="🐘 دانلود نسخه کامل (~۱۲۵ مگ)"></a>
-<a class="btn ghost" href="https://github.com/itsatnorz/SubHardener">GitHub ↗</a>
+<a class="btn" href="https://github.com/itsatnorz/SubHardener/releases/tag/v1.3.0" data-en="🪶 Download Lite (~25 MB)" data-fa="🪶 دانلود نسخه سبک (~۲۵ مگ)"></a>
+<a class="btn ghost" href="https://github.com/itsatnorz/SubHardener/releases/tag/v1.3.0" data-en="🐘 Download Full (~125 MB)" data-fa="🐘 دانلود نسخه کامل (~۱۲۵ مگ)"></a>
+<a class="btn ghost" href="https://github.com/itsatnorz/SubHardener/releases/tag/v1.3.0" data-en="🐧 Ubuntu .deb / AppImage" data-fa="🐧 اوبونتو .deb / AppImage"></a><a class="btn ghost" href="https://github.com/itsatnorz/SubHardener">GitHub ↗</a>
 </div>
 </section>
 <section id="projects"><h2 data-en="🚀 Projects" data-fa="🚀 پروژه‌ها"></h2><div class="grid">
-<article class="card"><img src="antigravity.gif" alt="Antigravity Quick Switcher"><div class="status" data-en="In development" data-fa="در حال توسعه"></div><h3>Antigravity Quick Switcher</h3><p data-en="Native C++20/Win32 account switcher and quota monitor for Google Antigravity IDE. Local-first, honest about session files, no token parsing." data-fa="سوئیچر بومی اکانت و پایش سهمیه برای Google Antigravity IDE با C++20 و Win32. محلی‌محور، صادق درباره فایل‌های نشست، بدون خواندن توکن."></p><p><code>C++20</code> <code>Win32</code> <code>GDI+</code></p></article>
-<article class="card"><img src="subhardener.webp" alt="SubHardener"><div class="status" data-en="v1.1.0 released 🦆" data-fa="نسخه ۱.۱.۰ منتشر شد 🦆"></div><h3><a href="https://github.com/itsatnorz/SubHardener">SubHardener</a></h3><p data-en="Persian subtitle hardcoding desktop application — burn Persian subtitles into video, cleanly and natively." data-fa="برنامه دسکتاپ چسباندن زیرنویس فارسی روی ویدیو؛ تمیز، بومی و درست‌حسابی."></p><p><code>Desktop</code> <code>Persian / RTL</code></p></article>
+<article class="card"><img loading="lazy" src="antigravity.gif" alt="Antigravity Quick Switcher"><div class="status" data-en="In development" data-fa="در حال توسعه"></div><h3>Antigravity Quick Switcher</h3><p data-en="Native C++20/Win32 account switcher and quota monitor for Google Antigravity IDE. Local-first, honest about session files, no token parsing." data-fa="سوئیچر بومی اکانت و پایش سهمیه برای Google Antigravity IDE با C++20 و Win32. محلی‌محور، صادق درباره فایل‌های نشست، بدون خواندن توکن."></p><p><code>C++20</code> <code>Win32</code> <code>GDI+</code></p></article>
+<article class="card"><img loading="lazy" src="subhardener.webp" alt="SubHardener"><div class="status" data-en="v1.3.0 released 🦆" data-fa="نسخه ۱.۳.۰ منتشر شد 🦆"></div><h3><a href="https://github.com/itsatnorz/SubHardener">SubHardener</a></h3><p data-en="Persian subtitle hardcoding desktop application — burn Persian subtitles into video, cleanly and natively." data-fa="برنامه دسکتاپ چسباندن زیرنویس فارسی روی ویدیو؛ تمیز، بومی و درست‌حسابی."></p><p><code>Desktop</code> <code>Persian / RTL</code></p></article>
 </div></section>
 <section style="margin-top:56px"><h2 data-en="🛠️ How I work" data-fa="🛠️ روش کارم"></h2><div class="grid">
-<div class="card"><h3 data-en="Native first" data-fa="اول بومی"></h3><p data-en="Small binaries, real Win32, no runtime baggage. If it can be 2 MB, it should not be 200 MB." data-fa="باینری کوچک، Win32 واقعی، بدون بار اضافی. اگه می‌شه ۲ مگابایت باشه، نباید ۲۰۰ مگابایت بشه."></p></div>
+<div class="card"><h3 data-en="Small first" data-fa="اول کوچک"></h3><p data-en="Small binaries, native where it matters, no runtime baggage. If it can be 2 MB, it should not be 200 MB." data-fa="باینری کوچک، بومی هرجا مهم است، بدون بار اضافی. اگه می‌شه ۲ مگابایت باشه، نباید ۲۰۰ مگابایت بشه."></p></div>
 <div class="card"><h3 data-en="Honest by default" data-fa="صادق، پیش‌فرض"></h3><p data-en="No fake stats, no “100% safe” claims. If a tool touches your files, the README says so." data-fa="بدون آمار ساختگی و ادعای «۱۰۰٪ امن». اگه ابزاری به فایل‌هات دست می‌زنه، README همون رو می‌گه."></p></div>
 <div class="card"><h3 data-en="Persian / RTL matters" data-fa="فارسی و راست‌به‌چپ مهمه"></h3><p data-en="Software should work properly for Persian users — subtitles, text direction, and all." data-fa="نرم‌افزار باید برای کاربر فارسی‌زبان درست کار کنه؛ زیرنویس، جهت متن و همه‌چیز."></p></div>
 </div></section>
-<section style="margin-top:56px"><h2 data-en="📡 Telemetry" data-fa="📡 تله‌متری"></h2><div class="card"><p><code>Origin: Mars</code><br><code>Status: building native Windows tools</code><br><code>Reviewer: one very strict duck 🦆</code></p></div></section>
+<section style="margin-top:56px"><h2 data-en="📡 Telemetry" data-fa="📡 تله‌متری"></h2><div class="card"><p><code>Origin: Mars</code><br><code>Status: building small desktop tools</code><br><code>Reviewer: one very strict duck 🦆</code></p></div></section>
 </main>
 <footer><span data-en="Built by Ata" data-fa="ساخته عطا"></span> · <a href="https://github.com/itsatnorz">github.com/itsatnorz</a> · <span data-en="Shipping from Mars" data-fa="انتشار از مریخ"></span></footer>
 <script>
