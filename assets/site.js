@@ -554,33 +554,254 @@
     const glow = document.createElement("div");
     glow.className = "cursor-glow";
     glow.setAttribute("aria-hidden", "true");
+    const glowCore = document.createElement("div");
+    glowCore.className = "cursor-glow-core";
+    glow.appendChild(glowCore);
+
+    const trailDots = [0.24, 0.16, 0.105].map((ease, i) => {
+      const dot = document.createElement("div");
+      dot.className = "cursor-trail-dot";
+      dot.setAttribute("aria-hidden", "true");
+      document.body.appendChild(dot);
+      return { el: dot, x: -200, y: -200, ease, scale: 1 - i * 0.22, alpha: 0.78 - i * 0.2 };
+    });
+
+    const ring = document.createElement("div");
+    ring.className = "cursor-bounce-ring";
+    ring.setAttribute("aria-hidden", "true");
+    const ringInner = document.createElement("div");
+    ringInner.className = "cursor-bounce-ring-inner";
+    ring.appendChild(ringInner);
+
+    const duckGhost = document.createElement("div");
+    duckGhost.className = "cursor-duck-ghost";
+    duckGhost.setAttribute("aria-hidden", "true");
+    const duckGhostInner = document.createElement("div");
+    duckGhostInner.className = "cursor-duck-ghost-inner";
+    duckGhost.appendChild(duckGhostInner);
+
     document.body.appendChild(glow);
-    let gx = -200, gy = -200, tx = -200, ty = -200, glowRaf = 0, visible = false;
+    document.body.appendChild(ring);
+    document.body.appendChild(duckGhost);
+
+    const EDGE_MARGIN = 18;
+    const MIN_SPEED = 0.9; // px/ms into the wall
+    const MAX_SAMPLE_DT = 150; // ignore spikes after idle pause
+    const COOLDOWN_MS = 650;
+    const BOUNCE_MS = 540;
+
+    let vw = window.innerWidth;
+    let vh = window.innerHeight;
+    let gx = -200, gy = -200, tx = -200, ty = -200, glowRaf = 0;
+    let visible = false, pointerInside = false, bouncing = false, bounceEnabled = true;
+    let lastX = null, lastY = null, lastT = 0, lastBounceT = -Infinity;
+    let bounceTimer = 0, hideTimer = 0;
+
+    const motionMQ = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    if (motionMQ && motionMQ.addEventListener) {
+      motionMQ.addEventListener("change", (ev) => {
+        bounceEnabled = !ev.matches;
+        if (!bounceEnabled) clearBounceClasses();
+      });
+    }
+
+    window.addEventListener("resize", () => {
+      vw = window.innerWidth;
+      vh = window.innerHeight;
+    }, { passive: true });
+
+    function clearBounceClasses() {
+      bouncing = false;
+      glow.classList.remove("is-bouncing");
+      glow.removeAttribute("data-bounce-edge");
+      ring.classList.remove("is-rippling");
+      duckGhost.classList.remove("is-bouncing");
+      if (bounceTimer) {
+        clearTimeout(bounceTimer);
+        bounceTimer = 0;
+      }
+      if (!pointerInside && !visible) {
+        glow.style.opacity = "0";
+      }
+    }
+
+    function clamp(val, min, max) {
+      return val < min ? min : (val > max ? max : val);
+    }
+
+    function setOpacityAll(val) {
+      glow.style.opacity = val;
+      for (let i = 0; i < trailDots.length; i++) {
+        trailDots[i].el.style.opacity = val === "0" ? "0" : String(trailDots[i].alpha);
+      }
+    }
+
+    function triggerWallBounce(edge, x, y, speed) {
+      const now = performance.now();
+      if (!bounceEnabled || bouncing || (now - lastBounceT) < COOLDOWN_MS) return;
+      lastBounceT = now;
+      bouncing = true;
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = 0;
+      }
+
+      const boost = Math.min(1.38, Math.max(1.0, speed / 1.8));
+      const dist = Math.round(56 * boost);
+      const duckDist = Math.round(42 * boost);
+
+      let bx = 0, by = 0, sqx = 0.62, sqy = 1.28, stx = 1.16, sty = 0.88;
+      let dbx = 0, dby = 0, dsqx = 0.76, dsqy = 1.2, drot = 22;
+      let ix = clamp(x, 4, vw - 4);
+      let iy = clamp(y, 4, vh - 4);
+
+      if (edge === "left") {
+        bx = dist; dbx = duckDist; ix = 4; iy = clamp(y, 12, vh - 12); drot = 22;
+      } else if (edge === "right") {
+        bx = -dist; dbx = -duckDist; ix = vw - 4; iy = clamp(y, 12, vh - 12); drot = -22;
+      } else if (edge === "top") {
+        by = dist; dby = duckDist; ix = clamp(x, 12, vw - 12); iy = 4;
+        sqx = 1.28; sqy = 0.62; stx = 0.88; sty = 1.16; dsqx = 1.2; dsqy = 0.76; drot = -16;
+      } else {
+        by = -dist; dby = -duckDist; ix = clamp(x, 12, vw - 12); iy = vh - 4;
+        sqx = 1.28; sqy = 0.62; stx = 0.88; sty = 1.16; dsqx = 1.2; dsqy = 0.76; drot = 16;
+      }
+
+      // Kick the tracked halo/comet position slightly away from the wall
+      gx += bx * 0.55;
+      gy += by * 0.55;
+
+      glow.style.setProperty("--bx", `${bx}px`);
+      glow.style.setProperty("--by", `${by}px`);
+      glow.style.setProperty("--sqx", String(sqx));
+      glow.style.setProperty("--sqy", String(sqy));
+      glow.style.setProperty("--stx", String(stx));
+      glow.style.setProperty("--sty", String(sty));
+      glow.setAttribute("data-bounce-edge", edge);
+
+      ring.style.transform = `translate3d(${ix.toFixed(1)}px, ${iy.toFixed(1)}px, 0)`;
+
+      duckGhost.style.transform = `translate3d(${ix.toFixed(1)}px, ${iy.toFixed(1)}px, 0)`;
+      duckGhost.style.setProperty("--dbx", `${dbx}px`);
+      duckGhost.style.setProperty("--dby", `${dby}px`);
+      duckGhost.style.setProperty("--dsqx", String(dsqx));
+      duckGhost.style.setProperty("--dsqy", String(dsqy));
+      duckGhost.style.setProperty("--drot", `${drot}deg`);
+
+      glow.style.opacity = "1";
+      glow.classList.add("is-bouncing");
+      ring.classList.add("is-rippling");
+      duckGhost.classList.add("is-bouncing");
+
+      if (!glowRaf) glowRaf = window.requestAnimationFrame(stepGlow);
+      bounceTimer = window.setTimeout(() => {
+        clearBounceClasses();
+        if (!pointerInside) {
+          visible = false;
+          setOpacityAll("0");
+        }
+      }, BOUNCE_MS);
+    }
+
+    function detectEdgeHit(x, y, vx, vy, isExit) {
+      let bestEdge = null;
+      let bestSpeed = MIN_SPEED;
+      const hitLeft = isExit ? x <= EDGE_MARGIN * 2 : x <= EDGE_MARGIN;
+      const hitRight = isExit ? x >= vw - EDGE_MARGIN * 2 : x >= vw - EDGE_MARGIN;
+      const hitTop = isExit ? y <= EDGE_MARGIN * 2 : y <= EDGE_MARGIN;
+      const hitBottom = isExit ? y >= vh - EDGE_MARGIN * 2 : y >= vh - EDGE_MARGIN;
+
+      if (hitLeft && -vx >= bestSpeed) { bestEdge = "left"; bestSpeed = -vx; }
+      if (hitRight && vx >= bestSpeed) { bestEdge = "right"; bestSpeed = vx; }
+      if (hitTop && -vy >= bestSpeed) { bestEdge = "top"; bestSpeed = -vy; }
+      if (hitBottom && vy >= bestSpeed) { bestEdge = "bottom"; bestSpeed = vy; }
+      return bestEdge ? { edge: bestEdge, speed: bestSpeed } : null;
+    }
+
     function stepGlow() {
       gx += (tx - gx) * 0.24;
       gy += (ty - gy) * 0.24;
       glow.style.transform = `translate3d(${gx.toFixed(1)}px, ${gy.toFixed(1)}px, 0)`;
-      if (Math.abs(tx - gx) > 0.3 || Math.abs(ty - gy) > 0.3) {
+      let moving = Math.abs(tx - gx) > 0.3 || Math.abs(ty - gy) > 0.3;
+
+      for (let i = 0; i < trailDots.length; i++) {
+        const d = trailDots[i];
+        const prevX = i === 0 ? gx : trailDots[i - 1].x;
+        const prevY = i === 0 ? gy : trailDots[i - 1].y;
+        d.x += (prevX - d.x) * d.ease;
+        d.y += (prevY - d.y) * d.ease;
+        d.el.style.transform = `translate3d(${d.x.toFixed(1)}px, ${d.y.toFixed(1)}px, 0) scale(${d.scale})`;
+        if (Math.abs(prevX - d.x) > 0.35 || Math.abs(prevY - d.y) > 0.35) moving = true;
+      }
+
+      if (moving) {
         glowRaf = window.requestAnimationFrame(stepGlow);
       } else {
         glowRaf = 0;
       }
     }
-    document.addEventListener("pointermove", (e) => {
+
+    function handleMove(e, isExit) {
       if (e.pointerType && e.pointerType !== "mouse") return;
-      tx = e.clientX;
-      ty = e.clientY;
+      const now = performance.now();
+      const x = e.clientX;
+      const y = e.clientY;
+      pointerInside = !isExit;
+
+      if (lastX !== null) {
+        const dt = now - lastT;
+        if (dt > 0 && dt <= MAX_SAMPLE_DT) {
+          const vx = (x - lastX) / dt;
+          const vy = (y - lastY) / dt;
+          const hit = detectEdgeHit(x, y, vx, vy, isExit);
+          if (hit) triggerWallBounce(hit.edge, x, y, hit.speed);
+        }
+      }
+      lastX = x;
+      lastY = y;
+      lastT = now;
+
+      if (isExit) {
+        if (!bouncing) {
+          visible = false;
+          setOpacityAll("0");
+        }
+        return;
+      }
+
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = 0;
+      }
+      tx = x;
+      ty = y;
       if (!visible) {
         gx = tx;
         gy = ty;
+        for (let i = 0; i < trailDots.length; i++) {
+          trailDots[i].x = tx;
+          trailDots[i].y = ty;
+        }
         visible = true;
-        glow.style.opacity = "1";
+        setOpacityAll("1");
       }
       if (!glowRaf) glowRaf = window.requestAnimationFrame(stepGlow);
-    }, { passive: true });
-    document.addEventListener("pointerleave", () => {
-      visible = false;
-      glow.style.opacity = "0";
+    }
+
+    document.addEventListener("pointermove", (e) => handleMove(e, false), { passive: true });
+    document.addEventListener("pointerleave", (e) => {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      handleMove(e, true);
+      if (!bouncing) {
+        lastX = null;
+        lastY = null;
+      } else {
+        hideTimer = window.setTimeout(() => {
+          lastX = null;
+          lastY = null;
+          hideTimer = 0;
+        }, BOUNCE_MS);
+      }
     });
   }
 
