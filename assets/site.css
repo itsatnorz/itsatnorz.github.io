@@ -342,13 +342,13 @@ h1 {
 /* Telemetry strip */
 .telemetry {
   margin-top: 14px;
-  padding: 12px 18px;
+  padding: 11px 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 20px;
+  gap: 6px 14px;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-2);
 }
 
@@ -441,8 +441,17 @@ h1 {
   unicode-bidi: isolate;
 }
 
-.toy-reset {
+.toy-controls {
   margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.toy-badge,
+.toy-reset,
+.toy-mute {
   min-height: 28px;
   padding: 2px 9px;
   border-radius: 7px;
@@ -451,36 +460,71 @@ h1 {
   color: var(--text-3);
   font-family: var(--mono);
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  direction: ltr;
+  unicode-bidi: isolate;
   transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
 }
 
 [dir="rtl"] .toy-reset {
   font-family: var(--sans-fa);
+  direction: rtl;
 }
 
-.toy-reset:hover {
+.toy-badge.complete {
+  color: var(--ok);
+  border-color: rgba(59, 209, 143, 0.48);
+  background: var(--ok-soft);
+}
+
+.toy-badge:hover,
+.toy-reset:hover,
+.toy-mute:hover {
   color: var(--accent-hi);
   border-color: rgba(255, 139, 61, 0.45);
   background: rgba(255, 139, 61, 0.08);
+}
+
+.toy-mute[aria-pressed="true"] {
+  opacity: 0.6;
+}
+
+/* Telemetry boost pulse on coffee + rocket combo */
+@keyframes relayPulse {
+  0% { border-color: var(--border); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34); }
+  25% { border-color: var(--ok); box-shadow: 0 0 0 1px rgba(59, 209, 143, 0.4), 0 0 26px rgba(59, 209, 143, 0.28); }
+  60% { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(255, 139, 61, 0.45), 0 0 26px rgba(255, 139, 61, 0.24); }
+  100% { border-color: var(--border); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34); }
+}
+
+.telemetry.relay-boost {
+  animation: relayPulse 1.5s ease-out;
 }
 
 /* Draggable floating Mars/duck toys */
 .toy-dock {
   display: none;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 10px;
   margin-top: 12px;
-  padding: 8px 12px;
-  background: rgba(15, 21, 34, 0.65);
-  border: 1px dashed var(--border);
+  padding: 9px 12px;
+  background: rgba(15, 21, 34, 0.72);
+  border: 1px dashed var(--border-strong);
   border-radius: 12px;
+}
+
+.toy-dock.visible {
+  display: flex;
 }
 
 .toy-dock-label {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--text-3);
   margin-inline-end: auto;
 }
@@ -505,8 +549,8 @@ h1 {
   height: 54px;
   padding: 7px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 139, 61, 0.24);
-  background: rgba(15, 21, 34, 0.86);
+  border: 1px solid rgba(255, 139, 61, 0.26);
+  background: rgba(15, 21, 34, 0.9);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
   color: var(--accent-hi);
   display: inline-flex;
@@ -518,7 +562,7 @@ h1 {
   user-select: none;
   -webkit-user-select: none;
   will-change: transform;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .toy svg {
@@ -529,15 +573,29 @@ h1 {
 }
 
 .toy:hover {
-  border-color: rgba(255, 182, 107, 0.6);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 139, 61, 0.16);
+  border-color: rgba(255, 182, 107, 0.62);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 139, 61, 0.18);
 }
 
 .toy.dragging {
   cursor: grabbing;
   border-color: var(--accent);
-  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.62), 0 0 18px rgba(255, 139, 61, 0.22);
-  z-index: 10;
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.62), 0 0 18px rgba(255, 139, 61, 0.24);
+  z-index: 11;
+}
+
+.toy.combo-target {
+  border-color: var(--accent-hi);
+  box-shadow: 0 0 0 4px rgba(255, 139, 61, 0.28), 0 0 28px rgba(255, 139, 61, 0.42);
+}
+
+.toy.hint-pulse {
+  animation: toyHint 0.65s ease-in-out 2;
+}
+
+@keyframes toyHint {
+  0%, 100% { border-color: rgba(255, 139, 61, 0.26); }
+  50% { border-color: var(--accent-hi); box-shadow: 0 0 18px rgba(255, 139, 61, 0.45); }
 }
 
 .toy.docked {
@@ -552,22 +610,80 @@ h1 {
   box-shadow: none;
 }
 
+.toy .mars-flag {
+  opacity: 0;
+  transform: translateY(4px) scale(0.7);
+  transform-origin: 24px 13px;
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.toy.mars-claimed .mars-flag {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@keyframes duckBuzz {
+  0%, 100% { margin-left: 0; margin-top: 0; }
+  12% { margin-left: -3px; margin-top: -1px; }
+  25% { margin-left: 3px; margin-top: 1px; }
+  37% { margin-left: -2.5px; margin-top: 1.5px; }
+  50% { margin-left: 2.5px; margin-top: -1.5px; }
+  62% { margin-left: -3px; margin-top: 0.5px; }
+  75% { margin-left: 2px; margin-top: -1px; }
+  87% { margin-left: -1.5px; margin-top: 1px; }
+}
+
+.toy.buzzing {
+  animation: duckBuzz 0.16s linear infinite;
+  border-color: var(--accent);
+  box-shadow: 0 0 22px rgba(255, 139, 61, 0.5);
+}
+
+.toy-spark {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  pointer-events: none;
+  z-index: 14;
+  will-change: transform, opacity;
+}
+
+.toy-trail {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: var(--accent);
+  pointer-events: none;
+  z-index: 7;
+  transition: opacity 0.45s ease;
+}
+
 .toy-tip {
   position: fixed;
-  z-index: 12;
-  padding: 5px 10px;
+  z-index: 15;
+  max-width: min(88vw, 320px);
+  padding: 6px 11px;
   border-radius: 8px;
   background: #0d1320;
-  border: 1px solid rgba(255, 139, 61, 0.45);
+  border: 1px solid rgba(255, 139, 61, 0.5);
   color: var(--text);
   font-family: var(--mono);
   font-size: 11.5px;
-  white-space: nowrap;
+  line-height: 1.45;
+  text-align: center;
   pointer-events: none;
   opacity: 0;
   transform: translateY(4px);
   transition: opacity 0.18s ease, transform 0.18s ease;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+.toy-tip.combo {
+  border-color: var(--accent);
+  color: #fff6ed;
+  font-weight: 700;
 }
 
 [dir="rtl"] .toy-tip {
@@ -593,15 +709,17 @@ h1 {
   animation-delay: 0.9s;
 }
 
-@media (max-width: 1119px) {
-  .toy-dock {
-    display: flex;
+@media (max-width: 760px) {
+  .toy-controls {
+    margin-inline-start: 0;
+    width: 100%;
   }
 }
 
-@media (max-width: 760px) {
-  .toy-reset {
-    margin-inline-start: 0;
+@media (max-width: 520px) {
+  .toy-dock-label {
+    flex-basis: 100%;
+    margin-inline-end: 0;
   }
 }
 

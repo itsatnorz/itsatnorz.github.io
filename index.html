@@ -54,11 +54,15 @@
         <span>SubHardener <b>v1.3.0</b></span>
         <span>AQS <b>v1.0.0</b></span>
         <span>🦆 Duck Approved</span>
-        <button class="toy-reset" id="resetToysBtn" type="button" data-en="Reset toys" data-fa="چیدمان مجدد">Reset toys</button>
+        <span class="toy-controls">
+          <button class="toy-badge" id="comboBadge" type="button" title="Drag toys onto each other to combine">🦆 0/4</button>
+          <button class="toy-mute" id="muteToysBtn" type="button" aria-label="Toggle quack sound" aria-pressed="false">🔊</button>
+          <button class="toy-reset" id="resetToysBtn" type="button" data-en="Reset toys" data-fa="چیدمان مجدد">Reset toys</button>
+        </span>
       </section>
 
       <div class="toy-dock" id="toyDock" aria-label="Draggable desk toys">
-        <span class="toy-dock-label" data-en="Drag or tap →" data-fa="بکش یا لمس کن ←">Drag or tap →</span>
+        <span class="toy-dock-label" data-en="Drag onto each other →" data-fa="روی هم بکش و ترکیب کن ←">Drag onto each other →</span>
       </div>
 
       <div class="section-head">
@@ -187,7 +191,7 @@
   </div>
   <div class="toy-layer" id="toyLayer" aria-label="Interactive Mars desk objects">
     <button class="toy" type="button" data-toy="duck" aria-label="Astronaut duck"
-            data-tip-en="quack · 14m delay" data-tip-fa="کواک · ۱۴ دقیقه تاخیر مریخ">
+            data-tip-en="quack · 14m delay" data-tip-fa="کواک · ۱۴ دقیقه تأخیر مریخ">
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <line x1="24" y1="6" x2="24" y2="11" stroke="#ff8b3d"/>
         <circle cx="24" cy="5" r="2" fill="#ff8b3d" stroke="none"/>
@@ -201,7 +205,7 @@
       </svg>
     </button>
 
-    <button class="toy" type="button" data-toy="probe" aria-label="Mini Mars probe"
+    <button class="toy" type="button" data-toy="rocket" aria-label="Mars rocket"
             data-tip-en="orbit steady · no telemetry" data-tip-fa="مدار ثابت · بدون تله‌متری">
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M24 8c5.5 5 8 11.5 8 18.5v4.5H16v-4.5C16 19.5 18.5 13 24 8z" fill="#0d1320" stroke="#dce4f5"/>
@@ -214,7 +218,7 @@
       </svg>
     </button>
 
-    <button class="toy" type="button" data-toy="mug" aria-label="Space coffee mug"
+    <button class="toy" type="button" data-toy="coffee" aria-label="Space coffee mug"
             data-tip-en="coffee > latency" data-tip-fa="مشکل اصلی قهوه‌ست">
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path class="steam" d="M18 15c0-2.2 2-2.8 2-5" stroke="#ffb66b"/>
@@ -223,6 +227,21 @@
         <path d="M32 22h3a4 4 0 0 1 0 8h-3" stroke="#dce4f5"/>
         <line x1="12.5" y1="27" x2="31.5" y2="27" stroke="#ff8b3d" stroke-width="2"/>
         <line x1="11" y1="19" x2="33" y2="19" stroke="#ffb66b"/>
+      </svg>
+    </button>
+
+    <button class="toy" type="button" data-toy="mars" aria-label="Mini Mars planet"
+            data-tip-en="mars · awaiting quack" data-tip-fa="مریخ · منتظر کواک">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g class="mars-flag">
+          <line x1="24" y1="14" x2="24" y2="4" stroke="#dce4f5" stroke-width="1.6"/>
+          <path d="M24 4.5l9 2.8-9 2.8z" fill="#ff8b3d" stroke="#ffb66b" stroke-width="1"/>
+        </g>
+        <ellipse cx="24" cy="27" rx="18" ry="5.5" transform="rotate(-14 24 27)" stroke="#ffb66b" stroke-opacity="0.65" stroke-width="1.4"/>
+        <circle cx="24" cy="26" r="11.5" fill="#1b1212" stroke="#ff8b3d" stroke-width="1.8"/>
+        <circle cx="19.5" cy="22.5" r="2.1" stroke="#ffb66b" stroke-width="1.2"/>
+        <circle cx="28" cy="29.5" r="1.5" stroke="#ff8b3d" stroke-width="1.2"/>
+        <circle cx="26.5" cy="21" r="1" fill="#ffb66b" stroke="none"/>
       </svg>
     </button>
   </div>
