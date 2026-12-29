@@ -16,6 +16,7 @@
   <meta name="twitter:title" content="SubHardener v1.3.0 — Persian subtitles, burned in properly 🦆">
   <meta name="twitter:description" content="Offline desktop app for Windows and Ubuntu. Built with Rust, Tauri 2, and TypeScript.">
   <meta name="twitter:image" content="https://itsatnorz.github.io/assets/subhardener-preview.webp">
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
@@ -56,19 +57,6 @@
         </div>
       </section>
 
-      <section class="panel toy-strip" aria-label="Interactive Mars desk controls">
-        <span><span class="dot-live" aria-hidden="true"></span><span data-en="Mars Duck Lab" data-fa="آزمایشگاه اردک مریخی">Mars Duck Lab</span></span>
-        <span class="toy-controls">
-          <button class="toy-badge" id="comboBadge" type="button" title="Drag toys onto each other to combine">🦆 0/5</button>
-          <button class="toy-mute" id="muteToysBtn" type="button" aria-label="Toggle quack sound" aria-pressed="false">🔊</button>
-          <button class="toy-reset" id="resetToysBtn" type="button" data-en="Reset toys" data-fa="چیدمان مجدد">Reset toys</button>
-        </span>
-      </section>
-
-      <div class="toy-dock" id="toyDock" aria-label="Draggable desk toys">
-        <span class="toy-dock-label" data-en="Drag onto each other →" data-fa="روی هم بکش و ترکیب کن ←">Drag onto each other →</span>
-      </div>
-
       <div class="section-head">
         <h2 class="section-title"><span class="sec-num">01</span><span data-en="Real screenshots" data-fa="اسکرین‌شات‌های واقعی">Real screenshots</span></h2>
         <span class="section-sub" data-en="Click any image to enlarge · from SubHardener repo docs" data-fa="برای بزرگ‌نمایی کلیک کنید · از مستندات مخزن SubHardener">Click any image to enlarge · from SubHardener repo docs</span>
@@ -104,7 +92,7 @@
         </div>
         <div class="feature-item">
           <h3 data-en="Eco Mode &amp; Duck Mode" data-fa="Eco Mode و Duck Mode">Eco Mode &amp; Duck Mode</h3>
-          <p data-en="Opt-in Eco Mode caps threads and lowers FFmpeg priority on Windows. Duck Mode toggles a subtle accent theme with Ctrl+Shift+D." data-fa="حالت Eco مصرف CPU را محدود و اولویت FFmpeg را کم می‌کند. Duck Mode تم اردکی ظریف را با Ctrl+Shift+D فعال می‌کند.">Opt-in Eco Mode caps threads and lowers FFmpeg priority on Windows. Duck Mode toggles a subtle accent theme with Ctrl+Shift+D.</p>
+          <p data-en="Opt-in Eco Mode caps threads and lowers FFmpeg priority on Windows. Duck Mode toggles a subtle accent theme with Ctrl+Shift+D." data-fa="حالت Eco مصرف CPU را محدود و اولویت FFmpeg را کم می‌کند. Duck&nbsp;Mode تم اردکی ظریف را با Ctrl+Shift+D فعال می‌کند.">Opt-in Eco Mode caps threads and lowers FFmpeg priority on Windows. Duck Mode toggles a subtle accent theme with Ctrl+Shift+D.</p>
         </div>
         <div class="feature-item">
           <h3 data-en="GPU / CPU Control &amp; ETA" data-fa="کنترل GPU / CPU و زمان تخمینی (ETA)">GPU / CPU Control &amp; ETA</h3>
@@ -197,7 +185,6 @@
       </div>
     </footer>
   </div>
-  <div class="toy-layer" id="toyLayer" aria-label="Interactive Mars desk objects"></div>
   <script src="../assets/site.js"></script>
 </body>
 </html>

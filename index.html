@@ -16,6 +16,7 @@
   <meta name="twitter:title" content="Ata — Small, honest desktop tools from Mars">
   <meta name="twitter:description" content="SubHardener v1.3.0 &amp; Antigravity Quick Switcher v1.0.0. Offline-first desktop tools with Persian RTL.">
   <meta name="twitter:image" content="https://itsatnorz.github.io/hero.webp">
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -31,19 +32,127 @@
 
     <main>
       <section class="panel hero riveted">
-        <div class="hero-grid">
-          <img class="avatar" src="avatar.webp" alt="Duck astronaut standing on Mars" width="88" height="88">
-          <div>
-            <span class="hero-kicker" data-en="SHIPPING FROM MARS · DUCK APPROVED" data-fa="ارسال از ایستگاه مریخ · تأیید شده توسط اردک">SHIPPING FROM MARS · DUCK APPROVED</span>
-            <h1>Ata</h1>
+        <div class="hero-split">
+          <div class="hero-copy">
+            <div class="hero-grid">
+              <img class="avatar" src="avatar.webp" alt="Duck astronaut standing on Mars" width="88" height="88">
+              <div>
+                <span class="hero-kicker" data-en="SHIPPING FROM MARS · DUCK APPROVED" data-fa="ارسال از ایستگاه مریخ · تأیید شده توسط اردک">SHIPPING FROM MARS · DUCK APPROVED</span>
+                <h1>Ata</h1>
+              </div>
+            </div>
+            <p class="lead"
+               data-en="I build small, honest desktop tools. Persian RTL is first-class, not an afterthought. Currently shipping from Mars. 🪐"
+               data-fa="ابزارهای دسکتاپ کوچک و روراست می‌سازم. فارسی و راست‌به‌چپ از اول جزء اصلی کار است، نه وصله آخر. فعلاً از مریخ منتشر می‌کنم. 🪐">I build small, honest desktop tools. Persian RTL is first-class, not an afterthought. Currently shipping from Mars. 🪐</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#projects" data-en="Download projects" data-fa="دانلود پروژه‌ها">Download projects</a>
+              <a class="btn btn-secondary" href="https://github.com/itsatnorz">GitHub ↗</a>
+            </div>
           </div>
-        </div>
-        <p class="lead"
-           data-en="I build small, honest desktop tools. Persian RTL is first-class, not an afterthought. Currently shipping from Mars. 🪐"
-           data-fa="ابزارهای دسکتاپ کوچک و روراست می‌سازم. فارسی و راست‌چین از اول جزء اصلی کار است، نه وصله آخر. فعلاً از مریخ منتشر می‌کنم. 🪐">I build small, honest desktop tools. Persian RTL is first-class, not an afterthought. Currently shipping from Mars. 🪐</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#projects" data-en="Download projects" data-fa="دانلود پروژه‌ها">Download projects</a>
-          <a class="btn btn-secondary" href="https://github.com/itsatnorz">GitHub ↗</a>
+
+          <div class="orbit-stage" id="orbitStage" aria-label="Interactive Mars orbit display">
+            <div class="orbit-hud">
+              <span class="orbit-hud-left"><span class="dot-live" aria-hidden="true"></span>ORBITAL VIEW · SOL 402</span>
+              <span class="orbit-hud-right" id="orbitHint" data-en="Click duck or rocket" data-fa="کلیک: اردک یا موشک">Click duck or rocket</span>
+            </div>
+            <div class="orbit-tip" id="orbitTip" role="status" aria-live="polite"></div>
+            <svg class="orbit-svg" viewBox="0 0 320 226" fill="none" role="img" aria-label="Mars with orbiting astronaut duck and rocket">
+              <defs>
+                <radialGradient id="stageMarsGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#ffaa66"/>
+                  <stop offset="44%" stop-color="#e35b2c"/>
+                  <stop offset="84%" stop-color="#982b14"/>
+                  <stop offset="100%" stop-color="#521409"/>
+                </radialGradient>
+                <radialGradient id="stageMarsHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="60%" stop-color="#ff8b3d" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#ff8b3d" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="stageRocketHull" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="60%" stop-color="#dce4f2"/>
+                  <stop offset="100%" stop-color="#94a3bf"/>
+                </linearGradient>
+                <radialGradient id="stageGlass" cx="35%" cy="28%" r="65%">
+                  <stop offset="0%" stop-color="#d8f3ff" stop-opacity="0.52"/>
+                  <stop offset="60%" stop-color="#7cd4ff" stop-opacity="0.16"/>
+                  <stop offset="100%" stop-color="#38a6e8" stop-opacity="0.34"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Tiny viewport stars -->
+              <circle cx="34" cy="30" r="1.1" fill="#dce6ff" opacity="0.65"/>
+              <circle cx="88" cy="18" r="1.0" fill="#ffb66b" opacity="0.6"/>
+              <circle cx="242" cy="24" r="1.3" fill="#dce6ff" opacity="0.72"/>
+              <circle cx="288" cy="48" r="1.0" fill="#ffb66b" opacity="0.55"/>
+              <circle cx="24" cy="188" r="1.2" fill="#dce6ff" opacity="0.5"/>
+              <circle cx="294" cy="182" r="1.1" fill="#dce6ff" opacity="0.6"/>
+              <circle cx="52" cy="112" r="0.9" fill="#ffb66b" opacity="0.45"/>
+              <circle cx="268" cy="118" r="0.9" fill="#dce6ff" opacity="0.48"/>
+
+              <!-- Dotted orbital ellipses -->
+              <ellipse cx="160" cy="136" rx="126" ry="44" transform="rotate(-10 160 136)" stroke="#7f93b8" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="3 5"/>
+              <ellipse cx="160" cy="136" rx="94" ry="30" transform="rotate(8 160 136)" stroke="#ff8b3d" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="3 4"/>
+
+              <!-- Back half placeholder; planet sits centered -->
+              <circle cx="160" cy="138" r="68" fill="url(#stageMarsHalo)"/>
+
+              <!-- Hidden Mars flag on north pole -->
+              <g class="stage-flag" id="orbitFlag" transform="translate(160, 92)">
+                <line x1="0" y1="6" x2="0" y2="-20" stroke="#f0f4ff" stroke-width="2" stroke-linecap="round"/>
+                <path d="M0 -19l15 4.6L0 -9.5z" fill="#ff8b3d" stroke="#ffd6ab" stroke-width="1" stroke-linejoin="round"/>
+                <circle cx="0" cy="-21" r="1.6" fill="#ffb66b"/>
+              </g>
+
+              <!-- Planet Mars -->
+              <circle cx="160" cy="138" r="46" fill="url(#stageMarsGrad)" stroke="#ff9f5e" stroke-opacity="0.52" stroke-width="1.2"/>
+              <path d="M122 128c18 8 44 9 76-4" stroke="#b53b1b" stroke-width="4" opacity="0.44" stroke-linecap="round"/>
+              <path d="M128 156c20 6 40 4 60-6" stroke="#7d2310" stroke-width="3.6" opacity="0.42" stroke-linecap="round"/>
+              <circle cx="142" cy="126" r="7.5" fill="#c74721" opacity="0.72"/>
+              <circle cx="143.5" cy="127" r="4.8" fill="#8f2912" opacity="0.52"/>
+              <circle cx="177" cy="152" r="6.2" fill="#a83416" opacity="0.64"/>
+              <circle cx="172" cy="118" r="3.6" fill="#ffc285" opacity="0.42"/>
+              <circle cx="136" cy="154" r="3.1" fill="#82220e" opacity="0.5"/>
+
+              <!-- Clickable Rocket -->
+              <g class="orbit-actor" id="orbitRocket" role="button" tabindex="0" aria-label="Rocket: click to land or launch">
+                <g class="orbit-rocket-flame">
+                  <path d="M-5 13c1 7 3.2 10.5 5 13 1.8-2.5 4-6 5-13z" fill="#ff6b1a"/>
+                  <path d="M-2.8 13c0.6 4.5 1.9 6.8 2.8 8.6 0.9-1.8 2.2-4.1 2.8-8.6z" fill="#ffd15c"/>
+                </g>
+                <path d="M-7 4l-6 7.5 2.4 2.5 5.6-3z" fill="#ff6e2a" stroke="#ffb66b" stroke-width="0.7"/>
+                <path d="M7 4l6 7.5-2.4 2.5-5.6-3z" fill="#ff6e2a" stroke="#ffb66b" stroke-width="0.7"/>
+                <path d="M0 -18c6 6.2 8 13.5 8 22v6.5c0 1.4-1 2.5-2.4 2.5H-5.6C-7 13-8 11.9-8 10.5V4C-8-4.5-6-11.8 0-18z" fill="url(#stageRocketHull)" stroke="#f0f4ff" stroke-width="0.9"/>
+                <path d="M0 -18c-3 3.2-5 6.4-6.2 10H6.2C5-11.6 3-14.8 0-18z" fill="#ff6a26"/>
+                <circle cx="0" cy="-2" r="3.9" fill="#3a4966" stroke="#cfd8ea" stroke-width="0.9"/>
+                <circle cx="0" cy="-2" r="2.7" fill="#4cc3ff"/>
+                <rect x="-4.5" y="11" width="9" height="2.8" rx="1" fill="#2d384f"/>
+              </g>
+
+              <!-- Clickable Astronaut Duck -->
+              <g class="orbit-actor" id="orbitDuck" role="button" tabindex="0" aria-label="Astronaut duck: click to plant flag and quack">
+                <line x1="0" y1="-21" x2="0" y2="-16" stroke="#ffb66b" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="0" cy="-22" r="2" fill="#ff7b29"/>
+                <path d="M-6 14c-2.8 0-4.4 1.3-3.8 2.6 0.4 0.9 3 1 5 0.1L-3.5 14z" fill="#ff8b3d"/>
+                <path d="M6 14c2.8 0 4.4 1.3 3.8 2.6-0.4 0.9-3 1-5 0.1L3.5 14z" fill="#ff8b3d"/>
+                <g class="orbit-wing-l"><path d="M-9 2c-4.2 0.5-6.8 3.2-5.8 6 0.7 2.2 4.2 2.2 6.8 0.3" fill="#eef3fc" stroke="#b9c7df" stroke-width="1"/></g>
+                <g class="orbit-wing-r"><path d="M9 2c4.2 0.5 6.8 3.2 5.8 6-0.7 2.2-4.2 2.2-6.8 0.3" fill="#eef3fc" stroke="#b9c7df" stroke-width="1"/></g>
+                <ellipse cx="0" cy="6.5" rx="10.2" ry="8.8" fill="#f7f9ff" stroke="#c3d0e6" stroke-width="1.1"/>
+                <rect x="-4" y="4" width="8" height="5" rx="1.8" fill="#182235" stroke="#ff8b3d" stroke-width="0.9"/>
+                <circle cx="-1.6" cy="6.5" r="1" fill="#3bd18f"/>
+                <circle cx="0" cy="-7" r="7.8" fill="#ffffff" stroke="#d2dceb" stroke-width="1"/>
+                <circle cx="-2.8" cy="-8.5" r="1.4" fill="#141c2d"/>
+                <circle cx="2.8" cy="-8.5" r="1.4" fill="#141c2d"/>
+                <ellipse cx="0" cy="-4.8" rx="3.5" ry="2" fill="#ff8b3d"/>
+                <circle cx="0" cy="-7" r="11.2" fill="url(#stageGlass)" stroke="#9edbff" stroke-width="1.3"/>
+                <path d="M-7.5 -10.5a8.5 8.5 0 0 1 6.2-5.2" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+                <rect x="-8.5" y="0" width="17" height="3.2" rx="1.6" fill="#ff8b3d" stroke="#ffd2a6" stroke-width="0.7"/>
+              </g>
+
+              <!-- Tiny dust puff group for landings -->
+              <g id="orbitPuff"></g>
+            </svg>
+          </div>
         </div>
       </section>
 
@@ -53,17 +162,8 @@
         <span><span data-en="Tehran" data-fa="تهران">Tehran</span> <b id="tehranClock">--:--</b></span>
         <span>SubHardener <b>v1.3.0</b></span>
         <span>AQS <b>v1.0.0</b></span>
-        <span>🦆 Duck Approved</span>
-        <span class="toy-controls">
-          <button class="toy-badge" id="comboBadge" type="button" title="Drag toys onto each other to combine">🦆 0/5</button>
-          <button class="toy-mute" id="muteToysBtn" type="button" aria-label="Toggle quack sound" aria-pressed="false">🔊</button>
-          <button class="toy-reset" id="resetToysBtn" type="button" data-en="Reset toys" data-fa="چیدمان مجدد">Reset toys</button>
-        </span>
+        <span data-en="🦆 Duck Approved" data-fa="🦆 تأیید اردک">🦆 Duck Approved</span>
       </section>
-
-      <div class="toy-dock" id="toyDock" aria-label="Draggable desk toys">
-        <span class="toy-dock-label" data-en="Drag onto each other →" data-fa="روی هم بکش و ترکیب کن ←">Drag onto each other →</span>
-      </div>
 
       <div class="section-head">
         <h2 class="section-title"><span class="sec-num">01</span><span data-en="Skills" data-fa="مهارت‌ها">Skills</span></h2>
@@ -132,7 +232,7 @@
             <h3 class="project-title"><a href="antigravity-quick-switcher/">Antigravity Quick Switcher</a></h3>
             <p class="project-desc"
                data-en="One-click account switching and quota monitoring for Google Antigravity IDE. Native C++20/Win32, offline and local-first, with Smart Handoff, an IDE companion extension, and Persian RTL. Honest about the session files it swaps — no token parsing, nothing leaves your machine."
-               data-fa="سوییچ یک‌کلیکی اکانت و پایش سهمیه برای Google Antigravity IDE؛ بومی C++20/Win32، کاملاً آفلاین و محلی‌محور، با Smart Handoff، افزونه همراه IDE و رابط فارسی راست‌به‌چپ. صادق درباره فایل‌های نشستی که جابه‌جا می‌کند — بدون دستکاری توکن، هیچ داده‌ای از دستگاه خارج نمی‌شود.">One-click account switching and quota monitoring for Google Antigravity IDE. Native C++20/Win32, offline and local-first, with Smart Handoff, an IDE companion extension, and Persian RTL. Honest about the session files it swaps — no token parsing, nothing leaves your machine.</p>
+               data-fa="سوییچ یک‌کلیکی اکانت و پایش سهمیه برای Google&nbsp;Antigravity&nbsp;IDE؛ بومی C++20/Win32، کاملاً آفلاین و محلی‌محور، با Smart&nbsp;Handoff، افزونه همراه IDE و رابط فارسی راست‌به‌چپ. صادق درباره فایل‌های نشستی که جابه‌جا می‌کند — بدون دستکاری توکن، هیچ داده‌ای از دستگاه خارج نمی‌شود.">One-click account switching and quota monitoring for Google Antigravity IDE. Native C++20/Win32, offline and local-first, with Smart Handoff, an IDE companion extension, and Persian RTL. Honest about the session files it swaps — no token parsing, nothing leaves your machine.</p>
             <div class="chips">
               <span class="chip chip-sm">One-click switch</span>
               <span class="chip chip-sm">Quota monitor</span>
@@ -191,7 +291,6 @@
       </div>
     </footer>
   </div>
-  <div class="toy-layer" id="toyLayer" aria-label="Interactive Mars desk objects"></div>
   <script src="assets/site.js"></script>
 </body>
 </html>
