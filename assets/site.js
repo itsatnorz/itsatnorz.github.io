@@ -528,11 +528,13 @@
     });
   });
 
-  // Soft mouse cursor glow + beak-open active state (desktop fine pointer only)
+  // Soft mouse cursor glow + custom rendered duck cursor (desktop fine pointer only)
   const finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (finePointer) {
-    // Preload open-beak cursor variants so the first click swaps with zero flicker
+    // Preload all 4 cursor variants (theme + beak-open) so swaps never flicker
     [
+      "/cursors/astronaut-duck-cursor-light-48.png",
+      "/cursors/astronaut-duck-cursor-dark-48.png",
       "/cursors/astronaut-duck-cursor-light-open-48.png",
       "/cursors/astronaut-duck-cursor-dark-open-48.png"
     ].forEach((src) => {
@@ -573,16 +575,19 @@
     ringInner.className = "cursor-bounce-ring-inner";
     ring.appendChild(ringInner);
 
-    const duckGhost = document.createElement("div");
-    duckGhost.className = "cursor-duck-ghost";
-    duckGhost.setAttribute("aria-hidden", "true");
-    const duckGhostInner = document.createElement("div");
-    duckGhostInner.className = "cursor-duck-ghost-inner";
-    duckGhost.appendChild(duckGhostInner);
+    // Unified rendered duck cursor replacing the OS cursor (hotspot offset -5,-8 via CSS margin)
+    const duck = document.createElement("div");
+    duck.className = "custom-duck-cursor";
+    duck.setAttribute("aria-hidden", "true");
+    const duckInner = document.createElement("div");
+    duckInner.className = "custom-duck-cursor-inner";
+    duck.appendChild(duckInner);
 
     document.body.appendChild(glow);
     document.body.appendChild(ring);
-    document.body.appendChild(duckGhost);
+    document.body.appendChild(duck);
+    // Hide native cursor ONLY once the custom duck element is mounted in DOM
+    document.documentElement.classList.add("has-custom-duck");
 
     const EDGE_MARGIN = 28;
     const MIN_SPEED = 0.35; // px/ms into the wall (catches realistic moderate flicks)
@@ -591,10 +596,12 @@
     const MAX_SAMPLES = 4;
     const COOLDOWN_MS = 500;
     const BOUNCE_MS = 620;
+    const DUCK_LERP = 0.55; // tight tracking so clicking feels exact
 
     let vw = window.innerWidth;
     let vh = window.innerHeight;
-    let gx = -200, gy = -200, tx = -200, ty = -200, glowRaf = 0, restartRaf = 0;
+    let gx = -200, gy = -200, dx = -200, dy = -200, tx = -200, ty = -200;
+    let glowRaf = 0, restartRaf = 0;
     let visible = false, pointerInside = false, bounceEnabled = true;
     let samples = []; // { x, y, t }
     let lastBounceT = -Infinity;
@@ -604,7 +611,11 @@
     if (motionMQ && motionMQ.addEventListener) {
       motionMQ.addEventListener("change", (ev) => {
         bounceEnabled = !ev.matches;
-        if (!bounceEnabled) clearBounceClasses();
+        document.documentElement.classList.toggle("has-custom-duck", bounceEnabled);
+        if (!bounceEnabled) {
+          clearBounceClasses();
+          setOpacityAll("0");
+        }
       });
     }
 
@@ -617,7 +628,7 @@
       glow.classList.remove("is-bouncing");
       glow.removeAttribute("data-bounce-edge");
       ring.classList.remove("is-rippling");
-      duckGhost.classList.remove("is-bouncing");
+      duck.classList.remove("is-bouncing");
       if (restartRaf) {
         window.cancelAnimationFrame(restartRaf);
         restartRaf = 0;
@@ -637,6 +648,7 @@
 
     function setOpacityAll(val) {
       glow.style.opacity = val;
+      duck.style.opacity = val;
       for (let i = 0; i < trailDots.length; i++) {
         trailDots[i].el.style.opacity = val === "0" ? "0" : String(trailDots[i].alpha);
       }
@@ -694,25 +706,23 @@
       const duckDist = Math.round(98 * boost);
 
       let bx = 0, by = 0, sqx = 0.58, sqy = 1.38, stx = 1.2, sty = 0.86;
-      let dbx = 0, dby = 0, dsqx = 0.62, dsqy = 1.34, drot = 32;
-      let ix = clamp(x, 18, vw - 18);
-      let iy = clamp(y, 18, vh - 18);
-      let rx = ix;
-      let ry = iy;
+      let dbx = 0, dby = 0, dsqx = 0.62, dsqy = 1.34, drot = 30;
+      let rx = clamp(x, 6, vw - 6);
+      let ry = clamp(y, 6, vh - 6);
 
       if (edge === "left") {
-        bx = dist; dbx = duckDist; ix = 20; rx = 6; iy = clamp(y, 32, vh - 32); ry = iy; drot = 32;
+        bx = dist; dbx = duckDist; rx = 6; ry = clamp(y, 28, vh - 28); drot = 30;
       } else if (edge === "right") {
-        bx = -dist; dbx = -duckDist; ix = vw - 20; rx = vw - 6; iy = clamp(y, 32, vh - 32); ry = iy; drot = -32;
+        bx = -dist; dbx = -duckDist; rx = vw - 6; ry = clamp(y, 28, vh - 28); drot = -30;
       } else if (edge === "top") {
-        by = dist; dby = duckDist; ix = clamp(x, 32, vw - 32); rx = ix; iy = 20; ry = 6;
-        sqx = 1.38; sqy = 0.58; stx = 0.86; sty = 1.2; dsqx = 1.34; dsqy = 0.62; drot = -26;
+        by = dist; dby = duckDist; rx = clamp(x, 28, vw - 28); ry = 6;
+        sqx = 1.38; sqy = 0.58; stx = 0.86; sty = 1.2; dsqx = 1.34; dsqy = 0.62; drot = -24;
       } else {
-        by = -dist; dby = -duckDist; ix = clamp(x, 32, vw - 32); rx = ix; iy = vh - 20; ry = vh - 6;
-        sqx = 1.38; sqy = 0.58; stx = 0.86; sty = 1.2; dsqx = 1.34; dsqy = 0.62; drot = 26;
+        by = -dist; dby = -duckDist; rx = clamp(x, 28, vw - 28); ry = vh - 6;
+        sqx = 1.38; sqy = 0.58; stx = 0.86; sty = 1.2; dsqx = 1.34; dsqy = 0.62; drot = 24;
       }
 
-      // Kick the tracked halo/comet position inward away from the wall
+      // Kick the tracked halo/comet inward while the duck's outer coords stay tied to real pointer
       gx = clamp(tx + bx * 0.62, 0, vw);
       gy = clamp(ty + by * 0.62, 0, vh);
 
@@ -726,19 +736,18 @@
 
       ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
 
-      duckGhost.style.transform = `translate3d(${ix.toFixed(1)}px, ${iy.toFixed(1)}px, 0)`;
-      duckGhost.style.setProperty("--dbx", `${dbx}px`);
-      duckGhost.style.setProperty("--dby", `${dby}px`);
-      duckGhost.style.setProperty("--dsqx", String(dsqx));
-      duckGhost.style.setProperty("--dsqy", String(dsqy));
-      duckGhost.style.setProperty("--drot", `${drot}deg`);
+      duck.style.setProperty("--dbx", `${dbx}px`);
+      duck.style.setProperty("--dby", `${dby}px`);
+      duck.style.setProperty("--dsqx", String(dsqx));
+      duck.style.setProperty("--dsqy", String(dsqy));
+      duck.style.setProperty("--drot", `${drot}deg`);
 
       const applyBounceClasses = () => {
-        glow.style.opacity = "1";
+        setOpacityAll("1");
         glow.setAttribute("data-bounce-edge", edge);
         glow.classList.add("is-bouncing");
         ring.classList.add("is-rippling");
-        duckGhost.classList.add("is-bouncing");
+        duck.classList.add("is-bouncing");
       };
 
       // Restart cleanly without synchronous layout reflow if triggered right after cooldown
@@ -750,7 +759,7 @@
       if (wasActive) {
         glow.classList.remove("is-bouncing");
         ring.classList.remove("is-rippling");
-        duckGhost.classList.remove("is-bouncing");
+        duck.classList.remove("is-bouncing");
         if (restartRaf) window.cancelAnimationFrame(restartRaf);
         restartRaf = window.requestAnimationFrame(() => {
           restartRaf = 0;
@@ -806,10 +815,18 @@
     }
 
     function stepGlow() {
+      // Tight lerp for rendered duck cursor so clicking feels exact
+      dx += (tx - dx) * DUCK_LERP;
+      dy += (ty - dy) * DUCK_LERP;
+      if (Math.abs(tx - dx) < 0.15) dx = tx;
+      if (Math.abs(ty - dy) < 0.15) dy = ty;
+      duck.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+
+      // Softer lerp for halo & comet trail
       gx += (tx - gx) * 0.24;
       gy += (ty - gy) * 0.24;
       glow.style.transform = `translate3d(${gx.toFixed(1)}px, ${gy.toFixed(1)}px, 0)`;
-      let moving = Math.abs(tx - gx) > 0.3 || Math.abs(ty - gy) > 0.3;
+      let moving = dx !== tx || dy !== ty || Math.abs(tx - gx) > 0.3 || Math.abs(ty - gy) > 0.3;
 
       for (let i = 0; i < trailDots.length; i++) {
         const d = trailDots[i];
@@ -837,6 +854,7 @@
 
     function handleMove(e) {
       if (e.pointerType && e.pointerType !== "mouse") return;
+      if (!bounceEnabled) return;
       pointerInside = true;
       const now = performance.now();
       const coalesced = typeof e.getCoalescedEvents === "function" ? e.getCoalescedEvents() : null;
@@ -858,8 +876,11 @@
       tx = e.clientX;
       ty = e.clientY;
       if (!visible) {
+        dx = tx;
+        dy = ty;
         gx = tx;
         gy = ty;
+        duck.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
         for (let i = 0; i < trailDots.length; i++) {
           trailDots[i].x = tx;
           trailDots[i].y = ty;
@@ -872,12 +893,18 @@
 
     function handleExit(e) {
       if (e.pointerType && e.pointerType !== "mouse") return;
+      if (!bounceEnabled) return;
       pointerInside = false;
       const last = samples.length > 0 ? samples[samples.length - 1] : { x: e.clientX, y: e.clientY };
       const now = performance.now();
       const ex = (typeof e.clientX === "number" && (e.clientX <= 0 || e.clientX >= vw)) ? e.clientX : last.x;
       const ey = (typeof e.clientY === "number" && (e.clientY <= 0 || e.clientY >= vh)) ? e.clientY : last.y;
       const et = (typeof e.timeStamp === "number" && e.timeStamp > 0) ? e.timeStamp : now;
+      tx = clamp(ex, 0, vw);
+      ty = clamp(ey, 0, vh);
+      dx = tx;
+      dy = ty;
+      duck.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
       processPoint(ex, ey, et, true);
 
       const isBouncingNow = glow.classList.contains("is-bouncing") || restartRaf !== 0;

@@ -1923,47 +1923,50 @@ footer {
   animation: cursorWallRipple 600ms cubic-bezier(0.16, 1, 0.3, 1) 75ms forwards;
 }
 
-.cursor-duck-ghost {
+.custom-duck-cursor {
   position: fixed;
   top: 0;
   left: 0;
-  width: 60px;
-  height: 60px;
-  margin: -30px 0 0 -30px;
+  width: 48px;
+  height: 48px;
+  margin: -8px 0 0 -5px;
   pointer-events: none;
-  z-index: 9999;
+  z-index: 10000;
   opacity: 0;
   will-change: transform, opacity;
+  transition: opacity 0.16s ease;
 }
 
-.cursor-duck-ghost-inner {
+.custom-duck-cursor-inner {
   width: 100%;
   height: 100%;
   background-image: url('/cursors/astronaut-duck-cursor-light-48.png');
-  background-size: contain;
+  background-size: 48px 48px;
   background-repeat: no-repeat;
-  background-position: center;
-  filter: drop-shadow(0 6px 14px rgba(233, 93, 44, 0.35));
-  opacity: 0;
-  transform: translate3d(0, 0, 0) scale(0.9) rotate(0deg);
-  will-change: transform, opacity;
+  background-position: 0 0;
+  transform-origin: center;
+  transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
+  will-change: transform;
 }
 
-[data-theme="night"] .cursor-duck-ghost-inner {
+[data-theme="night"] .custom-duck-cursor-inner {
   background-image: url('/cursors/astronaut-duck-cursor-dark-48.png');
-  filter: drop-shadow(0 6px 18px rgba(255, 130, 82, 0.45));
+}
+
+html.is-duck-active .custom-duck-cursor-inner {
+  background-image: url('/cursors/astronaut-duck-cursor-light-open-48.png');
+}
+
+[data-theme="night"].is-duck-active .custom-duck-cursor-inner {
+  background-image: url('/cursors/astronaut-duck-cursor-dark-open-48.png');
 }
 
 .cursor-glow.is-bouncing .cursor-glow-core {
   animation: cursorHaloBounce 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.cursor-duck-ghost.is-bouncing {
-  opacity: 1;
-}
-
-.cursor-duck-ghost.is-bouncing .cursor-duck-ghost-inner {
-  animation: cursorDuckTiltBounce 600ms cubic-bezier(0.2, 1.15, 0.35, 1) forwards;
+.custom-duck-cursor.is-bouncing .custom-duck-cursor-inner {
+  animation: cursorDuckSelfBounce 600ms cubic-bezier(0.2, 1.15, 0.35, 1) forwards;
 }
 
 @keyframes cursorHaloBounce {
@@ -1989,30 +1992,24 @@ footer {
   }
 }
 
-@keyframes cursorDuckTiltBounce {
+@keyframes cursorDuckSelfBounce {
   0% {
-    opacity: 0.96;
-    transform: translate3d(0, 0, 0) scale(var(--dsqx, 0.62), var(--dsqy, 1.34)) rotate(var(--drot, 32deg));
+    transform: translate3d(0, 0, 0) scale(var(--dsqx, 0.62), var(--dsqy, 1.34)) rotate(var(--drot, 30deg));
   }
   14% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(calc(var(--dsqx, 0.62) * 0.94), calc(var(--dsqy, 1.34) * 1.03)) rotate(var(--drot, 32deg));
+    transform: translate3d(0, 0, 0) scale(calc(var(--dsqx, 0.62) * 0.92), calc(var(--dsqy, 1.34) * 1.04)) rotate(var(--drot, 30deg));
   }
   42% {
-    opacity: 1;
-    transform: translate3d(calc(var(--dbx, 0px) * 1.12), calc(var(--dby, 0px) * 1.12), 0) scale(1.1, 0.92) rotate(calc(var(--drot, 32deg) * -0.52));
+    transform: translate3d(calc(var(--dbx, 0px) * 1.1), calc(var(--dby, 0px) * 1.1), 0) scale(1.08, 0.94) rotate(calc(var(--drot, 30deg) * -0.52));
   }
-  64% {
-    opacity: 0.92;
-    transform: translate3d(calc(var(--dbx, 0px) * 0.92), calc(var(--dby, 0px) * 0.92), 0) scale(0.98, 1.02) rotate(calc(var(--drot, 32deg) * 0.2));
+  66% {
+    transform: translate3d(calc(var(--dbx, 0px) * 0.6), calc(var(--dby, 0px) * 0.6), 0) scale(0.98, 1.02) rotate(calc(var(--drot, 30deg) * 0.24));
   }
-  84% {
-    opacity: 0.48;
-    transform: translate3d(calc(var(--dbx, 0px) * 0.85), calc(var(--dby, 0px) * 0.85), 0) scale(0.94, 0.98) rotate(0deg);
+  86% {
+    transform: translate3d(calc(var(--dbx, 0px) * 0.16), calc(var(--dby, 0px) * 0.16), 0) scale(0.99, 1.01) rotate(0deg);
   }
   100% {
-    opacity: 0;
-    transform: translate3d(calc(var(--dbx, 0px) * 0.72), calc(var(--dby, 0px) * 0.72), 0) scale(0.82, 0.82) rotate(0deg);
+    transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
   }
 }
 
@@ -2052,6 +2049,24 @@ footer {
   html.is-duck-active *::after {
     cursor: var(--cursor-duck-open) !important;
   }
+
+  /* Hide native OS cursor only when JS mounts the custom rendered duck */
+  html.has-custom-duck,
+  html.has-custom-duck body,
+  html.has-custom-duck body *,
+  html.has-custom-duck body *::before,
+  html.has-custom-duck body *::after,
+  html.has-custom-duck body *:hover,
+  html.has-custom-duck body *:focus,
+  html.has-custom-duck body *:focus-visible,
+  html.has-custom-duck:active,
+  html.has-custom-duck:active *,
+  html.has-custom-duck.is-duck-active,
+  html.has-custom-duck.is-duck-active *,
+  html.has-custom-duck.is-duck-active *::before,
+  html.has-custom-duck.is-duck-active *::after {
+    cursor: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2065,7 +2080,7 @@ footer {
   .cursor-glow,
   .cursor-trail-dot,
   .cursor-bounce-ring,
-  .cursor-duck-ghost {
+  .custom-duck-cursor {
     display: none !important;
   }
   *, *::before, *::after {
