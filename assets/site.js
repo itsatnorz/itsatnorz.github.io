@@ -584,17 +584,20 @@
     document.body.appendChild(ring);
     document.body.appendChild(duckGhost);
 
-    const EDGE_MARGIN = 18;
-    const MIN_SPEED = 0.9; // px/ms into the wall
-    const MAX_SAMPLE_DT = 150; // ignore spikes after idle pause
-    const COOLDOWN_MS = 650;
-    const BOUNCE_MS = 540;
+    const EDGE_MARGIN = 28;
+    const MIN_SPEED = 0.35; // px/ms into the wall (catches realistic moderate flicks)
+    const PREDICT_MS = 80; // predict wall crossing within 80ms
+    const MAX_SAMPLE_DT = 180; // ignore stale gaps after idle pauses
+    const MAX_SAMPLES = 4;
+    const COOLDOWN_MS = 500;
+    const BOUNCE_MS = 620;
 
     let vw = window.innerWidth;
     let vh = window.innerHeight;
-    let gx = -200, gy = -200, tx = -200, ty = -200, glowRaf = 0;
-    let visible = false, pointerInside = false, bouncing = false, bounceEnabled = true;
-    let lastX = null, lastY = null, lastT = 0, lastBounceT = -Infinity;
+    let gx = -200, gy = -200, tx = -200, ty = -200, glowRaf = 0, restartRaf = 0;
+    let visible = false, pointerInside = false, bounceEnabled = true;
+    let samples = []; // { x, y, t }
+    let lastBounceT = -Infinity;
     let bounceTimer = 0, hideTimer = 0;
 
     const motionMQ = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
@@ -611,17 +614,20 @@
     }, { passive: true });
 
     function clearBounceClasses() {
-      bouncing = false;
       glow.classList.remove("is-bouncing");
       glow.removeAttribute("data-bounce-edge");
       ring.classList.remove("is-rippling");
       duckGhost.classList.remove("is-bouncing");
+      if (restartRaf) {
+        window.cancelAnimationFrame(restartRaf);
+        restartRaf = 0;
+      }
       if (bounceTimer) {
         clearTimeout(bounceTimer);
         bounceTimer = 0;
       }
       if (!pointerInside && !visible) {
-        glow.style.opacity = "0";
+        setOpacityAll("0");
       }
     }
 
@@ -636,40 +642,79 @@
       }
     }
 
+    function recordSample(x, y, t) {
+      if (samples.length > 0 && t <= samples[samples.length - 1].t) {
+        samples[samples.length - 1].x = x;
+        samples[samples.length - 1].y = y;
+        return;
+      }
+      samples.push({ x, y, t });
+      while (samples.length > MAX_SAMPLES) samples.shift();
+      while (samples.length > 1 && (t - samples[0].t) > MAX_SAMPLE_DT) samples.shift();
+    }
+
+    function getVelocity() {
+      const n = samples.length;
+      if (n < 2) return null;
+      const last = samples[n - 1];
+      const prev = samples[n - 2];
+      const first = samples[0];
+      const dtLast = last.t - prev.t;
+      const dtAvg = last.t - first.t;
+      if (dtLast <= 0 || dtLast > MAX_SAMPLE_DT) return null;
+      const vxLast = (last.x - prev.x) / dtLast;
+      const vyLast = (last.y - prev.y) / dtLast;
+      if (dtAvg > 0 && dtAvg <= MAX_SAMPLE_DT) {
+        const vxAvg = (last.x - first.x) / dtAvg;
+        const vyAvg = (last.y - first.y) / dtAvg;
+        // Take the stronger reading along each axis without letting a late decel hide a flick
+        return {
+          vx: Math.abs(vxAvg) > Math.abs(vxLast) && (vxAvg * vxLast >= 0) ? vxAvg : vxLast,
+          vy: Math.abs(vyAvg) > Math.abs(vyLast) && (vyAvg * vyLast >= 0) ? vyAvg : vyLast,
+          vxAvg,
+          vyAvg,
+          vxLast,
+          vyLast
+        };
+      }
+      return { vx: vxLast, vy: vyLast, vxAvg: vxLast, vyAvg: vyLast, vxLast, vyLast };
+    }
+
     function triggerWallBounce(edge, x, y, speed) {
       const now = performance.now();
-      if (!bounceEnabled || bouncing || (now - lastBounceT) < COOLDOWN_MS) return;
+      if (!bounceEnabled || (now - lastBounceT) < COOLDOWN_MS) return;
       lastBounceT = now;
-      bouncing = true;
       if (hideTimer) {
         clearTimeout(hideTimer);
         hideTimer = 0;
       }
 
-      const boost = Math.min(1.38, Math.max(1.0, speed / 1.8));
-      const dist = Math.round(56 * boost);
-      const duckDist = Math.round(42 * boost);
+      const boost = clamp(speed / 1.4, 1.0, 1.15);
+      const dist = Math.round(92 * boost);
+      const duckDist = Math.round(98 * boost);
 
-      let bx = 0, by = 0, sqx = 0.62, sqy = 1.28, stx = 1.16, sty = 0.88;
-      let dbx = 0, dby = 0, dsqx = 0.76, dsqy = 1.2, drot = 22;
-      let ix = clamp(x, 4, vw - 4);
-      let iy = clamp(y, 4, vh - 4);
+      let bx = 0, by = 0, sqx = 0.58, sqy = 1.38, stx = 1.2, sty = 0.86;
+      let dbx = 0, dby = 0, dsqx = 0.62, dsqy = 1.34, drot = 32;
+      let ix = clamp(x, 18, vw - 18);
+      let iy = clamp(y, 18, vh - 18);
+      let rx = ix;
+      let ry = iy;
 
       if (edge === "left") {
-        bx = dist; dbx = duckDist; ix = 4; iy = clamp(y, 12, vh - 12); drot = 22;
+        bx = dist; dbx = duckDist; ix = 20; rx = 6; iy = clamp(y, 32, vh - 32); ry = iy; drot = 32;
       } else if (edge === "right") {
-        bx = -dist; dbx = -duckDist; ix = vw - 4; iy = clamp(y, 12, vh - 12); drot = -22;
+        bx = -dist; dbx = -duckDist; ix = vw - 20; rx = vw - 6; iy = clamp(y, 32, vh - 32); ry = iy; drot = -32;
       } else if (edge === "top") {
-        by = dist; dby = duckDist; ix = clamp(x, 12, vw - 12); iy = 4;
-        sqx = 1.28; sqy = 0.62; stx = 0.88; sty = 1.16; dsqx = 1.2; dsqy = 0.76; drot = -16;
+        by = dist; dby = duckDist; ix = clamp(x, 32, vw - 32); rx = ix; iy = 20; ry = 6;
+        sqx = 1.38; sqy = 0.58; stx = 0.86; sty = 1.2; dsqx = 1.34; dsqy = 0.62; drot = -26;
       } else {
-        by = -dist; dby = -duckDist; ix = clamp(x, 12, vw - 12); iy = vh - 4;
-        sqx = 1.28; sqy = 0.62; stx = 0.88; sty = 1.16; dsqx = 1.2; dsqy = 0.76; drot = 16;
+        by = -dist; dby = -duckDist; ix = clamp(x, 32, vw - 32); rx = ix; iy = vh - 20; ry = vh - 6;
+        sqx = 1.38; sqy = 0.58; stx = 0.86; sty = 1.2; dsqx = 1.34; dsqy = 0.62; drot = 26;
       }
 
-      // Kick the tracked halo/comet position slightly away from the wall
-      gx += bx * 0.55;
-      gy += by * 0.55;
+      // Kick the tracked halo/comet position inward away from the wall
+      gx = clamp(tx + bx * 0.62, 0, vw);
+      gy = clamp(ty + by * 0.62, 0, vh);
 
       glow.style.setProperty("--bx", `${bx}px`);
       glow.style.setProperty("--by", `${by}px`);
@@ -679,7 +724,7 @@
       glow.style.setProperty("--sty", String(sty));
       glow.setAttribute("data-bounce-edge", edge);
 
-      ring.style.transform = `translate3d(${ix.toFixed(1)}px, ${iy.toFixed(1)}px, 0)`;
+      ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
 
       duckGhost.style.transform = `translate3d(${ix.toFixed(1)}px, ${iy.toFixed(1)}px, 0)`;
       duckGhost.style.setProperty("--dbx", `${dbx}px`);
@@ -688,10 +733,32 @@
       duckGhost.style.setProperty("--dsqy", String(dsqy));
       duckGhost.style.setProperty("--drot", `${drot}deg`);
 
-      glow.style.opacity = "1";
-      glow.classList.add("is-bouncing");
-      ring.classList.add("is-rippling");
-      duckGhost.classList.add("is-bouncing");
+      const applyBounceClasses = () => {
+        glow.style.opacity = "1";
+        glow.setAttribute("data-bounce-edge", edge);
+        glow.classList.add("is-bouncing");
+        ring.classList.add("is-rippling");
+        duckGhost.classList.add("is-bouncing");
+      };
+
+      // Restart cleanly without synchronous layout reflow if triggered right after cooldown
+      const wasActive = glow.classList.contains("is-bouncing");
+      if (bounceTimer) {
+        clearTimeout(bounceTimer);
+        bounceTimer = 0;
+      }
+      if (wasActive) {
+        glow.classList.remove("is-bouncing");
+        ring.classList.remove("is-rippling");
+        duckGhost.classList.remove("is-bouncing");
+        if (restartRaf) window.cancelAnimationFrame(restartRaf);
+        restartRaf = window.requestAnimationFrame(() => {
+          restartRaf = 0;
+          applyBounceClasses();
+        });
+      } else {
+        applyBounceClasses();
+      }
 
       if (!glowRaf) glowRaf = window.requestAnimationFrame(stepGlow);
       bounceTimer = window.setTimeout(() => {
@@ -703,18 +770,38 @@
       }, BOUNCE_MS);
     }
 
-    function detectEdgeHit(x, y, vx, vy, isExit) {
+    function detectEdgeHit(x, y, vel, isExit) {
+      if (!vel) return null;
+      const vx = vel.vx;
+      const vy = vel.vy;
+      const projX = x + vx * PREDICT_MS;
+      const projY = y + vy * PREDICT_MS;
+
       let bestEdge = null;
       let bestSpeed = MIN_SPEED;
-      const hitLeft = isExit ? x <= EDGE_MARGIN * 2 : x <= EDGE_MARGIN;
-      const hitRight = isExit ? x >= vw - EDGE_MARGIN * 2 : x >= vw - EDGE_MARGIN;
-      const hitTop = isExit ? y <= EDGE_MARGIN * 2 : y <= EDGE_MARGIN;
-      const hitBottom = isExit ? y >= vh - EDGE_MARGIN * 2 : y >= vh - EDGE_MARGIN;
 
-      if (hitLeft && -vx >= bestSpeed) { bestEdge = "left"; bestSpeed = -vx; }
-      if (hitRight && vx >= bestSpeed) { bestEdge = "right"; bestSpeed = vx; }
-      if (hitTop && -vy >= bestSpeed) { bestEdge = "top"; bestSpeed = -vy; }
-      if (hitBottom && vy >= bestSpeed) { bestEdge = "bottom"; bestSpeed = vy; }
+      const MAX_PREDICT_ZONE = 120;
+      const nearLeft = x <= EDGE_MARGIN || (x <= MAX_PREDICT_ZONE && projX <= 0) || (isExit && (x <= EDGE_MARGIN * 2.5 || vx < 0));
+      const nearRight = x >= vw - EDGE_MARGIN || (x >= vw - MAX_PREDICT_ZONE && projX >= vw) || (isExit && (x >= vw - EDGE_MARGIN * 2.5 || vx > 0));
+      const nearTop = y <= EDGE_MARGIN || (y <= MAX_PREDICT_ZONE && projY <= 0) || (isExit && (y <= EDGE_MARGIN * 2.5 || vy < 0));
+      const nearBottom = y >= vh - EDGE_MARGIN || (y >= vh - MAX_PREDICT_ZONE && projY >= vh) || (isExit && (y >= vh - EDGE_MARGIN * 2.5 || vy > 0));
+
+      const leftSpeed = -Math.min(vx, vel.vxAvg, vel.vxLast);
+      const rightSpeed = Math.max(vx, vel.vxAvg, vel.vxLast);
+      const topSpeed = -Math.min(vy, vel.vyAvg, vel.vyLast);
+      const bottomSpeed = Math.max(vy, vel.vyAvg, vel.vyLast);
+
+      // For exit events where pointer vanished outward, require projected crossing near the wall
+      const exitCrossLeft = !isExit || x <= 0 || projX <= EDGE_MARGIN;
+      const exitCrossRight = !isExit || x >= vw || projX >= vw - EDGE_MARGIN;
+      const exitCrossTop = !isExit || y <= 0 || projY <= EDGE_MARGIN;
+      const exitCrossBottom = !isExit || y >= vh || projY >= vh - EDGE_MARGIN;
+
+      if (nearLeft && exitCrossLeft && leftSpeed >= bestSpeed) { bestEdge = "left"; bestSpeed = leftSpeed; }
+      if (nearRight && exitCrossRight && rightSpeed >= bestSpeed) { bestEdge = "right"; bestSpeed = rightSpeed; }
+      if (nearTop && exitCrossTop && topSpeed >= bestSpeed) { bestEdge = "top"; bestSpeed = topSpeed; }
+      if (nearBottom && exitCrossBottom && bottomSpeed >= bestSpeed) { bestEdge = "bottom"; bestSpeed = bottomSpeed; }
+
       return bestEdge ? { edge: bestEdge, speed: bestSpeed } : null;
     }
 
@@ -741,40 +828,35 @@
       }
     }
 
-    function handleMove(e, isExit) {
+    function processPoint(x, y, t, isExit) {
+      recordSample(x, y, t);
+      const vel = getVelocity();
+      const hit = detectEdgeHit(x, y, vel, isExit);
+      if (hit) triggerWallBounce(hit.edge, x, y, hit.speed);
+    }
+
+    function handleMove(e) {
       if (e.pointerType && e.pointerType !== "mouse") return;
+      pointerInside = true;
       const now = performance.now();
-      const x = e.clientX;
-      const y = e.clientY;
-      pointerInside = !isExit;
-
-      if (lastX !== null) {
-        const dt = now - lastT;
-        if (dt > 0 && dt <= MAX_SAMPLE_DT) {
-          const vx = (x - lastX) / dt;
-          const vy = (y - lastY) / dt;
-          const hit = detectEdgeHit(x, y, vx, vy, isExit);
-          if (hit) triggerWallBounce(hit.edge, x, y, hit.speed);
+      const coalesced = typeof e.getCoalescedEvents === "function" ? e.getCoalescedEvents() : null;
+      if (coalesced && coalesced.length > 0) {
+        for (let i = 0; i < coalesced.length; i++) {
+          const ce = coalesced[i];
+          const ct = (typeof ce.timeStamp === "number" && ce.timeStamp > 0) ? ce.timeStamp : now;
+          processPoint(ce.clientX, ce.clientY, ct, false);
         }
-      }
-      lastX = x;
-      lastY = y;
-      lastT = now;
-
-      if (isExit) {
-        if (!bouncing) {
-          visible = false;
-          setOpacityAll("0");
-        }
-        return;
+      } else {
+        const et = (typeof e.timeStamp === "number" && e.timeStamp > 0) ? e.timeStamp : now;
+        processPoint(e.clientX, e.clientY, et, false);
       }
 
       if (hideTimer) {
         clearTimeout(hideTimer);
         hideTimer = 0;
       }
-      tx = x;
-      ty = y;
+      tx = e.clientX;
+      ty = e.clientY;
       if (!visible) {
         gx = tx;
         gy = ty;
@@ -788,21 +870,35 @@
       if (!glowRaf) glowRaf = window.requestAnimationFrame(stepGlow);
     }
 
-    document.addEventListener("pointermove", (e) => handleMove(e, false), { passive: true });
-    document.addEventListener("pointerleave", (e) => {
+    function handleExit(e) {
       if (e.pointerType && e.pointerType !== "mouse") return;
-      handleMove(e, true);
-      if (!bouncing) {
-        lastX = null;
-        lastY = null;
+      pointerInside = false;
+      const last = samples.length > 0 ? samples[samples.length - 1] : { x: e.clientX, y: e.clientY };
+      const now = performance.now();
+      const ex = (typeof e.clientX === "number" && (e.clientX <= 0 || e.clientX >= vw)) ? e.clientX : last.x;
+      const ey = (typeof e.clientY === "number" && (e.clientY <= 0 || e.clientY >= vh)) ? e.clientY : last.y;
+      const et = (typeof e.timeStamp === "number" && e.timeStamp > 0) ? e.timeStamp : now;
+      processPoint(ex, ey, et, true);
+
+      const isBouncingNow = glow.classList.contains("is-bouncing") || restartRaf !== 0;
+      if (!isBouncingNow) {
+        visible = false;
+        setOpacityAll("0");
+        samples = [];
       } else {
+        if (hideTimer) clearTimeout(hideTimer);
         hideTimer = window.setTimeout(() => {
-          lastX = null;
-          lastY = null;
+          samples = [];
           hideTimer = 0;
         }, BOUNCE_MS);
       }
-    });
+    }
+
+    document.addEventListener("pointermove", handleMove, { passive: true });
+    document.addEventListener("pointerleave", handleExit, { passive: true });
+    document.addEventListener("mouseout", (e) => {
+      if (!e.relatedTarget && !e.toElement) handleExit(e);
+    }, { passive: true });
   }
 
   applyLang();
