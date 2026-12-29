@@ -16,13 +16,14 @@ main{position:relative;z-index:1;max-width:860px;margin:auto;padding:64px 22px 5
 h1{font-size:clamp(44px,8vw,72px);line-height:1;margin:0;letter-spacing:-2.5px}.lead{font-size:21px;color:#e7ebff;max-width:650px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chip{padding:6px 12px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff24;font-size:14px}
 .btn{display:inline-block;margin:22px 8px 0 0;padding:12px 20px;border-radius:999px;background:#ff7a2f;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 12px 32px #ff7a2f44}
+[dir=rtl] .btn{margin:22px 0 0 8px}
 .btn.ghost{background:#ffffff12;border:1px solid #ffffff33;box-shadow:none}
 h2{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#ffb25e;margin:44px 4px 14px}
-.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.card{overflow:hidden}.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.body{padding:22px}.card h3{margin:0;font-size:26px}.card p{color:#cfd6ff}.meta{color:#ffb25e;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.feats{display:flex;flex-wrap:wrap;gap:8px}.feat{font-size:14px;padding:6px 10px;border-radius:999px;background:#ffffff0d;border:1px solid #ffffff1f}
-a{color:#ffb25e}.lang{float:right;background:#ffffff12;border:1px solid #ffffff33;color:#fff;border-radius:999px;padding:8px 15px;cursor:pointer;backdrop-filter:blur(12px)}
-[dir=rtl] .lang{float:left}footer{color:#8f9ac7;text-align:center;margin-top:44px;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{overflow:hidden;display:flex;flex-direction:column}.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.body{padding:22px;display:flex;flex-direction:column;flex:1}.card h3{margin:0;font-size:25px;line-height:1.25}.card p{color:#cfd6ff;margin:12px 0}.card p:last-child{margin-top:auto;margin-bottom:0;padding-top:14px}.meta{color:#ffb25e;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.feats{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.feat{font-size:14px;padding:6px 10px;border-radius:999px;background:#ffffff0d;border:1px solid #ffffff1f}
+a{color:#ffb25e}.card p:last-child a{white-space:nowrap}.lang{float:right;background:#ffffff12;border:1px solid #ffffff33;color:#fff;border-radius:999px;padding:8px 15px;cursor:pointer;backdrop-filter:blur(12px)}
+[dir=rtl] .lang{float:left}[dir=rtl] body{line-height:1.85}footer{color:#a0abd4;text-align:center;margin-top:44px;font-size:14px}
 .glass,.chip,.btn,.avatar{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s,background .35s}
 .hero:hover,.card:hover{transform:translateY(-5px);border-color:#ffb25e88;box-shadow:0 30px 90px #000a,0 0 0 1px #ffb25e22,0 0 44px #ff7a2f22,inset 0 1px #ffffff44}
 .avatar:hover{transform:rotate(-3deg) scale(1.05);box-shadow:0 0 0 6px #ff7a2f22,0 20px 54px #000a,0 0 36px #ffb25e55}
@@ -45,7 +46,7 @@ a{transition:color .25s,text-shadow .25s}a:hover{text-shadow:0 0 18px #ffb25e88}
 <section class="glass hero">
 <div class="relay">🦆 MARS RELAY · DUCK APPROVED</div>
 <div class="top"><img class="avatar" src="avatar.webp" alt="Duck astronaut avatar"><h1>Ata</h1></div>
-<p class="lead" data-en="I build small, honest desktop tools. Persian RTL is first-class, not an afterthought. Currently shipping from Mars. 🪐" data-fa="ابزارهای دسکتاپ کوچک و صادق می‌سازم. فارسی و راست‌به‌چپ برایم درجه‌یک است، نه فکرِ بعدی. فعلاً از مریخ منتشر می‌کنم. 🪐"></p>
+<p class="lead" data-en="I build small, honest desktop tools. Persian RTL is first-class, not an afterthought. Currently shipping from Mars. 🪐" data-fa="ابزارهای دسکتاپ کوچک و روراست می‌سازم. فارسی و راست‌چین از اول جزء اصلی کار است، نه وصله آخر. فعلاً از مریخ منتشر می‌کنم. 🪐"></p>
 <div class="chips"><span class="chip">C++20</span><span class="chip">Win32</span><span class="chip">Rust</span><span class="chip">Tauri</span><span class="chip">Persian RTL</span></div>
 <a class="btn" id="downloadBtn" href="https://github.com/itsatnorz/SubHardener/releases/tag/v1.3.0" data-en="Download SubHardener" data-fa="دانلود SubHardener"></a>
 <a class="btn ghost" href="https://github.com/itsatnorz">GitHub ↗</a>
@@ -65,7 +66,7 @@ a{transition:color .25s,text-shadow .25s}a:hover{text-shadow:0 0 18px #ffb25e88}
 
 <article class="glass card"><img loading="lazy" src="antigravity.webp" alt="Antigravity Quick Switcher"><div class="body">
 <div class="meta" data-en="v1.0.0 released" data-fa="نسخه v1.0.0 منتشر شد"></div><h3>Antigravity Quick Switcher</h3>
-<p data-en="One-click account switching and quota monitoring for Google Antigravity IDE. Native C++20/Win32, fully offline and local-first, with Smart Handoff, an IDE companion extension, and a Persian RTL interface. Honest about the session files it touches — no token parsing, nothing leaves your machine." data-fa="سوییچ یک‌کلیکی بین اکانت‌های Google Antigravity IDE و پایش سهمیه هر اکانت. بومی با C++20 و Win32، کاملاً آفلاین و محلی‌محور، با انتقال هوشمند (Smart Handoff)، افزونه داخل IDE و رابط فارسی راست‌چین. صادق درباره فایل‌های نشستی که جابه‌جا می‌کند؛ بدون دستکاری توکن و بدون ارسال هیچ داده‌ای به بیرون."></p>
+<p data-en="Switch Google Antigravity IDE accounts in one click and track each quota. Native C++20/Win32, offline, with Smart Handoff, an IDE status bar helper, and Persian RTL. No token parsing, nothing leaves your PC." data-fa="سوییچ یک‌کلیکی بین اکانت‌های Google Antigravity IDE و پایش سهمیه هر اکانت. بومی با C++20 و Win32، آفلاین، با انتقال هوشمند، افزونه نوار پایین IDE و رابط فارسی راست‌چین. بدون دستکاری توکن و بدون ارسال هیچ داده‌ای به بیرون."></p>
 <div class="feats"><span class="feat">One-click switch</span><span class="feat">Quota monitor</span><span class="feat">Smart Handoff</span><span class="feat">Offline</span><span class="feat">Persian RTL</span></div>
 <p><a href="https://github.com/itsatnorz/antigravity-quick-switcher">GitHub ↗</a> · <a href="https://github.com/itsatnorz/antigravity-quick-switcher/releases/tag/v1.0.0">Download v1.0.0 ↗</a></p>
 </div></article>
