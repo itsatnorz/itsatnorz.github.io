@@ -528,8 +528,28 @@
     });
   });
 
-  // Soft mouse cursor glow (desktop fine pointer only, disabled under reduced motion)
+  // Soft mouse cursor glow + beak-open active state (desktop fine pointer only)
   const finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (finePointer) {
+    // Preload open-beak cursor variants so the first click swaps with zero flicker
+    [
+      "/cursors/astronaut-duck-cursor-light-open-48.png",
+      "/cursors/astronaut-duck-cursor-dark-open-48.png"
+    ].forEach((src) => {
+      const pre = new Image();
+      pre.src = src;
+    });
+    const setDuckActive = (active) => {
+      document.documentElement.classList.toggle("is-duck-active", active);
+    };
+    document.addEventListener("pointerdown", (e) => {
+      if (e.pointerType && e.pointerType === "touch") return;
+      setDuckActive(true);
+    }, { passive: true });
+    window.addEventListener("pointerup", () => setDuckActive(false), { passive: true });
+    window.addEventListener("pointercancel", () => setDuckActive(false), { passive: true });
+    window.addEventListener("blur", () => setDuckActive(false));
+  }
   if (finePointer && !reduced) {
     const glow = document.createElement("div");
     glow.className = "cursor-glow";
