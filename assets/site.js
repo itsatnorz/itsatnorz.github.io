@@ -17,6 +17,7 @@
       document.documentElement.removeAttribute("data-theme");
       if (themeMeta) themeMeta.setAttribute("content", "#F6F2E9");
     }
+    syncLitChips();
     if (themeBtn) {
       themeBtn.textContent = theme === "night" ? "☀" : "☾";
       themeBtn.setAttribute("aria-pressed", theme === "night" ? "true" : "false");
@@ -476,6 +477,90 @@
           });
           el.hidden = items.length === 0;
         });
+    });
+  }
+
+  // Random colorful hover for project card chips (zero size shift)
+  const CHIP_PALETTES = {
+    light: [
+      { bg: "rgba(34, 160, 107, 0.14)", bd: "#22A06B", tx: "#145D3E", glow: "rgba(34, 160, 107, 0.28)" },
+      { bg: "rgba(34, 70, 184, 0.13)", bd: "#2246B8", tx: "#162E7D", glow: "rgba(34, 70, 184, 0.26)" },
+      { bg: "rgba(233, 93, 44, 0.15)", bd: "#E95D2C", tx: "#993210", glow: "rgba(233, 93, 44, 0.28)" },
+      { bg: "rgba(124, 58, 237, 0.13)", bd: "#7C3AED", tx: "#4C1D95", glow: "rgba(124, 58, 237, 0.26)" },
+      { bg: "rgba(219, 39, 119, 0.13)", bd: "#DB2777", tx: "#831843", glow: "rgba(219, 39, 119, 0.26)" }
+    ],
+    night: [
+      { bg: "rgba(59, 209, 143, 0.18)", bd: "#3BD18F", tx: "#D5FBE9", glow: "rgba(59, 209, 143, 0.36)" },
+      { bg: "rgba(123, 160, 255, 0.19)", bd: "#7BA0FF", tx: "#E3ECFF", glow: "rgba(123, 160, 255, 0.36)" },
+      { bg: "rgba(255, 130, 82, 0.20)", bd: "#FF8252", tx: "#FFE5DA", glow: "rgba(255, 130, 82, 0.36)" },
+      { bg: "rgba(167, 139, 250, 0.20)", bd: "#A78BFA", tx: "#EFE9FF", glow: "rgba(167, 139, 250, 0.36)" },
+      { bg: "rgba(244, 114, 182, 0.20)", bd: "#F472B6", tx: "#FFE4F1", glow: "rgba(244, 114, 182, 0.36)" }
+    ]
+  };
+  const projectChips = Array.from(document.querySelectorAll(".project-card .chip"));
+  let lastChipIdx = -1;
+  function paintChip(chip, idx) {
+    const pal = (theme === "night" ? CHIP_PALETTES.night : CHIP_PALETTES.light)[idx];
+    if (!pal) return;
+    chip.style.setProperty("--chip-bg", pal.bg);
+    chip.style.setProperty("--chip-bd", pal.bd);
+    chip.style.setProperty("--chip-tx", pal.tx);
+    chip.style.setProperty("--chip-glow", pal.glow);
+    chip.dataset.chipIdx = String(idx);
+    chip.classList.add("is-lit");
+  }
+  function syncLitChips() {
+    projectChips.forEach((chip) => {
+      if (chip.classList.contains("is-lit") && chip.dataset.chipIdx !== undefined) {
+        paintChip(chip, Number(chip.dataset.chipIdx));
+      }
+    });
+  }
+  projectChips.forEach((chip) => {
+    chip.addEventListener("pointerenter", () => {
+      let idx = Math.floor(Math.random() * 5);
+      if (idx === lastChipIdx) idx = (idx + 1) % 5;
+      lastChipIdx = idx;
+      paintChip(chip, idx);
+    });
+    chip.addEventListener("pointerleave", () => {
+      chip.classList.remove("is-lit");
+    });
+  });
+
+  // Soft mouse cursor glow (desktop fine pointer only, disabled under reduced motion)
+  const finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (finePointer && !reduced) {
+    const glow = document.createElement("div");
+    glow.className = "cursor-glow";
+    glow.setAttribute("aria-hidden", "true");
+    document.body.appendChild(glow);
+    let gx = -200, gy = -200, tx = -200, ty = -200, glowRaf = 0, visible = false;
+    function stepGlow() {
+      gx += (tx - gx) * 0.24;
+      gy += (ty - gy) * 0.24;
+      glow.style.transform = `translate3d(${gx.toFixed(1)}px, ${gy.toFixed(1)}px, 0)`;
+      if (Math.abs(tx - gx) > 0.3 || Math.abs(ty - gy) > 0.3) {
+        glowRaf = window.requestAnimationFrame(stepGlow);
+      } else {
+        glowRaf = 0;
+      }
+    }
+    document.addEventListener("pointermove", (e) => {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!visible) {
+        gx = tx;
+        gy = ty;
+        visible = true;
+        glow.style.opacity = "1";
+      }
+      if (!glowRaf) glowRaf = window.requestAnimationFrame(stepGlow);
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => {
+      visible = false;
+      glow.style.opacity = "0";
     });
   }
 

@@ -489,7 +489,7 @@ code {
   color: var(--ink);
 }
 
-/* Hero Origami Mars Interactive Artwork */
+/* Hero Origami Mars Interactive Artwork — identical box, scale & mask in BOTH themes */
 .hero-art-wrap {
   position: relative;
   display: flex;
@@ -502,11 +502,13 @@ code {
   padding: 0;
   border: 0;
   background: transparent;
+  box-shadow: none;
   cursor: pointer;
   display: block;
   width: 100%;
   max-width: 440px;
-  border-radius: 24px;
+  aspect-ratio: 960 / 971;
+  border-radius: 0;
   animation: heroFloat 6s ease-in-out infinite;
   transition: transform 0.25s ease;
 }
@@ -518,11 +520,15 @@ code {
 
 .hero-art-img {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
-  border-radius: 22px;
-  -webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 76%, transparent 100%);
-  mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 76%, transparent 100%);
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
+  mix-blend-mode: normal;
+  filter: none;
+  -webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 82%, transparent 100%);
+  mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 82%, transparent 100%);
 }
 
 /* Dual Light / Night-Book Artwork Toggle */
@@ -534,7 +540,7 @@ code {
   display: none;
 }
 
-/* Seamless Night-Book dark artwork directly on --bg-paper with zero box seam */
+/* Keep hero button & image metrics strictly identical across themes */
 [data-theme="night"] .hero-art-btn {
   background: transparent;
   padding: 0;
@@ -547,8 +553,8 @@ code {
   mix-blend-mode: normal;
   filter: none;
   border-radius: 0;
-  -webkit-mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 66%, transparent 100%);
-  mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 66%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 82%, transparent 100%);
+  mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 82%, transparent 100%);
 }
 
 @keyframes heroFloat {
@@ -896,6 +902,15 @@ code {
   font-weight: 700;
   direction: ltr;
   unicode-bidi: isolate;
+  box-shadow: 0 0 0 0 transparent;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.project-card .chip.is-lit {
+  background: var(--chip-bg, var(--surface-code));
+  border-color: var(--chip-bd, var(--border-paper));
+  color: var(--chip-tx, var(--ink));
+  box-shadow: 0 0 0 3px var(--chip-glow, transparent), 0 4px 14px var(--chip-glow, transparent);
 }
 
 .project-actions {
@@ -1751,12 +1766,15 @@ footer {
 
 .notfound-art {
   width: min(100%, 300px);
+  aspect-ratio: 960 / 971;
   margin: 0 auto 14px;
 }
 
 .notfound-art .hero-art-img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
   animation: heroFloat 6s ease-in-out infinite;
 }
 
@@ -1764,8 +1782,8 @@ footer {
   mix-blend-mode: normal;
   filter: none;
   border-radius: 0;
-  -webkit-mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 66%, transparent 100%);
-  mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 66%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 82%, transparent 100%);
+  mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 82%, transparent 100%);
 }
 
 .notfound-code {
@@ -1793,6 +1811,60 @@ footer {
   margin-top: 24px;
 }
 
+/* Astronaut Duck Custom Cursors & Soft Cursor Glow (desktop pointer only) */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 180px;
+  height: 180px;
+  margin: -90px 0 0 -90px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 998;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(34, 70, 184, 0.11) 0%, rgba(233, 93, 44, 0.05) 45%, transparent 72%);
+  will-change: transform, opacity;
+  transition: opacity 0.25s ease;
+}
+
+[data-theme="night"] .cursor-glow {
+  background: radial-gradient(circle, rgba(255, 130, 82, 0.14) 0%, rgba(123, 160, 255, 0.06) 46%, transparent 72%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="night"] body {
+    cursor: url('/cursors/astronaut-duck-cursor-dark-48.png') 5 8, url('/cursors/astronaut-duck-cursor-dark-32.png') 3 5, auto;
+  }
+
+  :root:not([data-theme="night"]) body {
+    cursor: url('/cursors/astronaut-duck-cursor-light-48.png') 5 8, url('/cursors/astronaut-duck-cursor-light-32.png') 3 5, auto;
+  }
+
+  a,
+  button,
+  [role="button"],
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"],
+  p,
+  li,
+  h1,
+  h2,
+  h3,
+  h4,
+  figcaption,
+  code,
+  pre {
+    cursor: text;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1800,6 +1872,9 @@ footer {
   .reveal {
     opacity: 1 !important;
     transform: none !important;
+  }
+  .cursor-glow {
+    display: none !important;
   }
   *, *::before, *::after {
     animation: none !important;
