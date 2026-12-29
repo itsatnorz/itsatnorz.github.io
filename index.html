@@ -49,13 +49,13 @@
 
       <section class="panel telemetry" aria-label="Relay status">
         <span><span class="dot-live" aria-hidden="true"></span><span data-en="Mars relay online" data-fa="رله مریخ فعال">Mars relay online</span></span>
-        <span>London <b id="londonClock">--:--</b></span>
-        <span>Tehran <b id="tehranClock">--:--</b></span>
+        <span><span data-en="London" data-fa="لندن">London</span> <b id="londonClock">--:--</b></span>
+        <span><span data-en="Tehran" data-fa="تهران">Tehran</span> <b id="tehranClock">--:--</b></span>
         <span>SubHardener <b>v1.3.0</b></span>
         <span>AQS <b>v1.0.0</b></span>
         <span>🦆 Duck Approved</span>
         <span class="toy-controls">
-          <button class="toy-badge" id="comboBadge" type="button" title="Drag toys onto each other to combine">🦆 0/4</button>
+          <button class="toy-badge" id="comboBadge" type="button" title="Drag toys onto each other to combine">🦆 0/5</button>
           <button class="toy-mute" id="muteToysBtn" type="button" aria-label="Toggle quack sound" aria-pressed="false">🔊</button>
           <button class="toy-reset" id="resetToysBtn" type="button" data-en="Reset toys" data-fa="چیدمان مجدد">Reset toys</button>
         </span>
@@ -87,7 +87,7 @@
         <article class="panel project-card riveted">
           <a class="project-media" href="SubHardener/" aria-label="SubHardener details page">
             <img src="assets/subhardener-preview.webp" alt="SubHardener fullscreen Persian subtitle preview" width="1200" height="750" loading="eager">
-            <span class="media-cap" data-en="Real app preview" data-fa="پیش‌نمایش واقعی برنامه">Real app preview</span>
+            <span class="media-cap" data-en="Real v1.3.0 capture" data-fa="اسکرین‌شات واقعی v1.3.0">Real v1.3.0 capture</span>
           </a>
           <div class="project-body">
             <div class="badge-row" style="margin-top:0">
@@ -132,7 +132,7 @@
             <h3 class="project-title"><a href="antigravity-quick-switcher/">Antigravity Quick Switcher</a></h3>
             <p class="project-desc"
                data-en="One-click account switching and quota monitoring for Google Antigravity IDE. Native C++20/Win32, offline and local-first, with Smart Handoff, an IDE companion extension, and Persian RTL. Honest about the session files it swaps — no token parsing, nothing leaves your machine."
-               data-fa="سوییچ یک‌کلیکی اکانت و پایش سهمیه برای Google Antigravity IDE؛ بومی C++20/Win32، کاملاً آفلاین و محلی‌محور، با Smart Handoff، افزونه همراه IDE و رابط فارسی راست‌چپ. صادق درباره فایل‌های نشستی که جابه‌جا می‌کند — بدون دستکاری توکن، هیچ داده‌ای از دستگاه خارج نمی‌شود.">One-click account switching and quota monitoring for Google Antigravity IDE. Native C++20/Win32, offline and local-first, with Smart Handoff, an IDE companion extension, and Persian RTL. Honest about the session files it swaps — no token parsing, nothing leaves your machine.</p>
+               data-fa="سوییچ یک‌کلیکی اکانت و پایش سهمیه برای Google Antigravity IDE؛ بومی C++20/Win32، کاملاً آفلاین و محلی‌محور، با Smart Handoff، افزونه همراه IDE و رابط فارسی راست‌به‌چپ. صادق درباره فایل‌های نشستی که جابه‌جا می‌کند — بدون دستکاری توکن، هیچ داده‌ای از دستگاه خارج نمی‌شود.">One-click account switching and quota monitoring for Google Antigravity IDE. Native C++20/Win32, offline and local-first, with Smart Handoff, an IDE companion extension, and Persian RTL. Honest about the session files it swaps — no token parsing, nothing leaves your machine.</p>
             <div class="chips">
               <span class="chip chip-sm">One-click switch</span>
               <span class="chip chip-sm">Quota monitor</span>
@@ -191,62 +191,7 @@
       </div>
     </footer>
   </div>
-  <div class="toy-layer" id="toyLayer" aria-label="Interactive Mars desk objects">
-    <button class="toy" type="button" data-toy="duck" aria-label="Astronaut duck"
-            data-tip-en="quack · 14m delay" data-tip-fa="کواک · ۱۴ دقیقه تأخیر مریخ">
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="24" y1="6" x2="24" y2="11" stroke="#ff8b3d"/>
-        <circle cx="24" cy="5" r="2" fill="#ff8b3d" stroke="none"/>
-        <circle cx="24" cy="24" r="13" fill="#0d1320" stroke="#ffb66b"/>
-        <path d="M16 25c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#dce4f5"/>
-        <circle cx="21" cy="23" r="1.3" fill="#f1f4fa" stroke="none"/>
-        <path d="M26 22.8l2.2.8" stroke="#f1f4fa"/>
-        <path d="M22.5 26.8c2-.9 4.5-.9 6.2.4-1.5 1.7-4.5 1.8-6.2-.4z" fill="#ff8b3d" stroke="#ff8b3d" stroke-width="1"/>
-        <path d="M16 37c2.4-2.1 5.1-3 8-3s5.6.9 8 3" stroke="#dce4f5"/>
-        <line x1="15" y1="35.5" x2="33" y2="35.5" stroke="#ff8b3d" stroke-width="1.5"/>
-      </svg>
-    </button>
-
-    <button class="toy" type="button" data-toy="rocket" aria-label="Mars rocket"
-            data-tip-en="orbit steady · no telemetry" data-tip-fa="مدار ثابت · بدون تله‌متری">
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M24 8c5.5 5 8 11.5 8 18.5v4.5H16v-4.5C16 19.5 18.5 13 24 8z" fill="#0d1320" stroke="#dce4f5"/>
-        <circle cx="24" cy="21" r="3.6" stroke="#ffb66b"/>
-        <path d="M16 25l-5.5 5.5V35l5.5-2.5" stroke="#ff8b3d"/>
-        <path d="M32 25l5.5 5.5V35L32 32.5" stroke="#ff8b3d"/>
-        <line x1="20" y1="31" x2="28" y2="31" stroke="#dce4f5"/>
-        <path d="M21 35l3 5 3-5" stroke="#ff8b3d"/>
-        <circle cx="24" cy="34.5" r="1.3" fill="#ffb66b" stroke="none"/>
-      </svg>
-    </button>
-
-    <button class="toy" type="button" data-toy="coffee" aria-label="Space coffee mug"
-            data-tip-en="coffee > latency" data-tip-fa="مشکل اصلی قهوه‌ست">
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path class="steam" d="M18 15c0-2.2 2-2.8 2-5" stroke="#ffb66b"/>
-        <path class="steam steam-2" d="M25 14.5c0-2.2 2-2.8 2-5" stroke="#ff8b3d"/>
-        <path d="M12 19h20v13a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6V19z" fill="#0d1320" stroke="#dce4f5"/>
-        <path d="M32 22h3a4 4 0 0 1 0 8h-3" stroke="#dce4f5"/>
-        <line x1="12.5" y1="27" x2="31.5" y2="27" stroke="#ff8b3d" stroke-width="2"/>
-        <line x1="11" y1="19" x2="33" y2="19" stroke="#ffb66b"/>
-      </svg>
-    </button>
-
-    <button class="toy" type="button" data-toy="mars" aria-label="Mini Mars planet"
-            data-tip-en="mars · awaiting quack" data-tip-fa="مریخ · منتظر کواک">
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <g class="mars-flag">
-          <line x1="24" y1="14" x2="24" y2="4" stroke="#dce4f5" stroke-width="1.6"/>
-          <path d="M24 4.5l9 2.8-9 2.8z" fill="#ff8b3d" stroke="#ffb66b" stroke-width="1"/>
-        </g>
-        <ellipse cx="24" cy="27" rx="18" ry="5.5" transform="rotate(-14 24 27)" stroke="#ffb66b" stroke-opacity="0.65" stroke-width="1.4"/>
-        <circle cx="24" cy="26" r="11.5" fill="#1b1212" stroke="#ff8b3d" stroke-width="1.8"/>
-        <circle cx="19.5" cy="22.5" r="2.1" stroke="#ffb66b" stroke-width="1.2"/>
-        <circle cx="28" cy="29.5" r="1.5" stroke="#ff8b3d" stroke-width="1.2"/>
-        <circle cx="26.5" cy="21" r="1" fill="#ffb66b" stroke="none"/>
-      </svg>
-    </button>
-  </div>
+  <div class="toy-layer" id="toyLayer" aria-label="Interactive Mars desk objects"></div>
   <script src="assets/site.js"></script>
 </body>
 </html>
