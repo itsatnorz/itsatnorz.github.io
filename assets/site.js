@@ -108,56 +108,169 @@
   updateClocks();
   setInterval(updateClocks, 30000);
 
-  // Subtle minimal starfield (18–24 faint stars, respects prefers-reduced-motion)
+  // Two-layer parallax starfield (~36–44 refined stars) + subtle shooting star every 8–12s
   const canvas = document.getElementById("stars");
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (canvas && canvas.getContext) {
     const ctx = canvas.getContext("2d");
     let stars = [];
+    let targetMx = 0;
+    let targetMy = 0;
     let mx = 0;
     let my = 0;
+    let meteor = null;
+    let nextMeteorAt = performance.now() + 4500 + Math.random() * 4500;
 
     function resize() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const count = Math.min(24, Math.max(18, Math.floor((canvas.width * canvas.height) / 56000)));
-      stars = Array.from({ length: count }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        s: Math.random() > 0.78 ? 2 : 1.5,
-        p: Math.random() * Math.PI * 2,
-        v: Math.random() * 0.018 + 0.008,
-        base: Math.random() * 0.14 + 0.12,
-        mars: Math.random() > 0.65
-      }));
+      const count = Math.min(44, Math.max(36, Math.floor((canvas.width * canvas.height) / 28000)));
+      stars = Array.from({ length: count }, (_, idx) => {
+        const near = idx % 3 === 0;
+        return {
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          s: near ? (Math.random() > 0.6 ? 2.2 : 1.7) : (Math.random() > 0.7 ? 1.3 : 1.0),
+          depth: near ? 1.0 : 0.38,
+          p: Math.random() * Math.PI * 2,
+          v: near ? (Math.random() * 0.025 + 0.012) : (Math.random() * 0.01 + 0.004),
+          base: near ? (Math.random() * 0.16 + 0.22) : (Math.random() * 0.11 + 0.10),
+          mars: Math.random() > 0.66
+        };
+      });
       if (reduced) draw(0);
+    }
+
+    function spawnMeteor(now) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const startX = Math.random() * w * 0.55;
+      const startY = Math.random() * h * 0.32;
+      const speed = 10 + Math.random() * 4;
+      const angle = (18 + Math.random() * 14) * (Math.PI / 180);
+      meteor = {
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        len: 75 + Math.random() * 35,
+        born: now,
+        life: 620
+      };
     }
 
     function draw(t) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!reduced) {
+        mx += (targetMx - mx) * 0.06;
+        my += (targetMy - my) * 0.06;
+      }
+
       for (const o of stars) {
         if (!reduced) {
           o.y += o.v;
-          if (o.y > canvas.height + 4) o.y = -4;
+          if (o.y > canvas.height + 6) o.y = -6;
         }
-        const alpha = reduced ? o.base + 0.08 : o.base + 0.18 * Math.abs(Math.sin(t / 2400 + o.p));
+        const alpha = reduced
+          ? o.base + 0.06
+          : o.base + (o.depth > 0.7 ? 0.22 : 0.12) * Math.abs(Math.sin(t / 2300 + o.p));
         ctx.globalAlpha = alpha;
         ctx.fillStyle = o.mars ? "#ffb25e" : "#dce6ff";
-        const px = Math.round(o.x + mx * (o.s * 0.45));
-        const py = Math.round(o.y + my * (o.s * 0.45));
+        const px = Math.round(o.x + mx * o.depth * 14);
+        const py = Math.round(o.y + my * o.depth * 11);
         ctx.fillRect(px, py, o.s, o.s);
       }
+
+      if (!reduced) {
+        if (!meteor && t >= nextMeteorAt) {
+          spawnMeteor(t);
+          nextMeteorAt = t + 8000 + Math.random() * 4000;
+        }
+        if (meteor) {
+          const age = t - meteor.born;
+          if (age >= meteor.life) {
+            meteor = null;
+          } else {
+            const p = age / meteor.life;
+            const alpha = Math.sin(p * Math.PI) * 0.78;
+            meteor.x += meteor.vx;
+            meteor.y += meteor.vy;
+            const mag = Math.hypot(meteor.vx, meteor.vy);
+            const tx = meteor.x - (meteor.vx / mag) * meteor.len;
+            const ty = meteor.y - (meteor.vy / mag) * meteor.len;
+            const grad = ctx.createLinearGradient(tx, ty, meteor.x, meteor.y);
+            grad.addColorStop(0, "rgba(255, 139, 61, 0)");
+            grad.addColorStop(0.7, "rgba(255, 182, 107, 0.7)");
+            grad.addColorStop(1, "rgba(255, 248, 238, 1)");
+            ctx.globalAlpha = alpha;
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(tx, ty);
+            ctx.lineTo(meteor.x, meteor.y);
+            ctx.stroke();
+            ctx.fillStyle = "#fff8ee";
+            ctx.beginPath();
+            ctx.arc(meteor.x, meteor.y, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
       if (!reduced) requestAnimationFrame(draw);
     }
 
     window.addEventListener("pointermove", (e) => {
       if (reduced) return;
-      mx = (e.clientX / window.innerWidth - 0.5) * 6;
-      my = (e.clientY / window.innerHeight - 0.5) * 5;
+      targetMx = (e.clientX / window.innerWidth - 0.5) * 2;
+      targetMy = (e.clientY / window.innerHeight - 0.5) * 2;
     }, { passive: true });
     window.addEventListener("resize", resize);
     resize();
     if (!reduced) requestAnimationFrame(draw);
+  }
+
+  // Cosmic cursor spotlight on cards & micro star sparkles on hovered skill chips
+  if (!reduced) {
+    const spotlightCards = document.querySelectorAll(".hero, .project-card, .feature-item, .cross-link");
+    spotlightCards.forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(1)}px`);
+        card.style.setProperty("--my", `${(e.clientY - r.top).toFixed(1)}px`);
+      }, { passive: true });
+    });
+
+    const sparkleSvg = '<svg viewBox="0 0 12 12" width="100%" height="100%" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6l-4.6 1.4L6 12 4.6 7.4 0 6l4.6-1.4z" fill="currentColor"/></svg>';
+    document.querySelectorAll(".chips .chip").forEach((chip) => {
+      chip.addEventListener("pointerenter", () => {
+        const r = chip.getBoundingClientRect();
+        const count = 3 + Math.floor(Math.random() * 3); // 3–5 micro stars
+        const colors = ["#fff4dc", "#ffb66b", "#ff8b3d", "#9edbff"];
+        for (let i = 0; i < count; i++) {
+          const sp = document.createElement("span");
+          sp.className = "star-sparkle";
+          sp.innerHTML = sparkleSvg;
+          sp.style.color = colors[i % colors.length];
+          const edgeX = r.left + Math.random() * r.width;
+          const edgeY = i % 2 === 0 ? r.top - 4 : r.bottom - 5;
+          sp.style.left = Math.round(edgeX) + "px";
+          sp.style.top = Math.round(edgeY) + "px";
+          document.body.appendChild(sp);
+          const dx = (Math.random() - 0.5) * 26;
+          const dy = (i % 2 === 0 ? -1 : 1) * (10 + Math.random() * 14);
+          const dur = 520 + Math.random() * 240;
+          if (sp.animate) {
+            sp.animate([
+              { transform: "translate(0,0) scale(0.4) rotate(0deg)", opacity: 0 },
+              { transform: `translate(${(dx * 0.45).toFixed(1)}px, ${(dy * 0.45).toFixed(1)}px) scale(1.1) rotate(30deg)`, opacity: 1, offset: 0.35 },
+              { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(0.2) rotate(75deg)`, opacity: 0 }
+            ], { duration: dur, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "forwards" });
+          }
+          setTimeout(() => sp.remove(), dur + 60);
+        }
+      });
+    });
   }
 
   // 4 frameless colorful SVG toys + 5 physical interactions (docking on Mars, flight arc, wing flap, turbo flame)
