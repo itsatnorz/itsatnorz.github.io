@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title data-title-en="SubHardener v1.3.0 — Persian Subtitle Hardsubbing · Ata" data-title-fa="SubHardener v1.3.0 — هاردساب زیرنویس فارسی · Ata">SubHardener v1.3.0 — Persian Subtitle Hardsubbing · Ata</title>
+  <meta name="description" content="Burn Persian subtitles into video properly with connected letters, ZWNJ, mixed Persian/English text, Eco Mode, Duck Mode, GPU/CPU control, and offline FFmpeg. v1.3.0 for Windows and Ubuntu.">
+  <link rel="icon" href="../avatar.webp">
+  <link rel="canonical" href="https://itsatnorz.github.io/SubHardener/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://itsatnorz.github.io/SubHardener/">
+  <meta property="og:title" content="SubHardener v1.3.0 — Persian subtitles, burned in properly 🦆">
+  <meta property="og:description" content="Offline desktop app for Windows and Ubuntu. Connected Persian letters, ZWNJ, Eco Mode, Duck Mode, GPU control, and bundled Vazirmatn.">
+  <meta property="og:image" content="https://itsatnorz.github.io/assets/subhardener-preview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SubHardener v1.3.0 — Persian subtitles, burned in properly 🦆">
+  <meta name="twitter:description" content="Offline desktop app for Windows and Ubuntu. Built with Rust, Tauri 2, and TypeScript.">
+  <meta name="twitter:image" content="https://itsatnorz.github.io/assets/subhardener-preview.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand-pill" href="../" aria-label="Back to Mars Relay home">🦆 MARS RELAY</a>
+      <div class="topbar-actions">
+        <a class="nav-link" href="../" data-en="← Home" data-fa="→ صفحه اصلی">← Home</a>
+        <button class="lang-btn" id="langBtn" type="button">فارسی</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel hero">
+        <div class="hero-grid">
+          <img class="avatar" src="../avatar.webp" alt="Duck astronaut mascot" width="88" height="88">
+          <div>
+            <span class="hero-kicker" data-en="RUST + TAURI 2 + TYPESCRIPT · OFFLINE" data-fa="RUST + TAURI 2 + TYPESCRIPT · کاملاً آفلاین">RUST + TAURI 2 + TYPESCRIPT · OFFLINE</span>
+            <h1 class="page-title">SubHardener 🦆</h1>
+          </div>
+        </div>
+        <div class="badge-row">
+          <span class="badge badge-ver">v1.3.0</span>
+          <span class="badge badge-mars">Duck Approved</span>
+          <span class="badge">Windows x64</span>
+          <span class="badge">Ubuntu amd64</span>
+          <span class="badge">GPL-3.0</span>
+        </div>
+        <p class="lead"
+           data-en="Takes a video and a Persian subtitle, renders the subtitle into the picture with FFmpeg/libass, and outputs an H.264 file that plays cleanly on TVs, phones, and players that handle Persian badly. No disconnected letters, no uploads, no telemetry."
+           data-fa="یک ویدیو و یک زیرنویس فارسی می‌گیرد، زیرنویس را با FFmpeg و libass درست داخل تصویر می‌چسباند و فایل H.264 می‌سازد که روی تلویزیون، گوشی و پلیرهایی که با فارسی مشکل دارند تمیز پخش شود. بدون حروف بریده، بدون آپلود و بدون تله‌متری.">Takes a video and a Persian subtitle, renders the subtitle into the picture with FFmpeg/libass, and outputs an H.264 file that plays cleanly on TVs, phones, and players that handle Persian badly. No disconnected letters, no uploads, no telemetry.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/itsatnorz/SubHardener/releases/tag/v1.3.0" data-en="Download v1.3.0 ↗" data-fa="دانلود v1.3.0 ↗">Download v1.3.0 ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/itsatnorz/SubHardener">GitHub ↗</a>
+          <a class="btn btn-ghost" href="../" data-en="Back to all projects" data-fa="بازگشت به پروژه‌ها">Back to all projects</a>
+        </div>
+      </section>
+
+      <div class="section-head">
+        <h2 class="section-title" data-en="Real screenshots" data-fa="اسکرین‌شات‌های واقعی">Real screenshots</h2>
+        <span class="section-sub" data-en="Click any image to enlarge · from SubHardener repo docs" data-fa="برای بزرگ‌نمایی کلیک کنید · از مستندات مخزن SubHardener">Click any image to enlarge · from SubHardener repo docs</span>
+      </div>
+      <div class="gallery">
+        <figure class="shot full">
+          <button type="button" data-zoom="../assets/subhardener-preview.webp" data-alt="SubHardener fullscreen Persian subtitle preview">
+            <img src="../assets/subhardener-preview.webp" alt="SubHardener fullscreen Persian subtitle preview" width="1200" height="750">
+          </button>
+          <figcaption data-en="Fullscreen subtitle preview with live size, margin, outline, color, and background controls." data-fa="پیش‌نمایش تمام‌صفحه زیرنویس با کنترل زنده اندازه، فاصله از پایین، حاشیه، رنگ و پس‌زمینه.">Fullscreen subtitle preview with live size, margin, outline, color, and background controls.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-zoom="../assets/subhardener-dark.webp" data-alt="SubHardener dark mode interface">
+            <img src="../assets/subhardener-dark.webp" alt="SubHardener dark mode interface" width="1200" height="827" loading="lazy">
+          </button>
+          <figcaption data-en="Dark mode workspace (archived capture from repo docs)." data-fa="نمای تم تیره برنامه (تصویر ثبت‌شده در مستندات مخزن).">Dark mode workspace (archived capture from repo docs).</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-zoom="../assets/subhardener-light.webp" data-alt="SubHardener light mode interface">
+            <img src="../assets/subhardener-light.webp" alt="SubHardener light mode interface" width="1200" height="827" loading="lazy">
+          </button>
+          <figcaption data-en="Light mode workspace (archived capture from repo docs)." data-fa="نمای تم روشن برنامه (تصویر ثبت‌شده در مستندات مخزن).">Light mode workspace (archived capture from repo docs).</figcaption>
+        </figure>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title" data-en="Features" data-fa="قابلیت‌ها">Features</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <h3 data-en="Correct Persian RTL &amp; ZWNJ" data-fa="شکل‌دهی درست فارسی و نیم‌فاصله">Correct Persian RTL &amp; ZWNJ</h3>
+          <p data-en="Connected letters, half-space (ZWNJ), mixed Persian/English lines, numbers, dates, and punctuation stay in order." data-fa="حروف چسبان، نیم‌فاصله، جمله‌های ترکیبی فارسی/انگلیسی، عددها، تاریخ و علائم نگارشی با ترتیب درست رندر می‌شوند.">Connected letters, half-space (ZWNJ), mixed Persian/English lines, numbers, dates, and punctuation stay in order.</p>
+        </div>
+        <div class="feature-item">
+          <h3 data-en="Eco Mode &amp; Duck Mode" data-fa="Eco Mode و Duck Mode">Eco Mode &amp; Duck Mode</h3>
+          <p data-en="Opt-in Eco Mode caps threads and lowers FFmpeg priority on Windows. Duck Mode toggles a subtle accent theme with Ctrl+Shift+D." data-fa="حالت Eco مصرف CPU را محدود و اولویت FFmpeg را کم می‌کند. Duck Mode تم اردکی ظریف را با Ctrl+Shift+D فعال می‌کند.">Opt-in Eco Mode caps threads and lowers FFmpeg priority on Windows. Duck Mode toggles a subtle accent theme with Ctrl+Shift+D.</p>
+        </div>
+        <div class="feature-item">
+          <h3 data-en="GPU / CPU Control &amp; ETA" data-fa="کنترل GPU / CPU و زمان تخمینی (ETA)">GPU / CPU Control &amp; ETA</h3>
+          <p data-en="Auto, explicit GPU (NVENC / Quick Sync / AMF with libx264 fallback), or CPU encoding. ETA tracks recent encode speed." data-fa="انتخاب خودکار، GPU مشخص (NVENC / Quick Sync / AMF با بازگشت به libx264) یا CPU، همراه با ETA بر پایه سرعت واقعی اخیر.">Auto, explicit GPU (NVENC / Quick Sync / AMF with libx264 fallback), or CPU encoding. ETA tracks recent encode speed.</p>
+        </div>
+        <div class="feature-item">
+          <h3 data-en="Bundled FFmpeg &amp; Vazirmatn" data-fa="FFmpeg و فونت وزیرمتن داخلی">Bundled FFmpeg &amp; Vazirmatn</h3>
+          <p data-en="Windows packages ship FFmpeg and Vazirmatn inside. Ubuntu .deb and AppImage packages use the system FFmpeg." data-fa="نسخه‌های ویندوز FFmpeg و وزیرمتن را همراه دارند؛ بسته‌های .deb و AppImage اوبونتو از FFmpeg سیستم استفاده می‌کنند.">Windows packages ship FFmpeg and Vazirmatn inside. Ubuntu .deb and AppImage packages use the system FFmpeg.</p>
+        </div>
+        <div class="feature-item">
+          <h3 data-en="Legacy encodings &amp; formats" data-fa="کدینگ‌های قدیمی و فرمت‌های متنوع">Legacy encodings &amp; formats</h3>
+          <p data-en="Handles SRT, ASS, SSA, VTT, SUB, embedded text tracks, UTF-8, UTF-16, and Windows-1256 without modifying your source files." data-fa="پشتیبانی از SRT، ASS، SSA، VTT، SUB، زیرنویس داخلی ویدیو و کدینگ‌های UTF-8، UTF-16 و Windows-1256 بدون تغییر فایل اصلی.">Handles SRT, ASS, SSA, VTT, SUB, embedded text tracks, UTF-8, UTF-16, and Windows-1256 without modifying your source files.</p>
+        </div>
+        <div class="feature-item">
+          <h3 data-en="Offline &amp; atomic writes" data-fa="آفلاین و خروجی اتمیک">Offline &amp; atomic writes</h3>
+          <p data-en="No accounts, uploads, or tracking. Writes to a temporary file and never overwrites existing outputs." data-fa="بدون حساب کاربری، آپلود یا ردیابی. خروجی در فایل موقت ساخته می‌شود و روی فایل‌های قبلی بازنویسی نمی‌شود.">No accounts, uploads, or tracking. Writes to a temporary file and never overwrites existing outputs.</p>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title" data-en="Downloads — v1.3.0" data-fa="دانلود — نسخه v1.3.0">Downloads — v1.3.0</h2>
+        <span class="section-sub" data-en="Sizes from GitHub Releases API (v1.3.0)" data-fa="حجم‌ها مستقیم از GitHub Releases API (v1.3.0)">Sizes from GitHub Releases API (v1.3.0)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-en="File" data-fa="فایل">File</th>
+              <th data-en="Size" data-fa="حجم">Size</th>
+              <th data-en="Notes" data-fa="توضیح">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>SubHardener_1.3.0_x64-setup-lite.exe</code></td>
+              <td>25.2 MB</td>
+              <td data-en="Windows Lite (bundled minimal FFmpeg, CPU only)" data-fa="ویندوز Lite (FFmpeg حداقلی داخلی، فقط CPU)">Windows Lite (bundled minimal FFmpeg, CPU only)</td>
+            </tr>
+            <tr>
+              <td><code>SubHardener_1.3.0_x64-setup-full.exe</code></td>
+              <td>124.5 MB</td>
+              <td data-en="Windows Full (complete FFmpeg, GPU support)" data-fa="ویندوز Full (FFmpeg کامل با پشتیبانی GPU)">Windows Full (complete FFmpeg, GPU support)</td>
+            </tr>
+            <tr>
+              <td><code>SubHardener_1.3.0_x64_en-US-full.msi</code></td>
+              <td>176.1 MB</td>
+              <td data-en="Windows Full MSI installer" data-fa="نصب‌کننده MSI نسخه Full ویندوز">Windows Full MSI installer</td>
+            </tr>
+            <tr>
+              <td><code>SubHardener_1.3.0_amd64-ubuntu.deb</code></td>
+              <td>3.9 MB</td>
+              <td data-en="Ubuntu/Debian (uses system FFmpeg)" data-fa="اوبونتو/دبیان (از FFmpeg سیستم استفاده می‌کند)">Ubuntu/Debian (uses system FFmpeg)</td>
+            </tr>
+            <tr>
+              <td><code>SubHardener_1.3.0_amd64-ubuntu.AppImage</code></td>
+              <td>78.5 MB</td>
+              <td data-en="Portable Ubuntu AppImage (uses system FFmpeg)" data-fa="AppImage قابل‌حمل اوبونتو (از FFmpeg سیستم استفاده می‌کند)">Portable Ubuntu AppImage (uses system FFmpeg)</td>
+            </tr>
+            <tr>
+              <td><code>SHA256SUMS.txt</code></td>
+              <td>516 B</td>
+              <td data-en="Verify checksums before running" data-fa="برای بررسی صحت فایل‌ها قبل از اجرا">Verify checksums before running</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <span data-en="Windows installers are not code-signed yet. SmartScreen may show a warning on first run — compare your download against SHA256SUMS.txt on the release page."
+              data-fa="نصب‌کننده‌های ویندوز فعلاً امضای دیجیتال (Code Signing) ندارند و ممکن است SmartScreen هشدار بدهد. پیش از اجرا، فایل دانلودشده را با SHA256SUMS.txt در صفحه ریلیز تطبیق دهید.">Windows installers are not code-signed yet. SmartScreen may show a warning on first run — compare your download against SHA256SUMS.txt on the release page.</span>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title" data-en="Also on Mars Relay" data-fa="پروژه دیگر">Also on Mars Relay</h2>
+      </div>
+      <section class="panel cross-link">
+        <div>
+          <h3>Antigravity Quick Switcher · v1.0.0</h3>
+          <p data-en="Native C++20/Win32 account switcher and quota monitor for Google Antigravity IDE." data-fa="سوییچ یک‌کلیکی اکانت و پایش سهمیه برای Google Antigravity IDE با C++20 و Win32.">Native C++20/Win32 account switcher and quota monitor for Google Antigravity IDE.</p>
+        </div>
+        <a class="btn btn-secondary" href="../antigravity-quick-switcher/" data-en="View project →" data-fa="مشاهده پروژه ←">View project →</a>
+      </section>
+    </main>
+
+    <footer>
+      <span>Ata · Mars · 🦆🪐</span>
+      <div class="footer-links">
+        <a href="../" data-en="Home" data-fa="صفحه اصلی">Home</a>
+        <a href="https://github.com/itsatnorz/SubHardener">GitHub ↗</a>
+        <a href="https://itsatnorz.github.io/">itsatnorz.github.io</a>
+      </div>
+    </footer>
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>
