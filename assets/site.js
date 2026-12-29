@@ -166,8 +166,18 @@
   const resetToysBtn = document.getElementById("resetToysBtn");
   const comboBadge = document.getElementById("comboBadge");
   const muteToysBtn = document.getElementById("muteToysBtn");
-  const telemetryBar = document.querySelector(".telemetry");
+  const telemetryBar = document.querySelector(".telemetry, .toy-strip");
   const wrapEl = document.querySelector(".wrap");
+
+  if (toyLayer && toyLayer.children.length === 0) {
+    toyLayer.innerHTML = [
+      `<button class="toy" type="button" data-toy="duck" aria-label="Astronaut duck" data-tip-en="quack · 14m delay" data-tip-fa="کواک · ۱۴ دقیقه تأخیر مریخ"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="24" y1="6" x2="24" y2="11" stroke="#ff8b3d"/><circle cx="24" cy="5" r="2" fill="#ff8b3d" stroke="none"/><circle cx="24" cy="24" r="13" fill="#0d1320" stroke="#ffb66b"/><path d="M16 25c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#dce4f5"/><circle cx="21" cy="23" r="1.3" fill="#f1f4fa" stroke="none"/><path d="M26 22.8l2.2.8" stroke="#f1f4fa"/><path d="M22.5 26.8c2-.9 4.5-.9 6.2.4-1.5 1.7-4.5 1.8-6.2-.4z" fill="#ff8b3d" stroke="#ff8b3d" stroke-width="1"/><path d="M16 37c2.4-2.1 5.1-3 8-3s5.6.9 8 3" stroke="#dce4f5"/><line x1="15" y1="35.5" x2="33" y2="35.5" stroke="#ff8b3d" stroke-width="1.5"/></svg></button>`,
+      `<button class="toy" type="button" data-toy="rocket" aria-label="Mars rocket" data-tip-en="orbit steady · no telemetry" data-tip-fa="مدار ثابت · بدون تله‌متری"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8c5.5 5 8 11.5 8 18.5v4.5H16v-4.5C16 19.5 18.5 13 24 8z" fill="#0d1320" stroke="#dce4f5"/><circle cx="24" cy="21" r="3.6" stroke="#ffb66b"/><path d="M16 25l-5.5 5.5V35l5.5-2.5" stroke="#ff8b3d"/><path d="M32 25l5.5 5.5V35L32 32.5" stroke="#ff8b3d"/><line x1="20" y1="31" x2="28" y2="31" stroke="#dce4f5"/><path d="M21 35l3 5 3-5" stroke="#ff8b3d"/><circle cx="24" cy="34.5" r="1.3" fill="#ffb66b" stroke="none"/></svg></button>`,
+      `<button class="toy" type="button" data-toy="coffee" aria-label="Space coffee mug" data-tip-en="coffee > latency" data-tip-fa="مشکل اصلی قهوه‌ست"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="steam" d="M18 15c0-2.2 2-2.8 2-5" stroke="#ffb66b"/><path class="steam steam-2" d="M25 14.5c0-2.2 2-2.8 2-5" stroke="#ff8b3d"/><path d="M12 19h20v13a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6V19z" fill="#0d1320" stroke="#dce4f5"/><path d="M32 22h3a4 4 0 0 1 0 8h-3" stroke="#dce4f5"/><line x1="12.5" y1="27" x2="31.5" y2="27" stroke="#ff8b3d" stroke-width="2"/><line x1="11" y1="19" x2="33" y2="19" stroke="#ffb66b"/></svg></button>`,
+      `<button class="toy" type="button" data-toy="mars" aria-label="Mini Mars planet" data-tip-en="mars · awaiting quack" data-tip-fa="مریخ · منتظر کواک"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="mars-flag"><line x1="24" y1="14" x2="24" y2="4" stroke="#dce4f5" stroke-width="1.6"/><path d="M24 4.5l9 2.8-9 2.8z" fill="#ff8b3d" stroke="#ffb66b" stroke-width="1"/></g><ellipse cx="24" cy="27" rx="18" ry="5.5" transform="rotate(-14 24 27)" stroke="#ffb66b" stroke-opacity="0.65" stroke-width="1.4"/><circle cx="24" cy="26" r="11.5" fill="#1b1212" stroke="#ff8b3d" stroke-width="1.8"/><circle cx="19.5" cy="22.5" r="2.1" stroke="#ffb66b" stroke-width="1.2"/><circle cx="28" cy="29.5" r="1.5" stroke="#ff8b3d" stroke-width="1.2"/><circle cx="26.5" cy="21" r="1" fill="#ffb66b" stroke="none"/></svg></button>`
+    ].join("");
+  }
+
   const toyEls = Array.from(document.querySelectorAll(".toy[data-toy]"));
 
   if (toyLayer && toyEls.length > 0) {
@@ -797,35 +807,210 @@
     if (!reduced) requestAnimationFrame(stepToys);
   }
 
-  // Accessible screenshot lightbox for project detail pages
+  // Accessible screenshot lightbox with Prev/Next navigation & keyboard support
   const zoomTriggers = Array.from(document.querySelectorAll("[data-zoom]"));
   if (zoomTriggers.length > 0) {
     const lb = document.createElement("div");
     lb.className = "lightbox";
     lb.setAttribute("role", "dialog");
     lb.setAttribute("aria-modal", "true");
-    lb.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close">×</button><img alt="">';
+    lb.innerHTML = [
+      '<button class="lightbox-close" type="button" aria-label="Close">×</button>',
+      '<div class="lightbox-stage"><img alt=""></div>',
+      '<div class="lightbox-cap"></div>',
+      '<div class="lightbox-bar">',
+      '  <button class="lightbox-nav" type="button" data-lb-prev aria-label="Previous screenshot">←</button>',
+      '  <span data-lb-count>1 / 1</span>',
+      '  <button class="lightbox-nav" type="button" data-lb-next aria-label="Next screenshot">→</button>',
+      '</div>'
+    ].join("");
     const lbImg = lb.querySelector("img");
-    const lbClose = lb.querySelector("button");
+    const lbCap = lb.querySelector(".lightbox-cap");
+    const lbCount = lb.querySelector("[data-lb-count]");
+    const lbClose = lb.querySelector(".lightbox-close");
+    const lbPrev = lb.querySelector("[data-lb-prev]");
+    const lbNext = lb.querySelector("[data-lb-next]");
     document.body.appendChild(lb);
+
+    let activeIdx = 0;
+
+    function showSlide(idx) {
+      activeIdx = (idx + zoomTriggers.length) % zoomTriggers.length;
+      const trg = zoomTriggers[activeIdx];
+      lbImg.src = trg.dataset.zoom;
+      lbImg.alt = trg.dataset.alt || "";
+      const figCap = trg.closest("figure")?.querySelector("figcaption");
+      lbCap.textContent = figCap ? figCap.textContent : (trg.dataset.alt || "");
+      lbCount.textContent = `${activeIdx + 1} / ${zoomTriggers.length}`;
+      const multi = zoomTriggers.length > 1;
+      lbPrev.hidden = !multi;
+      lbNext.hidden = !multi;
+      lbCount.hidden = !multi;
+    }
 
     const close = () => lb.classList.remove("open");
     lbClose.addEventListener("click", close);
+    lbPrev.addEventListener("click", (e) => { e.stopPropagation(); showSlide(activeIdx - 1); });
+    lbNext.addEventListener("click", (e) => { e.stopPropagation(); showSlide(activeIdx + 1); });
     lb.addEventListener("click", (e) => {
       if (e.target === lb) close();
     });
     document.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
       if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") showSlide(activeIdx - 1);
+      else if (e.key === "ArrowRight") showSlide(activeIdx + 1);
     });
 
-    zoomTriggers.forEach((btn) => {
+    zoomTriggers.forEach((btn, i) => {
       btn.addEventListener("click", () => {
-        lbImg.src = btn.dataset.zoom;
-        lbImg.alt = btn.dataset.alt || "";
+        showSlide(i);
         lb.classList.add("open");
       });
     });
   }
 
+  // 1-click Copy command buttons
+  const copyButtons = Array.from(document.querySelectorAll("[data-copy-cmd]"));
+  function syncCopyLabels() {
+    copyButtons.forEach((btn) => {
+      if (!btn.classList.contains("copied")) {
+        btn.textContent = lang === "fa" ? "کپی" : "Copy";
+      }
+    });
+  }
+  async function writeClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { await navigator.clipboard.writeText(text); return true; } catch {}
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+  copyButtons.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const cmd = btn.dataset.copyCmd || "";
+      if (!cmd) return;
+      const ok = await writeClipboard(cmd);
+      if (ok) {
+        btn.classList.add("copied");
+        btn.textContent = lang === "fa" ? "کپی شد ✓" : "Copied ✓";
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          syncCopyLabels();
+        }, 1800);
+      }
+    });
+  });
+
+  // Live GitHub Stars, total Release Downloads & Latest Tag (10-min sessionStorage cache, silent fallback)
+  const statGroups = Array.from(document.querySelectorAll("[data-gh-stats]"));
+  const GH_TTL_MS = 10 * 60 * 1000;
+  const numFmt = new Intl.NumberFormat("en-US");
+
+  async function fetchJsonTimed(url, ms) {
+    const ctrl = new AbortController();
+    const tid = setTimeout(() => ctrl.abort(), ms);
+    try {
+      const res = await fetch(url, {
+        signal: ctrl.signal,
+        headers: { Accept: "application/vnd.github+json" }
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(tid);
+    }
+  }
+
+  async function loadRepoStats(slug) {
+    const cacheKey = "gh_stats_" + slug;
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
+      if (cached && typeof cached.ts === "number" && (Date.now() - cached.ts < GH_TTL_MS)) {
+        return cached;
+      }
+    } catch {}
+
+    const [repoData, releasesData] = await Promise.all([
+      fetchJsonTimed(`https://api.github.com/repos/${slug}`, 5500),
+      fetchJsonTimed(`https://api.github.com/repos/${slug}/releases?per_page=100`, 5500)
+    ]);
+    if (!repoData || typeof repoData.stargazers_count !== "number") return null;
+
+    let downloads = 0;
+    let tag = "";
+    if (Array.isArray(releasesData)) {
+      for (const rel of releasesData) {
+        if (!rel || rel.draft) continue;
+        if (!tag && rel.tag_name) tag = String(rel.tag_name);
+        if (Array.isArray(rel.assets)) {
+          for (const a of rel.assets) {
+            if (a && typeof a.download_count === "number") {
+              downloads += a.download_count;
+            }
+          }
+        }
+      }
+    }
+
+    const payload = {
+      ts: Date.now(),
+      stars: repoData.stargazers_count,
+      downloads,
+      tag
+    };
+    try { sessionStorage.setItem(cacheKey, JSON.stringify(payload)); } catch {}
+    return payload;
+  }
+
+  if (statGroups.length > 0) {
+    const slugs = Array.from(new Set(statGroups.map((el) => el.dataset.ghStats).filter(Boolean)));
+    slugs.forEach(async (slug) => {
+      const stats = await loadRepoStats(slug);
+      if (!stats) return;
+      statGroups
+        .filter((el) => el.dataset.ghStats === slug)
+        .forEach((el) => {
+          const compact = el.dataset.ghCompact === "1";
+          const items = [
+            { text: `★ ${numFmt.format(stats.stars)}`, title: "GitHub Stars" },
+            { text: `↓ ${numFmt.format(stats.downloads)}`, title: "Total Release Downloads" }
+          ];
+          if (!compact && stats.tag) {
+            items.push({ text: stats.tag, title: "Latest Release" });
+          }
+          el.textContent = "";
+          items.forEach((item) => {
+            const span = document.createElement("span");
+            span.className = "badge badge-gh";
+            span.title = item.title;
+            span.textContent = item.text;
+            el.appendChild(span);
+          });
+          el.hidden = false;
+        });
+    });
+  }
+
+  if (langBtn) {
+    langBtn.addEventListener("click", () => {
+      setTimeout(syncCopyLabels, 0);
+    });
+  }
+
+  syncCopyLabels();
   applyLang();
 })();
