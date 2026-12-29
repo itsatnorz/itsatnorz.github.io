@@ -492,20 +492,30 @@ code {
   mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 76%, transparent 100%);
 }
 
-/* In Night mode, frame the cream illustrations cleanly as lit storybook plates */
+/* Dual Light / Night-Book Artwork Toggle */
+[data-theme="night"] .art-light {
+  display: none;
+}
+
+:root:not([data-theme="night"]) .art-dark {
+  display: none;
+}
+
+/* Seamless Night-Book dark artwork directly on --bg-paper with zero box seam */
 [data-theme="night"] .hero-art-btn {
-  background: #F6F2E9;
-  padding: 8px;
-  border: 2px solid #3A4256;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+  background: transparent;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
   mix-blend-mode: normal;
 }
 
 [data-theme="night"] .hero-art-img {
   mix-blend-mode: normal;
-  -webkit-mask-image: none;
-  mask-image: none;
-  border-radius: 16px;
+  filter: none;
+  border-radius: 0;
+  -webkit-mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 66%, transparent 100%);
+  mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 66%, transparent 100%);
 }
 
 @keyframes heroFloat {
@@ -711,18 +721,20 @@ code {
   transform: scale(1.025);
 }
 
-[data-theme="night"] .art-frame {
-  background: #FDECE2;
-  padding: 16px;
-}
-
+[data-theme="night"] .art-frame,
 [data-theme="night"] .art-frame.sky {
-  background: #E8EFFA;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 16px 20px 6px;
 }
 
 [data-theme="night"] .art-frame img {
   mix-blend-mode: normal;
   filter: none;
+  border-radius: 0;
+  -webkit-mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 66%, transparent 100%);
+  mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 66%, transparent 100%);
 }
 
 .project-body {
@@ -1139,17 +1151,20 @@ code {
   mix-blend-mode: multiply;
 }
 
-[data-theme="night"] .project-hero-art {
-  background: #FDECE2;
-}
-
+[data-theme="night"] .project-hero-art,
 [data-theme="night"] .project-hero.aqs .project-hero-art {
-  background: #E8EFFA;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
 }
 
 [data-theme="night"] .project-hero-art img {
   mix-blend-mode: normal;
   filter: none;
+  border-radius: 0;
+  -webkit-mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 66%, transparent 100%);
+  mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 66%, transparent 100%);
 }
 
 /* Screenshots Gallery in White Paper Frames */
@@ -1620,9 +1635,138 @@ footer {
   }
 }
 
+/* Top Reading Progress Hairline (project pages) */
+.read-progress {
+  position: fixed;
+  top: 0;
+  inset-inline-start: 0;
+  width: 0%;
+  height: 2.5px;
+  z-index: 1001;
+  background: var(--mars);
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+.read-progress.cobalt {
+  background: var(--cobalt);
+}
+
+/* Subtle Scroll-Reveal for below-the-fold sections */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Floating Back-to-Top Paper Stamp */
+.to-top {
+  position: fixed;
+  bottom: 20px;
+  inset-inline-end: 20px;
+  z-index: 950;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: var(--surface-card);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 rgba(233, 93, 44, 0.25);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.to-top.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.to-top:hover {
+  border-color: var(--cobalt);
+  color: var(--cobalt);
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0 rgba(34, 70, 184, 0.25);
+}
+
+/* Custom 404 Storybook Page */
+.notfound-wrap {
+  min-height: 62vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px 0 36px;
+}
+
+.notfound-art {
+  width: min(100%, 300px);
+  margin: 0 auto 14px;
+}
+
+.notfound-art .hero-art-img {
+  width: 100%;
+  height: auto;
+  animation: heroFloat 6s ease-in-out infinite;
+}
+
+[data-theme="night"] .notfound-art .art-dark {
+  mix-blend-mode: normal;
+  filter: none;
+  border-radius: 0;
+  -webkit-mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 66%, transparent 100%);
+  mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 66%, transparent 100%);
+}
+
+.notfound-code {
+  margin: 0;
+  font-size: clamp(4.2rem, 11vw, 6.8rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--cobalt);
+  text-shadow: 4px 4px 0 rgba(233, 93, 44, 0.25);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.notfound-lead {
+  margin: 14px auto 0;
+  max-width: 48ch;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+.notfound-wrap .cta-row {
+  justify-content: center;
+  margin-top: 24px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
   *, *::before, *::after {
     animation: none !important;

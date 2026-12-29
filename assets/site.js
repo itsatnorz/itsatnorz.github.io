@@ -5,14 +5,17 @@
 
   const langBtn = document.getElementById("langBtn");
   const themeBtn = document.getElementById("themeBtn");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
 
   // Optional Night-Book dark mode (strictly defaults to Light Cream Paper)
   let theme = localStorage.getItem("theme") === "night" ? "night" : "light";
   function applyTheme() {
     if (theme === "night") {
       document.documentElement.setAttribute("data-theme", "night");
+      if (themeMeta) themeMeta.setAttribute("content", "#151821");
     } else {
       document.documentElement.removeAttribute("data-theme");
+      if (themeMeta) themeMeta.setAttribute("content", "#F6F2E9");
     }
     if (themeBtn) {
       themeBtn.textContent = theme === "night" ? "☀" : "☾";
@@ -23,15 +26,18 @@
           ? (lang === "fa" ? "بازگشت به کاغذ کرم روز" : "Switch to light cream paper theme")
           : (lang === "fa" ? "حالت کتاب شب" : "Switch to night-book dark theme")
       );
-      themeBtn.title = themeBtn.getAttribute("aria-label");
+      themeBtn.title = theme === "night"
+        ? (lang === "fa" ? "بازگشت به کاغذ کرم روز (T)" : "Switch to light cream paper theme (T)")
+        : (lang === "fa" ? "حالت کتاب شب (T)" : "Switch to night-book dark theme (T)");
     }
   }
+  function toggleTheme() {
+    theme = theme === "night" ? "light" : "night";
+    try { localStorage.setItem("theme", theme); } catch {}
+    applyTheme();
+  }
   if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      theme = theme === "night" ? "light" : "night";
-      try { localStorage.setItem("theme", theme); } catch {}
-      applyTheme();
-    });
+    themeBtn.addEventListener("click", toggleTheme);
   }
 
   // Live Subtitle Demo
@@ -109,6 +115,12 @@
     if (langBtn) {
       langBtn.textContent = lang === "fa" ? "English" : "فارسی";
       langBtn.setAttribute("aria-label", lang === "fa" ? "Switch to English" : "تغییر زبان به فارسی");
+      langBtn.title = lang === "fa" ? "Switch to English (L)" : "تغییر زبان به فارسی (L)";
+    }
+    if (toTopBtn) {
+      const topLabel = lang === "fa" ? "بازگشت به بالا" : "Back to top";
+      toTopBtn.setAttribute("aria-label", topLabel);
+      toTopBtn.title = topLabel;
     }
     try { localStorage.setItem("lang", lang); } catch {}
     applyTheme();
@@ -116,11 +128,86 @@
     updateDemoUI();
   }
 
+  function toggleLang() {
+    lang = lang === "fa" ? "en" : "fa";
+    applyLang();
+  }
+
   if (langBtn) {
-    langBtn.addEventListener("click", () => {
-      lang = lang === "fa" ? "en" : "fa";
-      applyLang();
+    langBtn.addEventListener("click", toggleLang);
+  }
+
+  // Keyboard shortcuts: T toggles theme, L toggles language
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    const t = e.target;
+    if (t && (t.isContentEditable || (t.closest && t.closest("input, textarea, select, [contenteditable]")))) {
+      return;
+    }
+    const key = (e.key || "").toLowerCase();
+    if (key === "t" && themeBtn) {
+      toggleTheme();
+    } else if (key === "l" && langBtn) {
+      toggleLang();
+    }
+  });
+
+  // Floating Back-to-Top Paper Stamp
+  const toTopBtn = document.createElement("button");
+  toTopBtn.className = "to-top";
+  toTopBtn.id = "toTopBtn";
+  toTopBtn.type = "button";
+  toTopBtn.textContent = "↑";
+  toTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  });
+  document.body.appendChild(toTopBtn);
+
+  // Top Reading Progress Hairline (project pages) + Back-to-Top visibility via rAF
+  const readProgress = document.querySelector(".read-progress");
+  let scrollRaf = false;
+  function updateScrollUI() {
+    scrollRaf = false;
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    toTopBtn.classList.toggle("show", y > 420);
+    if (readProgress) {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.max(0, Math.min(100, (y / max) * 100));
+      readProgress.style.width = pct.toFixed(2) + "%";
+    }
+  }
+  function onScrollChange() {
+    if (scrollRaf) return;
+    scrollRaf = true;
+    window.requestAnimationFrame(updateScrollUI);
+  }
+  window.addEventListener("scroll", onScrollChange, { passive: true });
+  window.addEventListener("resize", onScrollChange, { passive: true });
+  updateScrollUI();
+
+  // Lightweight Scroll-Reveal on below-the-fold cards/sections (never hides Hero)
+  if (!reduced && "IntersectionObserver" in window) {
+    const candidates = Array.from(document.querySelectorAll(
+      ".section-head, .project-card, .demo-box, .index-card, .skills-row, .shot, .feature-item, .callout, .cmd-box, .table-wrap, .cross-link"
+    ));
+    const belowFold = candidates.filter((el) => {
+      if (el.closest(".hero, .project-hero, .notfound-wrap, header")) return false;
+      return el.getBoundingClientRect().top >= window.innerHeight * 0.96;
     });
+    if (belowFold.length > 0) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06, rootMargin: "0px 0px -20px 0px" });
+      belowFold.forEach((el) => {
+        el.classList.add("reveal");
+        io.observe(el);
+      });
+    }
   }
 
   if (demoBtn) {
