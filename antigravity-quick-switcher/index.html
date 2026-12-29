@@ -3,57 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F6F2E9">
   <title data-title-en="Antigravity Quick Switcher v1.0.0 — Account Switcher &amp; Quota Monitor · Ata" data-title-fa="Antigravity Quick Switcher v1.0.0 — سوییچر اکانت و پایش سهمیه · Ata">Antigravity Quick Switcher v1.0.0 — Account Switcher &amp; Quota Monitor · Ata</title>
-  <meta name="description" content="One-click account switching and quota monitoring for Google Antigravity IDE on Windows 11. Native C++20/Win32, offline-first, Smart Handoff, IDE companion extension, and Persian RTL. Released as v1.0.0.">
+  <meta name="description" content="One-click account switching and quota monitoring for Google Antigravity IDE on Windows 10/11. Native C++20/Win32, offline-first, Smart Handoff, IDE companion extension, and Persian RTL. Released as v1.0.0.">
   <link rel="icon" href="../avatar.webp">
   <link rel="canonical" href="https://itsatnorz.github.io/antigravity-quick-switcher/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://itsatnorz.github.io/antigravity-quick-switcher/">
-  <meta property="og:title" content="Antigravity Quick Switcher v1.0.0 — Windows 11 · C++20/Win32">
+  <meta property="og:title" content="Antigravity Quick Switcher v1.0.0 — Windows 10/11 · C++20/Win32">
   <meta property="og:description" content="One-click account switching, weekly/5-hour quota monitoring, Smart Handoff, IDE companion extension, and Persian RTL. Offline and honest about the 6 session files it swaps.">
-  <meta property="og:image" content="https://itsatnorz.github.io/assets/aqs-analytics.webp">
+  <meta property="og:image" content="https://itsatnorz.github.io/assets/art/art-aqs.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Antigravity Quick Switcher v1.0.0 — Windows 11 · C++20/Win32">
+  <meta name="twitter:title" content="Antigravity Quick Switcher v1.0.0 — Windows 10/11 · C++20/Win32">
   <meta name="twitter:description" content="Offline C++20/Win32 account switcher &amp; quota monitor for Google Antigravity IDE.">
-  <meta name="twitter:image" content="https://itsatnorz.github.io/assets/aqs-analytics.webp">
+  <meta name="twitter:image" content="https://itsatnorz.github.io/assets/art/art-aqs.webp">
   <link rel="preload" href="/assets/fonts/Vazirmatn-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-  <canvas id="stars" aria-hidden="true"></canvas>
   <div class="wrap">
     <header class="topbar">
-      <a class="brand-pill" href="../" aria-label="Back to Mars Relay home">🦆 MARS RELAY</a>
+      <a class="stamp-pill stamp-back" href="../" data-en="← Ata · itsatnorz" data-fa="→ Ata · itsatnorz">← Ata · itsatnorz</a>
       <div class="topbar-actions">
-        <a class="nav-link" href="../" data-en="← Home" data-fa="→ صفحه اصلی">← Home</a>
+        <a class="nav-link" href="https://github.com/itsatnorz/antigravity-quick-switcher" rel="noopener noreferrer">GitHub ↗</a>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to night-book dark theme" aria-pressed="false">☾</button>
         <button class="lang-btn" id="langBtn" type="button">فارسی</button>
       </div>
     </header>
 
     <main>
-      <section class="panel hero riveted">
-        <div class="hero-grid">
-          <img class="avatar" src="../avatar.webp" alt="Duck astronaut mascot" width="88" height="88">
-          <div>
-            <span class="hero-kicker" data-en="C++20 / WIN32 + GDI+ · OFFLINE &amp; LOCAL-FIRST" data-fa="C++20 / WIN32 + GDI+ · آفلاین و محلی‌محور">C++20 / WIN32 + GDI+ · OFFLINE &amp; LOCAL-FIRST</span>
-            <h1 class="page-title">Antigravity Quick Switcher</h1>
+      <section class="project-hero aqs">
+        <div>
+          <span class="eyebrow" data-en="C++20 / WIN32 + GDI+ · OFFLINE &amp; LOCAL-FIRST" data-fa="C++20 / WIN32 + GDI+ · آفلاین و محلی‌محور">C++20 / WIN32 + GDI+ · OFFLINE &amp; LOCAL-FIRST</span>
+          <h1 class="page-title">Antigravity Quick Switcher</h1>
+          <div class="badge-row" style="margin-bottom:14px">
+            <span class="badge badge-ver">v1.0.0</span>
+            <span class="badge badge-cobalt">Duck Approved</span>
+            <span class="badge">Windows 11 x64</span>
+            <span class="badge">MIT</span>
+            <span class="badge">Persian RTL</span>
+            <span class="gh-live-group" data-gh-stats="itsatnorz/antigravity-quick-switcher" hidden></span>
+          </div>
+          <p class="lead"
+             data-en="Switches between your local Google Antigravity IDE accounts in one click, tracks weekly and 5-hour quotas separately, and copies your active project context when you jump accounts. Native C++20/Win32 — no Electron, no telemetry, no winhttp.dll linked. Honest about the session files it swaps: no token parsing, nothing leaves your machine."
+             data-fa="سوییچ یک‌کلیکی بین اکانت‌های محلی Google&nbsp;Antigravity&nbsp;IDE، پایش جداگانه سهمیه هفتگی و ۵ ساعته، و آماده‌سازی خلاصه پروژه در کلیپ‌بورد موقع جابه‌جایی حساب. بومی با C++20 و Win32؛ بدون Electron، بدون تله‌متری و بدون لینک شدن winhttp.dll. صادق درباره فایل‌های نشستی که جابه‌جا می‌کند: بدون دستکاری توکن و بدون ارسال هیچ داده‌ای به بیرون.">Switches between your local Google Antigravity IDE accounts in one click, tracks weekly and 5-hour quotas separately, and copies your active project context when you jump accounts. Native C++20/Win32 — no Electron, no telemetry, no winhttp.dll linked. Honest about the session files it swaps: no token parsing, nothing leaves your machine.</p>
+          <div class="cta-row">
+            <a class="btn btn-cobalt" href="https://github.com/itsatnorz/antigravity-quick-switcher/releases/download/v1.0.0/AntigravityQuickSwitcher-1.0.0-Setup.exe" rel="noopener noreferrer" data-en="Download Setup.exe" data-fa="دانلود مستقیم Setup.exe">Download Setup.exe</a>
+            <a class="btn btn-secondary" href="https://github.com/itsatnorz/antigravity-quick-switcher/releases" rel="noopener noreferrer" data-en="All Releases ↗" data-fa="همه فایل‌ها ↗">All Releases ↗</a>
+            <a class="btn btn-ghost" href="https://github.com/itsatnorz/antigravity-quick-switcher" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </div>
-        <div class="badge-row">
-          <span class="badge badge-ver">v1.0.0</span>
-          <span class="badge badge-mars">Duck Approved</span>
-          <span class="badge">Windows 11 x64</span>
-          <span class="badge">MIT</span>
-          <span class="badge">Persian RTL</span>
-          <span class="gh-live-group" data-gh-stats="itsatnorz/antigravity-quick-switcher" hidden></span>
-        </div>
-        <p class="lead"
-           data-en="Switches between your local Google Antigravity IDE accounts in one click, tracks weekly and 5-hour quotas separately, and copies your active project context when you jump accounts. Native C++20/Win32 — no Electron, no telemetry, no winhttp.dll linked. Honest about the session files it swaps: no token parsing, nothing leaves your machine."
-           data-fa="سوییچ یک‌کلیکی بین اکانت‌های محلی Google Antigravity IDE، پایش جداگانه سهمیه هفتگی و ۵ ساعته، و آماده‌سازی خلاصه پروژه در کلیپ‌بورد موقع جابه‌جایی حساب. بومی با C++20 و Win32؛ بدون Electron، بدون تله‌متری و بدون لینک شدن winhttp.dll. صادق درباره فایل‌های نشستی که جابه‌جا می‌کند: بدون دستکاری توکن و بدون ارسال هیچ داده‌ای به بیرون.">Switches between your local Google Antigravity IDE accounts in one click, tracks weekly and 5-hour quotas separately, and copies your active project context when you jump accounts. Native C++20/Win32 — no Electron, no telemetry, no winhttp.dll linked. Honest about the session files it swaps: no token parsing, nothing leaves your machine.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/itsatnorz/antigravity-quick-switcher/releases/download/v1.0.0/AntigravityQuickSwitcher-1.0.0-Setup.exe" data-en="Download Setup.exe" data-fa="دانلود مستقیم Setup.exe">Download Setup.exe</a>
-          <a class="btn btn-secondary" href="https://github.com/itsatnorz/antigravity-quick-switcher/releases" data-en="All Releases ↗" data-fa="همه فایل‌ها ↗">All Releases ↗</a>
-          <a class="btn btn-ghost" href="https://github.com/itsatnorz/antigravity-quick-switcher">GitHub ↗</a>
+        <div class="project-hero-art">
+          <img src="../assets/art/art-aqs.webp" alt="Illustrated astronaut duck switching between account windows" width="720" height="720" loading="eager">
         </div>
       </section>
 
@@ -78,12 +80,12 @@
           <button type="button" data-zoom="../assets/aqs-companion.webp" data-alt="Antigravity IDE status bar companion extension">
             <img src="../assets/aqs-companion.webp" alt="Antigravity IDE status bar companion extension" width="1400" height="110" loading="lazy">
           </button>
-          <figcaption data-en="Zero-dependency IDE status bar companion (.vsix) showing active account, live quota, and Resume Ready handoff pill." data-fa="افزونه نوار وضعیت داخل IDE (.vsix) برای نمایش حساب فعال، سهمیه زنده و وضعیت Resume Ready.">Zero-dependency IDE status bar companion (.vsix) showing active account, live quota, and Resume Ready handoff pill.</figcaption>
+          <figcaption data-en="Zero-dependency IDE status bar companion (.vsix) showing active account, live quota, and Resume Ready handoff pill." data-fa="افزونه نوار وضعیت داخل IDE (.vsix) برای نمایش حساب فعال، سهمیه زنده و وضعیت Resume&nbsp;Ready.">Zero-dependency IDE status bar companion (.vsix) showing active account, live quota, and Resume Ready handoff pill.</figcaption>
         </figure>
       </div>
 
       <div class="section-head">
-        <h2 class="section-title"><span class="sec-num">02</span><span data-en="Features" data-fa="قابلیت‌ها">Features</span></h2>
+        <h2 class="section-title"><span class="sec-num mars">02</span><span data-en="Architecture &amp; safety" data-fa="معماری و امنیت">Architecture &amp; safety</span></h2>
       </div>
       <div class="feature-grid">
         <div class="feature-item">
@@ -107,12 +109,12 @@
           <p data-en="Compiled without winhttp.dll, no Electron, no .NET, no Python runtime, and zero telemetry. System tray menu plus Ctrl+Alt+S hotkey." data-fa="بدون لینک شدن winhttp.dll، بدون Electron یا runtime اضافی و بدون هیچ تله‌متری. همراه با آیکون کنار ساعت و میانبر Ctrl+Alt+S.">Compiled without winhttp.dll, no Electron, no .NET, no Python runtime, and zero telemetry. System tray menu plus Ctrl+Alt+S hotkey.</p>
         </div>
         <div class="feature-item">
-          <h3 data-en="Bilingual Persian RTL &amp; English" data-fa="دوزبانه فارسی راست‌چین و انگلیسی">Bilingual Persian RTL &amp; English</h3>
+          <h3 data-en="Bilingual Persian RTL &amp; English" data-fa="دوزبانه فارسی راست‌به‌چپ و انگلیسی">Bilingual Persian RTL &amp; English</h3>
           <p data-en="Vazirmatn font embedded inside the executable. Dark Slate and Light Orange themes, DPI-aware Win32 layout, and read-only CLI flags (--list, --usage --json, --status)." data-fa="فونت Vazirmatn داخل فایل اجرایی قرار دارد؛ تم تیره و روشن، سازگار با DPI ویندوز و فلگ‌های CLI فقط‌خواندنی (--list, --usage --json, --status).">Vazirmatn font embedded inside the executable. Dark Slate and Light Orange themes, DPI-aware Win32 layout, and read-only CLI flags (--list, --usage --json, --status).</p>
         </div>
       </div>
 
-      <div class="callout">
+      <div class="callout sky">
         <strong data-en="Honest file allowlist (SnapshotSwap mode)" data-fa="فهرست شفاف فایل‌های جابه‌جاشده (حالت SnapshotSwap)">Honest file allowlist (SnapshotSwap mode)</strong>
         <ul>
           <li><code>User/globalStorage/state.vscdb</code></li>
@@ -158,22 +160,22 @@
           </thead>
           <tbody>
             <tr>
-              <td><a class="dl-link" href="https://github.com/itsatnorz/antigravity-quick-switcher/releases/download/v1.0.0/AntigravityQuickSwitcher-1.0.0-Setup.exe"><code>AntigravityQuickSwitcher-1.0.0-Setup.exe</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
+              <td><a class="dl-link" href="https://github.com/itsatnorz/antigravity-quick-switcher/releases/download/v1.0.0/AntigravityQuickSwitcher-1.0.0-Setup.exe" rel="noopener noreferrer"><code>AntigravityQuickSwitcher-1.0.0-Setup.exe</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
               <td class="size-cell" dir="ltr">1.9 MB</td>
               <td data-en="Per-user NSIS installer (bundles the IDE companion VSIX)" data-fa="نصب‌کننده NSIS بدون نیاز به ادمین (شامل افزونه VSIX)">Per-user NSIS installer (bundles the IDE companion VSIX)</td>
             </tr>
             <tr>
-              <td><a class="dl-link" href="https://github.com/itsatnorz/antigravity-quick-switcher/releases/download/v1.0.0/AntigravityQuickSwitcher.exe"><code>AntigravityQuickSwitcher.exe</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
+              <td><a class="dl-link" href="https://github.com/itsatnorz/antigravity-quick-switcher/releases/download/v1.0.0/AntigravityQuickSwitcher.exe" rel="noopener noreferrer"><code>AntigravityQuickSwitcher.exe</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
               <td class="size-cell" dir="ltr">5.4 MB</td>
               <td data-en="Portable Windows 11 x64 binary" data-fa="نسخه پرتابل ویندوز ۱۱ (۶۴ بیتی)">Portable Windows 11 x64 binary</td>
             </tr>
             <tr>
-              <td><a class="dl-link" href="https://github.com/itsatnorz/antigravity-quick-switcher/releases/download/v1.0.0/AntigravityQuickSwitcher-Companion-1.0.0.vsix"><code>AntigravityQuickSwitcher-Companion-1.0.0.vsix</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
+              <td><a class="dl-link" href="https://github.com/itsatnorz/antigravity-quick-switcher/releases/download/v1.0.0/AntigravityQuickSwitcher-Companion-1.0.0.vsix" rel="noopener noreferrer"><code>AntigravityQuickSwitcher-Companion-1.0.0.vsix</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
               <td class="size-cell" dir="ltr">9.4 KB</td>
               <td data-en="Optional IDE status bar extension" data-fa="افزونه اختیاری نوار پایین IDE">Optional IDE status bar extension</td>
             </tr>
             <tr>
-              <td><a class="dl-link" href="https://github.com/itsatnorz/antigravity-quick-switcher/releases/download/v1.0.0/SHA256SUMS.txt"><code>SHA256SUMS.txt</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
+              <td><a class="dl-link" href="https://github.com/itsatnorz/antigravity-quick-switcher/releases/download/v1.0.0/SHA256SUMS.txt" rel="noopener noreferrer"><code>SHA256SUMS.txt</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
               <td class="size-cell" dir="ltr">314 B</td>
               <td data-en="Verify checksums before running" data-fa="برای بررسی صحت فایل‌ها قبل از اجرا">Verify checksums before running</td>
             </tr>
@@ -186,14 +188,14 @@
       </div>
 
       <div class="section-head">
-        <h2 class="section-title"><span class="sec-num">04</span><span data-en="Also on Mars Relay" data-fa="پروژه دیگر">Also on Mars Relay</span></h2>
+        <h2 class="section-title"><span class="sec-num mars">04</span><span data-en="Also on Mars Relay" data-fa="پروژه دیگر">Also on Mars Relay</span></h2>
       </div>
-      <section class="panel cross-link riveted">
+      <section class="cross-link">
         <div>
           <h3>SubHardener 🦆 · v1.3.0</h3>
           <p data-en="Burn Persian subtitles into video properly on Windows and Ubuntu — offline, with Eco Mode and Duck Mode." data-fa="هاردساب درست زیرنویس فارسی در ویدیو روی ویندوز و اوبونتو؛ آفلاین با Eco&nbsp;Mode و Duck&nbsp;Mode.">Burn Persian subtitles into video properly on Windows and Ubuntu — offline, with Eco Mode and Duck Mode.</p>
         </div>
-        <a class="btn btn-secondary" href="../SubHardener/" data-en="View project →" data-fa="مشاهده پروژه ←">View project →</a>
+        <a class="btn btn-primary" href="../SubHardener/" data-en="View project →" data-fa="مشاهده پروژه ←">View project →</a>
       </section>
     </main>
 
@@ -201,7 +203,7 @@
       <span>Ata · Mars · 🦆🪐</span>
       <div class="footer-links">
         <a href="../" data-en="Home" data-fa="صفحه اصلی">Home</a>
-        <a href="https://github.com/itsatnorz/antigravity-quick-switcher">GitHub ↗</a>
+        <a href="https://github.com/itsatnorz/antigravity-quick-switcher" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://itsatnorz.github.io/">itsatnorz.github.io</a>
       </div>
     </footer>

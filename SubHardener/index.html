@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F6F2E9">
   <title data-title-en="SubHardener v1.3.0 — Persian Subtitle Hardsubbing · Ata" data-title-fa="SubHardener v1.3.0 — هاردساب زیرنویس فارسی · Ata">SubHardener v1.3.0 — Persian Subtitle Hardsubbing · Ata</title>
   <meta name="description" content="Burn Persian subtitles into video properly with connected letters, ZWNJ, mixed Persian/English text, Eco Mode, Duck Mode, GPU/CPU control, and offline FFmpeg. v1.3.0 for Windows and Ubuntu.">
   <link rel="icon" href="../avatar.webp">
@@ -11,54 +12,55 @@
   <meta property="og:url" content="https://itsatnorz.github.io/SubHardener/">
   <meta property="og:title" content="SubHardener v1.3.0 — Persian subtitles, burned in properly 🦆">
   <meta property="og:description" content="Offline desktop app for Windows and Ubuntu. Connected Persian letters, ZWNJ, Eco Mode, Duck Mode, GPU control, and bundled Vazirmatn.">
-  <meta property="og:image" content="https://itsatnorz.github.io/assets/subhardener-preview.webp">
+  <meta property="og:image" content="https://itsatnorz.github.io/assets/art/art-subhardener.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SubHardener v1.3.0 — Persian subtitles, burned in properly 🦆">
   <meta name="twitter:description" content="Offline desktop app for Windows and Ubuntu. Built with Rust, Tauri 2, and TypeScript.">
-  <meta name="twitter:image" content="https://itsatnorz.github.io/assets/subhardener-preview.webp">
+  <meta name="twitter:image" content="https://itsatnorz.github.io/assets/art/art-subhardener.webp">
   <link rel="preload" href="/assets/fonts/Vazirmatn-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-  <canvas id="stars" aria-hidden="true"></canvas>
   <div class="wrap">
     <header class="topbar">
-      <a class="brand-pill" href="../" aria-label="Back to Mars Relay home">🦆 MARS RELAY</a>
+      <a class="stamp-pill stamp-back" href="../" data-en="← Ata · itsatnorz" data-fa="→ Ata · itsatnorz">← Ata · itsatnorz</a>
       <div class="topbar-actions">
-        <a class="nav-link" href="../" data-en="← Home" data-fa="→ صفحه اصلی">← Home</a>
+        <a class="nav-link" href="https://github.com/itsatnorz/SubHardener" rel="noopener noreferrer">GitHub ↗</a>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to night-book dark theme" aria-pressed="false">☾</button>
         <button class="lang-btn" id="langBtn" type="button">فارسی</button>
       </div>
     </header>
 
     <main>
-      <section class="panel hero riveted">
-        <div class="hero-grid">
-          <img class="avatar" src="../avatar.webp" alt="Duck astronaut mascot" width="88" height="88">
-          <div>
-            <span class="hero-kicker" data-en="RUST + TAURI 2 + TYPESCRIPT · OFFLINE" data-fa="RUST + TAURI 2 + TYPESCRIPT · کاملاً آفلاین">RUST + TAURI 2 + TYPESCRIPT · OFFLINE</span>
-            <h1 class="page-title">SubHardener 🦆</h1>
+      <section class="project-hero">
+        <div>
+          <span class="eyebrow" data-en="RUST + TAURI 2 + TYPESCRIPT · OFFLINE" data-fa="RUST + TAURI 2 + TYPESCRIPT · کاملاً آفلاین">RUST + TAURI 2 + TYPESCRIPT · OFFLINE</span>
+          <h1 class="page-title">SubHardener</h1>
+          <div class="badge-row" style="margin-bottom:14px">
+            <span class="badge badge-ver">v1.3.0</span>
+            <span class="badge badge-mars">Duck Approved</span>
+            <span class="badge">Windows x64</span>
+            <span class="badge">Ubuntu amd64</span>
+            <span class="badge">GPL-3.0</span>
+            <span class="gh-live-group" data-gh-stats="itsatnorz/SubHardener" hidden></span>
+          </div>
+          <p class="lead"
+             data-en="Takes a video and a Persian subtitle, renders the subtitle into the picture with FFmpeg/libass, and outputs an H.264 file that plays cleanly on TVs, phones, and players that handle Persian badly. No disconnected letters, no uploads, no telemetry."
+             data-fa="یک ویدیو و یک زیرنویس فارسی می‌گیرد، زیرنویس را با FFmpeg و libass درست داخل تصویر می‌چسباند و فایل H.264 می‌سازد که روی تلویزیون، گوشی و پلیرهایی که با فارسی مشکل دارند تمیز پخش شود. بدون حروف بریده، بدون آپلود و بدون تله‌متری.">Takes a video and a Persian subtitle, renders the subtitle into the picture with FFmpeg/libass, and outputs an H.264 file that plays cleanly on TVs, phones, and players that handle Persian badly. No disconnected letters, no uploads, no telemetry.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/itsatnorz/SubHardener/releases/download/v1.3.0/SubHardener_1.3.0_x64-setup-lite.exe" rel="noopener noreferrer" data-en="Download Setup.exe (Lite)" data-fa="دانلود مستقیم Setup.exe (Lite)">Download Setup.exe (Lite)</a>
+            <a class="btn btn-secondary" href="https://github.com/itsatnorz/SubHardener/releases" rel="noopener noreferrer" data-en="All Releases ↗" data-fa="همه فایل‌ها ↗">All Releases ↗</a>
+            <a class="btn btn-ghost" href="https://github.com/itsatnorz/SubHardener" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </div>
-        <div class="badge-row">
-          <span class="badge badge-ver">v1.3.0</span>
-          <span class="badge badge-mars">Duck Approved</span>
-          <span class="badge">Windows x64</span>
-          <span class="badge">Ubuntu amd64</span>
-          <span class="badge">GPL-3.0</span>
-          <span class="gh-live-group" data-gh-stats="itsatnorz/SubHardener" hidden></span>
-        </div>
-        <p class="lead"
-           data-en="Takes a video and a Persian subtitle, renders the subtitle into the picture with FFmpeg/libass, and outputs an H.264 file that plays cleanly on TVs, phones, and players that handle Persian badly. No disconnected letters, no uploads, no telemetry."
-           data-fa="یک ویدیو و یک زیرنویس فارسی می‌گیرد، زیرنویس را با FFmpeg و libass درست داخل تصویر می‌چسباند و فایل H.264 می‌سازد که روی تلویزیون، گوشی و پلیرهایی که با فارسی مشکل دارند تمیز پخش شود. بدون حروف بریده، بدون آپلود و بدون تله‌متری.">Takes a video and a Persian subtitle, renders the subtitle into the picture with FFmpeg/libass, and outputs an H.264 file that plays cleanly on TVs, phones, and players that handle Persian badly. No disconnected letters, no uploads, no telemetry.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/itsatnorz/SubHardener/releases/download/v1.3.0/SubHardener_1.3.0_x64-setup-lite.exe" data-en="Download Setup.exe (Lite)" data-fa="دانلود مستقیم Setup.exe (Lite)">Download Setup.exe (Lite)</a>
-          <a class="btn btn-secondary" href="https://github.com/itsatnorz/SubHardener/releases" data-en="All Releases ↗" data-fa="همه فایل‌ها ↗">All Releases ↗</a>
-          <a class="btn btn-ghost" href="https://github.com/itsatnorz/SubHardener">GitHub ↗</a>
+        <div class="project-hero-art">
+          <img src="../assets/art/art-subhardener.webp" alt="Illustrated duck with headphones hardsubbing Persian subtitles" width="720" height="720" loading="eager">
         </div>
       </section>
 
       <div class="section-head">
-        <h2 class="section-title"><span class="sec-num">01</span><span data-en="Real screenshots" data-fa="اسکرین‌شات‌های واقعی">Real screenshots</span></h2>
+        <h2 class="section-title"><span class="sec-num mars">01</span><span data-en="Real screenshots" data-fa="اسکرین‌شات‌های واقعی">Real screenshots</span></h2>
         <span class="section-sub" data-en="Click any image to enlarge · from SubHardener repo docs" data-fa="برای بزرگ‌نمایی کلیک کنید · از مستندات مخزن SubHardener">Click any image to enlarge · from SubHardener repo docs</span>
       </div>
       <div class="gallery">
@@ -83,7 +85,32 @@
       </div>
 
       <div class="section-head">
-        <h2 class="section-title"><span class="sec-num">02</span><span data-en="Features" data-fa="قابلیت‌ها">Features</span></h2>
+        <h2 class="section-title"><span class="sec-num">02</span><span data-en="Live subtitle demo" data-fa="دموی زنده زیرنویس">Live subtitle demo</span></h2>
+        <span class="section-sub" data-en="Browser preview of Persian RTL shaping" data-fa="پیش‌نمایش شکل‌دهی فارسی و نیم‌فاصله">Browser preview of Persian RTL shaping</span>
+      </div>
+      <section class="demo-box">
+        <div class="demo-player">
+          <div class="demo-bar">
+            <span id="demoFile">episode-01.srt</span>
+            <span>ASS · UTF-8 · Vazirmatn</span>
+          </div>
+          <div class="demo-screen">
+            <div class="sub-line bad" id="demoSub">سلام دنیا! زیرنویس فارسی درست است.</div>
+          </div>
+        </div>
+        <div class="demo-controls">
+          <button class="btn btn-primary" id="demoBtn" type="button">Fix it with SubHardener 🦆</button>
+          <div class="demo-sample-row" role="group" aria-label="Subtitle sample lines">
+            <button class="pill-btn active" type="button" data-sample="0" data-en="Basic FA" data-fa="فارسی ساده">Basic FA</button>
+            <button class="pill-btn" type="button" data-sample="1" data-en="Mixed FA/EN" data-fa="مخلوط فارسی/انگلیسی">Mixed FA/EN</button>
+            <button class="pill-btn" type="button" data-sample="2" data-en="ZWNJ &amp; %" data-fa="نیم‌فاصله و درصد">ZWNJ &amp; %</button>
+          </div>
+        </div>
+        <p class="demo-status" id="demoStatus"></p>
+      </section>
+
+      <div class="section-head">
+        <h2 class="section-title"><span class="sec-num mars">03</span><span data-en="Features" data-fa="قابلیت‌ها">Features</span></h2>
       </div>
       <div class="feature-grid">
         <div class="feature-item">
@@ -113,7 +140,7 @@
       </div>
 
       <div class="section-head">
-        <h2 class="section-title"><span class="sec-num">03</span><span data-en="Downloads — v1.3.0" data-fa="دانلود — نسخه v1.3.0">Downloads — v1.3.0</span></h2>
+        <h2 class="section-title"><span class="sec-num">04</span><span data-en="Downloads — v1.3.0" data-fa="دانلود — نسخه v1.3.0">Downloads — v1.3.0</span></h2>
         <span class="section-sub" data-en="Sizes from GitHub Releases API (v1.3.0)" data-fa="حجم‌ها مستقیم از GitHub Releases API (v1.3.0)">Sizes from GitHub Releases API (v1.3.0)</span>
       </div>
       <div class="table-wrap">
@@ -127,37 +154,46 @@
           </thead>
           <tbody>
             <tr>
-              <td><a class="dl-link" href="https://github.com/itsatnorz/SubHardener/releases/download/v1.3.0/SubHardener_1.3.0_x64-setup-lite.exe"><code>SubHardener_1.3.0_x64-setup-lite.exe</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
+              <td><a class="dl-link" href="https://github.com/itsatnorz/SubHardener/releases/download/v1.3.0/SubHardener_1.3.0_x64-setup-lite.exe" rel="noopener noreferrer"><code>SubHardener_1.3.0_x64-setup-lite.exe</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
               <td class="size-cell" dir="ltr">25.2 MB</td>
               <td data-en="Windows Lite (bundled minimal FFmpeg, CPU only)" data-fa="ویندوز Lite (FFmpeg حداقلی داخلی، فقط CPU)">Windows Lite (bundled minimal FFmpeg, CPU only)</td>
             </tr>
             <tr>
-              <td><a class="dl-link" href="https://github.com/itsatnorz/SubHardener/releases/download/v1.3.0/SubHardener_1.3.0_x64-setup-full.exe"><code>SubHardener_1.3.0_x64-setup-full.exe</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
+              <td><a class="dl-link" href="https://github.com/itsatnorz/SubHardener/releases/download/v1.3.0/SubHardener_1.3.0_x64-setup-full.exe" rel="noopener noreferrer"><code>SubHardener_1.3.0_x64-setup-full.exe</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
               <td class="size-cell" dir="ltr">124.5 MB</td>
               <td data-en="Windows Full (complete FFmpeg, GPU support)" data-fa="ویندوز Full (FFmpeg کامل با پشتیبانی GPU)">Windows Full (complete FFmpeg, GPU support)</td>
             </tr>
             <tr>
-              <td><a class="dl-link" href="https://github.com/itsatnorz/SubHardener/releases/download/v1.3.0/SubHardener_1.3.0_x64_en-US-full.msi"><code>SubHardener_1.3.0_x64_en-US-full.msi</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
+              <td><a class="dl-link" href="https://github.com/itsatnorz/SubHardener/releases/download/v1.3.0/SubHardener_1.3.0_x64_en-US-full.msi" rel="noopener noreferrer"><code>SubHardener_1.3.0_x64_en-US-full.msi</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
               <td class="size-cell" dir="ltr">176.1 MB</td>
               <td data-en="Windows Full MSI installer" data-fa="نصب‌کننده MSI نسخه Full ویندوز">Windows Full MSI installer</td>
             </tr>
             <tr>
-              <td><a class="dl-link" href="https://github.com/itsatnorz/SubHardener/releases/download/v1.3.0/SubHardener_1.3.0_amd64-ubuntu.deb"><code>SubHardener_1.3.0_amd64-ubuntu.deb</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
+              <td><a class="dl-link" href="https://github.com/itsatnorz/SubHardener/releases/download/v1.3.0/SubHardener_1.3.0_amd64-ubuntu.deb" rel="noopener noreferrer"><code>SubHardener_1.3.0_amd64-ubuntu.deb</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
               <td class="size-cell" dir="ltr">3.9 MB</td>
               <td data-en="Ubuntu/Debian (uses system FFmpeg)" data-fa="اوبونتو/دبیان (از FFmpeg سیستم استفاده می‌کند)">Ubuntu/Debian (uses system FFmpeg)</td>
             </tr>
             <tr>
-              <td><a class="dl-link" href="https://github.com/itsatnorz/SubHardener/releases/download/v1.3.0/SubHardener_1.3.0_amd64-ubuntu.AppImage"><code>SubHardener_1.3.0_amd64-ubuntu.AppImage</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
+              <td><a class="dl-link" href="https://github.com/itsatnorz/SubHardener/releases/download/v1.3.0/SubHardener_1.3.0_amd64-ubuntu.AppImage" rel="noopener noreferrer"><code>SubHardener_1.3.0_amd64-ubuntu.AppImage</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
               <td class="size-cell" dir="ltr">78.5 MB</td>
               <td data-en="Portable Ubuntu AppImage (uses system FFmpeg)" data-fa="AppImage قابل‌حمل اوبونتو (از FFmpeg سیستم استفاده می‌کند)">Portable Ubuntu AppImage (uses system FFmpeg)</td>
             </tr>
             <tr>
-              <td><a class="dl-link" href="https://github.com/itsatnorz/SubHardener/releases/download/v1.3.0/SHA256SUMS.txt"><code>SHA256SUMS.txt</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
+              <td><a class="dl-link" href="https://github.com/itsatnorz/SubHardener/releases/download/v1.3.0/SHA256SUMS.txt" rel="noopener noreferrer"><code>SHA256SUMS.txt</code><span class="dl-ico" aria-hidden="true">↓</span></a></td>
               <td class="size-cell" dir="ltr">516 B</td>
               <td data-en="Verify checksums before running" data-fa="برای بررسی صحت فایل‌ها قبل از اجرا">Verify checksums before running</td>
             </tr>
           </tbody>
         </table>
+      </div>
+      <div class="cmd-stack" style="margin-top:14px">
+        <div class="cmd-box">
+          <span class="cmd-label" data-en="Verify SHA-256 in PowerShell after downloading:" data-fa="بررسی صحت SHA-256 در PowerShell پس از دانلود:">Verify SHA-256 in PowerShell after downloading:</span>
+          <div class="cmd-row">
+            <code>Get-FileHash .\SubHardener_1.3.0_x64-setup-lite.exe -Algorithm SHA256</code>
+            <button class="copy-btn" type="button" data-copy-cmd="Get-FileHash .\SubHardener_1.3.0_x64-setup-lite.exe -Algorithm SHA256">Copy</button>
+          </div>
+        </div>
       </div>
       <div class="callout">
         <span data-en="Windows installers are not code-signed yet. SmartScreen may show a warning on first run — compare your download against SHA256SUMS.txt on the release page."
@@ -165,14 +201,14 @@
       </div>
 
       <div class="section-head">
-        <h2 class="section-title"><span class="sec-num">04</span><span data-en="Also on Mars Relay" data-fa="پروژه دیگر">Also on Mars Relay</span></h2>
+        <h2 class="section-title"><span class="sec-num mars">05</span><span data-en="Also on Mars Relay" data-fa="پروژه دیگر">Also on Mars Relay</span></h2>
       </div>
-      <section class="panel cross-link riveted">
+      <section class="cross-link">
         <div>
           <h3>Antigravity Quick Switcher · v1.0.0</h3>
-          <p data-en="Native C++20/Win32 account switcher and quota monitor for Google Antigravity IDE." data-fa="سوییچ یک‌کلیکی اکانت و پایش سهمیه برای Google Antigravity IDE با C++20 و Win32.">Native C++20/Win32 account switcher and quota monitor for Google Antigravity IDE.</p>
+          <p data-en="Native C++20/Win32 account switcher and quota monitor for Google Antigravity IDE." data-fa="سوییچ یک‌کلیکی اکانت و پایش سهمیه برای Google&nbsp;Antigravity&nbsp;IDE با C++20 و Win32.">Native C++20/Win32 account switcher and quota monitor for Google Antigravity IDE.</p>
         </div>
-        <a class="btn btn-secondary" href="../antigravity-quick-switcher/" data-en="View project →" data-fa="مشاهده پروژه ←">View project →</a>
+        <a class="btn btn-cobalt" href="../antigravity-quick-switcher/" data-en="View project →" data-fa="مشاهده پروژه ←">View project →</a>
       </section>
     </main>
 
@@ -180,7 +216,7 @@
       <span>Ata · Mars · 🦆🪐</span>
       <div class="footer-links">
         <a href="../" data-en="Home" data-fa="صفحه اصلی">Home</a>
-        <a href="https://github.com/itsatnorz/SubHardener">GitHub ↗</a>
+        <a href="https://github.com/itsatnorz/SubHardener" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://itsatnorz.github.io/">itsatnorz.github.io</a>
       </div>
     </footer>

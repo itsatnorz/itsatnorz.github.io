@@ -3,257 +3,144 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F6F2E9">
   <title data-title-en="Ata — itsatnorz · Small Desktop Tools from Mars" data-title-fa="Ata — itsatnorz · ابزارهای دسکتاپ کوچک از مریخ">Ata — itsatnorz · Small Desktop Tools from Mars</title>
-  <meta name="description" content="Ata builds small, honest, offline-first desktop tools with first-class Persian RTL. SubHardener v1.3.0 (Windows &amp; Ubuntu) and Antigravity Quick Switcher v1.0.0 (Windows 11).">
+  <meta name="description" content="Ata builds small, honest, offline-first desktop tools with first-class Persian RTL. SubHardener v1.3.0 (Windows &amp; Ubuntu) and Antigravity Quick Switcher v1.0.0 (Windows 10/11).">
   <link rel="icon" href="avatar.webp">
   <link rel="canonical" href="https://itsatnorz.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://itsatnorz.github.io/">
   <meta property="og:title" content="Ata — Small, honest desktop tools from Mars">
-  <meta property="og:description" content="SubHardener v1.3.0 (Windows &amp; Ubuntu) and Antigravity Quick Switcher v1.0.0 (Windows 11). Offline-first, Persian RTL, duck approved.">
-  <meta property="og:image" content="https://itsatnorz.github.io/hero.webp">
+  <meta property="og:description" content="SubHardener v1.3.0 (Windows &amp; Ubuntu) and Antigravity Quick Switcher v1.0.0 (Windows 10/11). Offline-first, Persian RTL, duck approved.">
+  <meta property="og:image" content="https://itsatnorz.github.io/assets/art/hero-origami-mars.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ata — Small, honest desktop tools from Mars">
   <meta name="twitter:description" content="SubHardener v1.3.0 &amp; Antigravity Quick Switcher v1.0.0. Offline-first desktop tools with Persian RTL.">
-  <meta name="twitter:image" content="https://itsatnorz.github.io/hero.webp">
+  <meta name="twitter:image" content="https://itsatnorz.github.io/assets/art/hero-origami-mars.webp">
   <link rel="preload" href="/assets/fonts/Vazirmatn-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-  <canvas id="stars" aria-hidden="true"></canvas>
   <div class="wrap">
     <header class="topbar">
-      <a class="brand-pill" href="./" aria-label="Mars Relay home">🦆 MARS RELAY · ITSATNORZ</a>
+      <a class="stamp-pill" href="./" aria-label="Ata home">Ata · itsatnorz 🦆</a>
       <div class="topbar-actions">
         <a class="nav-link" href="#projects" data-en="Projects" data-fa="پروژه‌ها">Projects</a>
+        <a class="nav-link" href="https://github.com/itsatnorz" rel="noopener noreferrer">GitHub ↗</a>
+        <span class="relay-pill"><span class="dot-live" aria-hidden="true"></span>MARS RELAY · SOL 402</span>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to night-book dark theme" aria-pressed="false">☾</button>
         <button class="lang-btn" id="langBtn" type="button">فارسی</button>
       </div>
     </header>
 
     <main>
-      <section class="panel hero riveted">
-        <div class="hero-split">
-          <div class="hero-copy">
-            <div class="hero-grid">
-              <img class="avatar" src="avatar.webp" alt="Duck astronaut standing on Mars" width="88" height="88">
-              <div>
-                <span class="hero-kicker" data-en="SHIPPING FROM MARS · DUCK APPROVED" data-fa="ارسال از ایستگاه مریخ · تأیید شده توسط اردک">SHIPPING FROM MARS · DUCK APPROVED</span>
-                <h1>Ata</h1>
-              </div>
-            </div>
-            <p class="lead"
-               data-en="I build small, honest desktop tools. Persian RTL is first-class, not an afterthought. Currently shipping from Mars. 🪐"
-               data-fa="ابزارهای دسکتاپ کوچک و روراست می‌سازم. فارسی و راست‌به‌چپ از اول جزء اصلی کار است، نه وصله آخر. فعلاً از مریخ منتشر می‌کنم. 🪐">I build small, honest desktop tools. Persian RTL is first-class, not an afterthought. Currently shipping from Mars. 🪐</p>
-            <div class="cta-row">
-              <a class="btn btn-primary" href="#projects" data-en="Download projects" data-fa="دانلود پروژه‌ها">Download projects</a>
-              <a class="btn btn-secondary" href="https://github.com/itsatnorz">GitHub ↗</a>
-            </div>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow" data-en="SHIPPING FROM MARS · REVIEWED BY A DUCK" data-fa="ارسال از ایستگاه مریخ · تأیید شده توسط اردک">SHIPPING FROM MARS · REVIEWED BY A DUCK</span>
+          <h1 class="hero-title">Ata</h1>
+          <p class="hero-sub" data-en="Small desktop tools, built honest." data-fa="ابزارهای دسکتاپ کوچک، ساخته‌شده با صداقت.">Small desktop tools, built honest.</p>
+          <p class="lead"
+             data-en="I build small, honest desktop tools. Persian RTL is first-class, not an afterthought. Currently shipping from Mars. 🪐"
+             data-fa="ابزارهای دسکتاپ کوچک و روراست می‌سازم. فارسی و راست‌به‌چپ از اول جزء اصلی کار است، نه وصله آخر. فعلاً از مریخ منتشر می‌کنم. 🪐">I build small, honest desktop tools. Persian RTL is first-class, not an afterthought. Currently shipping from Mars. 🪐</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projects" data-en="Explore Projects" data-fa="مشاهده و دانلود پروژه‌ها">Explore Projects</a>
+            <a class="btn btn-secondary" href="https://github.com/itsatnorz" rel="noopener noreferrer">GitHub ↗</a>
           </div>
+        </div>
 
-          <div class="orbit-stage" id="orbitStage" aria-label="Interactive Mars orbit display">
-            <div class="orbit-hud">
-              <span class="orbit-hud-left"><span class="dot-live" aria-hidden="true"></span>ORBITAL VIEW · SOL 402</span>
-              <span class="orbit-hud-right" id="orbitHint" data-en="Click duck or rocket" data-fa="کلیک: اردک یا موشک">Click duck or rocket</span>
-            </div>
-            <div class="orbit-tip" id="orbitTip" role="status" aria-live="polite"></div>
-            <svg class="orbit-svg" viewBox="0 0 320 226" fill="none" role="img" aria-label="Mars with orbiting astronaut duck and rocket">
-              <defs>
-                <radialGradient id="stageMarsGrad" cx="35%" cy="30%" r="70%">
-                  <stop offset="0%" stop-color="#ffaa66"/>
-                  <stop offset="44%" stop-color="#e35b2c"/>
-                  <stop offset="84%" stop-color="#982b14"/>
-                  <stop offset="100%" stop-color="#521409"/>
-                </radialGradient>
-                <radialGradient id="stageMarsHalo" cx="50%" cy="50%" r="50%">
-                  <stop offset="60%" stop-color="#ff8b3d" stop-opacity="0.28"/>
-                  <stop offset="100%" stop-color="#ff8b3d" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="stageRocketHull" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#ffffff"/>
-                  <stop offset="60%" stop-color="#dce4f2"/>
-                  <stop offset="100%" stop-color="#94a3bf"/>
-                </linearGradient>
-                <radialGradient id="stageGlass" cx="35%" cy="28%" r="65%">
-                  <stop offset="0%" stop-color="#d8f3ff" stop-opacity="0.52"/>
-                  <stop offset="60%" stop-color="#7cd4ff" stop-opacity="0.16"/>
-                  <stop offset="100%" stop-color="#38a6e8" stop-opacity="0.34"/>
-                </radialGradient>
-              </defs>
-
-              <!-- Tiny viewport stars -->
-              <circle cx="34" cy="30" r="1.1" fill="#dce6ff" opacity="0.65"/>
-              <circle cx="88" cy="18" r="1.0" fill="#ffb66b" opacity="0.6"/>
-              <circle cx="242" cy="24" r="1.3" fill="#dce6ff" opacity="0.72"/>
-              <circle cx="288" cy="48" r="1.0" fill="#ffb66b" opacity="0.55"/>
-              <circle cx="24" cy="188" r="1.2" fill="#dce6ff" opacity="0.5"/>
-              <circle cx="294" cy="182" r="1.1" fill="#dce6ff" opacity="0.6"/>
-              <circle cx="52" cy="112" r="0.9" fill="#ffb66b" opacity="0.45"/>
-              <circle cx="268" cy="118" r="0.9" fill="#dce6ff" opacity="0.48"/>
-
-              <!-- Dotted orbital ellipses -->
-              <ellipse cx="160" cy="136" rx="126" ry="44" transform="rotate(-10 160 136)" stroke="#7f93b8" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="3 5"/>
-              <ellipse cx="160" cy="136" rx="94" ry="30" transform="rotate(8 160 136)" stroke="#ff8b3d" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="3 4"/>
-
-              <!-- Back half placeholder; planet sits centered -->
-              <circle cx="160" cy="138" r="68" fill="url(#stageMarsHalo)"/>
-
-              <!-- Hidden Mars flag on north pole -->
-              <g class="stage-flag" id="orbitFlag" transform="translate(160, 92)">
-                <line x1="0" y1="6" x2="0" y2="-20" stroke="#f0f4ff" stroke-width="2" stroke-linecap="round"/>
-                <path d="M0 -19l15 4.6L0 -9.5z" fill="#ff8b3d" stroke="#ffd6ab" stroke-width="1" stroke-linejoin="round"/>
-                <circle cx="0" cy="-21" r="1.6" fill="#ffb66b"/>
-              </g>
-
-              <!-- Planet Mars -->
-              <circle cx="160" cy="138" r="46" fill="url(#stageMarsGrad)" stroke="#ff9f5e" stroke-opacity="0.52" stroke-width="1.2"/>
-              <path d="M122 128c18 8 44 9 76-4" stroke="#b53b1b" stroke-width="4" opacity="0.44" stroke-linecap="round"/>
-              <path d="M128 156c20 6 40 4 60-6" stroke="#7d2310" stroke-width="3.6" opacity="0.42" stroke-linecap="round"/>
-              <circle cx="142" cy="126" r="7.5" fill="#c74721" opacity="0.72"/>
-              <circle cx="143.5" cy="127" r="4.8" fill="#8f2912" opacity="0.52"/>
-              <circle cx="177" cy="152" r="6.2" fill="#a83416" opacity="0.64"/>
-              <circle cx="172" cy="118" r="3.6" fill="#ffc285" opacity="0.42"/>
-              <circle cx="136" cy="154" r="3.1" fill="#82220e" opacity="0.5"/>
-
-              <!-- Clickable Rocket -->
-              <g class="orbit-actor" id="orbitRocket" role="button" tabindex="0" aria-label="Rocket: click to land or launch">
-                <g class="orbit-rocket-flame">
-                  <path d="M-5 13c1 7 3.2 10.5 5 13 1.8-2.5 4-6 5-13z" fill="#ff6b1a"/>
-                  <path d="M-2.8 13c0.6 4.5 1.9 6.8 2.8 8.6 0.9-1.8 2.2-4.1 2.8-8.6z" fill="#ffd15c"/>
-                </g>
-                <path d="M-7 4l-6 7.5 2.4 2.5 5.6-3z" fill="#ff6e2a" stroke="#ffb66b" stroke-width="0.7"/>
-                <path d="M7 4l6 7.5-2.4 2.5-5.6-3z" fill="#ff6e2a" stroke="#ffb66b" stroke-width="0.7"/>
-                <path d="M0 -18c6 6.2 8 13.5 8 22v6.5c0 1.4-1 2.5-2.4 2.5H-5.6C-7 13-8 11.9-8 10.5V4C-8-4.5-6-11.8 0-18z" fill="url(#stageRocketHull)" stroke="#f0f4ff" stroke-width="0.9"/>
-                <path d="M0 -18c-3 3.2-5 6.4-6.2 10H6.2C5-11.6 3-14.8 0-18z" fill="#ff6a26"/>
-                <circle cx="0" cy="-2" r="3.9" fill="#3a4966" stroke="#cfd8ea" stroke-width="0.9"/>
-                <circle cx="0" cy="-2" r="2.7" fill="#4cc3ff"/>
-                <rect x="-4.5" y="11" width="9" height="2.8" rx="1" fill="#2d384f"/>
-              </g>
-
-              <!-- Clickable Astronaut Duck -->
-              <g class="orbit-actor" id="orbitDuck" role="button" tabindex="0" aria-label="Astronaut duck: click to plant flag and quack">
-                <line x1="0" y1="-21" x2="0" y2="-16" stroke="#ffb66b" stroke-width="1.5" stroke-linecap="round"/>
-                <circle cx="0" cy="-22" r="2" fill="#ff7b29"/>
-                <path d="M-6 14c-2.8 0-4.4 1.3-3.8 2.6 0.4 0.9 3 1 5 0.1L-3.5 14z" fill="#ff8b3d"/>
-                <path d="M6 14c2.8 0 4.4 1.3 3.8 2.6-0.4 0.9-3 1-5 0.1L3.5 14z" fill="#ff8b3d"/>
-                <g class="orbit-wing-l"><path d="M-9 2c-4.2 0.5-6.8 3.2-5.8 6 0.7 2.2 4.2 2.2 6.8 0.3" fill="#eef3fc" stroke="#b9c7df" stroke-width="1"/></g>
-                <g class="orbit-wing-r"><path d="M9 2c4.2 0.5 6.8 3.2 5.8 6-0.7 2.2-4.2 2.2-6.8 0.3" fill="#eef3fc" stroke="#b9c7df" stroke-width="1"/></g>
-                <ellipse cx="0" cy="6.5" rx="10.2" ry="8.8" fill="#f7f9ff" stroke="#c3d0e6" stroke-width="1.1"/>
-                <rect x="-4" y="4" width="8" height="5" rx="1.8" fill="#182235" stroke="#ff8b3d" stroke-width="0.9"/>
-                <circle cx="-1.6" cy="6.5" r="1" fill="#3bd18f"/>
-                <circle cx="0" cy="-7" r="7.8" fill="#ffffff" stroke="#d2dceb" stroke-width="1"/>
-                <circle cx="-2.8" cy="-8.5" r="1.4" fill="#141c2d"/>
-                <circle cx="2.8" cy="-8.5" r="1.4" fill="#141c2d"/>
-                <ellipse cx="0" cy="-4.8" rx="3.5" ry="2" fill="#ff8b3d"/>
-                <circle cx="0" cy="-7" r="11.2" fill="url(#stageGlass)" stroke="#9edbff" stroke-width="1.3"/>
-                <path d="M-7.5 -10.5a8.5 8.5 0 0 1 6.2-5.2" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
-                <rect x="-8.5" y="0" width="17" height="3.2" rx="1.6" fill="#ff8b3d" stroke="#ffd2a6" stroke-width="0.7"/>
-              </g>
-
-              <!-- Tiny dust puff group for landings -->
-              <g id="orbitPuff"></g>
-            </svg>
-          </div>
+        <div class="hero-art-wrap">
+          <button class="hero-art-btn" id="heroArtBtn" type="button" aria-label="Origami Mars and astronaut duck illustration — click for a quip">
+            <img class="hero-art-img" src="assets/art/hero-origami-mars.webp" alt="Origami Mars planet with waving astronaut duck and floating coffee cloud" width="960" height="971" loading="eager">
+          </button>
+          <div class="hero-quip" id="heroQuip" role="status" aria-live="polite"></div>
         </div>
       </section>
 
-      <section class="panel telemetry" aria-label="Relay status">
-        <span><span class="dot-live" aria-hidden="true"></span><span data-en="Mars relay online" data-fa="رله مریخ فعال">Mars relay online</span></span>
-        <span><span data-en="London" data-fa="لندن">London</span> <b id="londonClock">--:--</b></span>
+      <section class="telemetry" aria-label="Mars Relay status">
+        <span><span class="dot-live" aria-hidden="true"></span><span data-en="Mars Relay Active" data-fa="رله مریخ فعال">Mars Relay Active</span></span>
+        <span class="tel-sep" aria-hidden="true"></span>
         <span><span data-en="Tehran" data-fa="تهران">Tehran</span> <b id="tehranClock">--:--</b></span>
+        <span class="tel-sep" aria-hidden="true"></span>
+        <span><span data-en="London" data-fa="لندن">London</span> <b id="londonClock">--:--</b></span>
+        <span class="tel-sep" aria-hidden="true"></span>
         <span>SubHardener <b>v1.3.0</b></span>
+        <span class="tel-sep" aria-hidden="true"></span>
         <span>AQS <b>v1.0.0</b></span>
-        <span data-en="🦆 Duck Approved" data-fa="🦆 تأیید اردک">🦆 Duck Approved</span>
+        <span class="tel-sep" aria-hidden="true"></span>
+        <span data-en="Verified by Duck 🦆" data-fa="تأیید شده توسط اردک 🦆">Verified by Duck 🦆</span>
       </section>
 
-      <div class="section-head">
-        <h2 class="section-title"><span class="sec-num">01</span><span data-en="Skills" data-fa="مهارت‌ها">Skills</span></h2>
-      </div>
-      <div class="chips" role="list">
-        <span class="chip" role="listitem">C++20 / Win32</span>
-        <span class="chip" role="listitem">Rust / Tauri</span>
-        <span class="chip" role="listitem">Python</span>
-        <span class="chip" role="listitem">Persian RTL</span>
-        <span class="chip" role="listitem">Windows desktop</span>
-        <span class="chip" role="listitem">Offline-first</span>
-      </div>
-
       <div class="section-head" id="projects">
-        <h2 class="section-title"><span class="sec-num">02</span><span data-en="Projects" data-fa="پروژه‌ها">Projects</span></h2>
-        <span class="section-sub" data-en="Released desktop apps with checksums" data-fa="ابزارهای منتشرشده با بررسی SHA-256">Released desktop apps with checksums</span>
+        <h2 class="section-title"><span class="sec-num">01</span><span data-en="Projects" data-fa="پروژه‌ها">Projects</span></h2>
+        <span class="section-sub" data-en="Released desktop apps with SHA-256 checksums" data-fa="ابزارهای منتشرشده با بررسی SHA-256">Released desktop apps with SHA-256 checksums</span>
       </div>
 
-      <div class="projects-stack">
-        <!-- Project 1: SubHardener -->
-        <article class="panel project-card riveted">
-          <a class="project-media" href="SubHardener/" aria-label="SubHardener details page">
-            <img src="assets/subhardener-preview.webp" alt="SubHardener fullscreen Persian subtitle preview" width="1200" height="750" loading="eager">
-            <span class="media-cap" data-en="Real v1.3.0 capture" data-fa="اسکرین‌شات واقعی v1.3.0">Real v1.3.0 capture</span>
+      <div class="projects-grid">
+        <!-- Card 1: SubHardener -->
+        <article class="paper-card project-card sub">
+          <a class="art-frame" href="SubHardener/" aria-label="SubHardener project page">
+            <img src="assets/art/art-subhardener.webp" alt="Illustrated duck wearing blue headphones editing Persian subtitles" width="720" height="720" loading="eager">
           </a>
           <div class="project-body">
-            <div class="badge-row" style="margin-top:0">
-              <span class="badge badge-ver">v1.3.0</span>
-              <span class="badge">Windows + Ubuntu</span>
-              <span class="badge">GPL-3.0</span>
-              <span class="gh-live-group" data-gh-stats="itsatnorz/SubHardener" data-gh-compact="1" hidden></span>
+            <div class="project-head">
+              <h3 class="project-title"><a href="SubHardener/">SubHardener</a></h3>
+              <div class="badge-row">
+                <span class="badge badge-ver">v1.3.0</span>
+                <span class="gh-live-group" data-gh-stats="itsatnorz/SubHardener" hidden></span>
+              </div>
             </div>
-            <h3 class="project-title"><a href="SubHardener/">SubHardener 🦆</a></h3>
             <p class="project-desc"
                data-en="Burns Persian subtitles into video with proper connected letters, ZWNJ, and mixed Persian/English text. Runs completely offline with bundled FFmpeg and Vazirmatn on Windows."
                data-fa="زیرنویس فارسی را با حروف چسبان درست، نیم‌فاصله (ZWNJ) و متن مخلوط فارسی/انگلیسی روی ویدیو هاردساب می‌کند؛ کاملاً آفلاین، همراه با FFmpeg و فونت وزیرمتن داخلی در ویندوز.">Burns Persian subtitles into video with proper connected letters, ZWNJ, and mixed Persian/English text. Runs completely offline with bundled FFmpeg and Vazirmatn on Windows.</p>
             <div class="chips">
-              <span class="chip chip-sm">Eco Mode</span>
-              <span class="chip chip-sm">Duck Mode</span>
-              <span class="chip chip-sm">GPU / CPU</span>
-              <span class="chip chip-sm">ETA</span>
-              <span class="chip chip-sm">.deb / AppImage</span>
-              <span class="chip chip-sm">FFmpeg + Vazirmatn</span>
+              <span class="chip">Rust / Tauri</span>
+              <span class="chip">Windows + Ubuntu</span>
+              <span class="chip">Offline FFmpeg</span>
             </div>
             <div class="project-actions">
-              <a class="btn btn-primary" href="https://github.com/itsatnorz/SubHardener/releases/tag/v1.3.0" data-en="Download v1.3.0 ↗" data-fa="دانلود v1.3.0 ↗">Download v1.3.0 ↗</a>
-              <a class="btn btn-secondary" href="SubHardener/" data-en="Project page →" data-fa="صفحه پروژه ←">Project page →</a>
-              <a class="btn btn-ghost" href="https://github.com/itsatnorz/SubHardener">GitHub ↗</a>
+              <a class="btn btn-primary" href="SubHardener/" data-en="Open page →" data-fa="صفحه پروژه ←">Open page →</a>
+              <a class="btn btn-secondary" href="https://github.com/itsatnorz/SubHardener/releases/download/v1.3.0/SubHardener_1.3.0_x64-setup-lite.exe" rel="noopener noreferrer" data-en="Download ↓" data-fa="دانلود ↓">Download ↓</a>
+              <a class="btn btn-ghost" href="https://github.com/itsatnorz/SubHardener" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
         </article>
 
-        <!-- Project 2: Antigravity Quick Switcher -->
-        <article class="panel project-card alt riveted">
-          <a class="project-media" href="antigravity-quick-switcher/" aria-label="Antigravity Quick Switcher details page">
-            <img src="assets/aqs-analytics.webp" alt="Antigravity Quick Switcher v1.0.0 live quota analytics screenshot" width="820" height="740" loading="lazy">
-            <span class="media-cap" data-en="Real v1.0.0 capture" data-fa="اسکرین‌شات واقعی v1.0.0">Real v1.0.0 capture</span>
+        <!-- Card 2: Antigravity Quick Switcher -->
+        <article class="paper-card project-card aqs">
+          <a class="art-frame sky" href="antigravity-quick-switcher/" aria-label="Antigravity Quick Switcher project page">
+            <img src="assets/art/art-aqs.webp" alt="Illustrated astronaut duck switching between glowing account windows" width="720" height="720" loading="eager">
           </a>
           <div class="project-body">
-            <div class="badge-row" style="margin-top:0">
-              <span class="badge badge-ver">v1.0.0</span>
-              <span class="badge">Windows 11 x64</span>
-              <span class="badge">MIT</span>
-              <span class="gh-live-group" data-gh-stats="itsatnorz/antigravity-quick-switcher" data-gh-compact="1" hidden></span>
+            <div class="project-head">
+              <h3 class="project-title"><a href="antigravity-quick-switcher/">Antigravity Quick Switcher</a></h3>
+              <div class="badge-row">
+                <span class="badge badge-ver">v1.0.0</span>
+                <span class="gh-live-group" data-gh-stats="itsatnorz/antigravity-quick-switcher" hidden></span>
+              </div>
             </div>
-            <h3 class="project-title"><a href="antigravity-quick-switcher/">Antigravity Quick Switcher</a></h3>
             <p class="project-desc"
-               data-en="One-click account switching and quota monitoring for Google Antigravity IDE. Native C++20/Win32, offline and local-first, with Smart Handoff, an IDE companion extension, and Persian RTL. Honest about the session files it swaps — no token parsing, nothing leaves your machine."
-               data-fa="سوییچ یک‌کلیکی اکانت و پایش سهمیه برای Google&nbsp;Antigravity&nbsp;IDE؛ بومی C++20/Win32، کاملاً آفلاین و محلی‌محور، با Smart&nbsp;Handoff، افزونه همراه IDE و رابط فارسی راست‌به‌چپ. صادق درباره فایل‌های نشستی که جابه‌جا می‌کند — بدون دستکاری توکن، هیچ داده‌ای از دستگاه خارج نمی‌شود.">One-click account switching and quota monitoring for Google Antigravity IDE. Native C++20/Win32, offline and local-first, with Smart Handoff, an IDE companion extension, and Persian RTL. Honest about the session files it swaps — no token parsing, nothing leaves your machine.</p>
+               data-en="One-click account switching and quota monitoring for Google Antigravity IDE. Native C++20/Win32, offline and local-first, with Smart Handoff, an IDE companion extension, and Persian RTL."
+               data-fa="سوییچ یک‌کلیکی اکانت و پایش سهمیه برای Google&nbsp;Antigravity&nbsp;IDE؛ بومی C++20/Win32، کاملاً آفلاین و محلی‌محور، با Smart&nbsp;Handoff، افزونه همراه IDE و رابط فارسی راست‌به‌چپ.">One-click account switching and quota monitoring for Google Antigravity IDE. Native C++20/Win32, offline and local-first, with Smart Handoff, an IDE companion extension, and Persian RTL.</p>
             <div class="chips">
-              <span class="chip chip-sm">One-click switch</span>
-              <span class="chip chip-sm">Quota monitor</span>
-              <span class="chip chip-sm">Smart Handoff</span>
-              <span class="chip chip-sm">Offline</span>
-              <span class="chip chip-sm">Persian RTL</span>
+              <span class="chip">C++20 / Win32</span>
+              <span class="chip">Windows 10/11</span>
+              <span class="chip">Offline-first</span>
             </div>
             <div class="project-actions">
-              <a class="btn btn-primary" href="https://github.com/itsatnorz/antigravity-quick-switcher/releases/tag/v1.0.0" data-en="Download v1.0.0 ↗" data-fa="دانلود v1.0.0 ↗">Download v1.0.0 ↗</a>
-              <a class="btn btn-secondary" href="antigravity-quick-switcher/" data-en="Project page →" data-fa="صفحه پروژه ←">Project page →</a>
-              <a class="btn btn-ghost" href="https://github.com/itsatnorz/antigravity-quick-switcher">GitHub ↗</a>
+              <a class="btn btn-cobalt" href="antigravity-quick-switcher/" data-en="Open page →" data-fa="صفحه پروژه ←">Open page →</a>
+              <a class="btn btn-secondary" href="https://github.com/itsatnorz/antigravity-quick-switcher/releases/download/v1.0.0/AntigravityQuickSwitcher-1.0.0-Setup.exe" rel="noopener noreferrer" data-en="Download ↓" data-fa="دانلود ↓">Download ↓</a>
+              <a class="btn btn-ghost" href="https://github.com/itsatnorz/antigravity-quick-switcher" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
         </article>
       </div>
 
       <div class="section-head">
-        <h2 class="section-title"><span class="sec-num">03</span><span data-en="Live subtitle demo" data-fa="دموی زنده زیرنویس">Live subtitle demo</span></h2>
+        <h2 class="section-title"><span class="sec-num mars">02</span><span data-en="Live subtitle demo" data-fa="دموی زنده زیرنویس">Live subtitle demo</span></h2>
         <span class="section-sub" data-en="Why SubHardener exists" data-fa="چرا SubHardener ساخته شد">Why SubHardener exists</span>
       </div>
-      <section class="panel demo-box">
+      <section class="demo-box">
         <div class="demo-player">
           <div class="demo-bar">
             <span id="demoFile">episode-01.srt</span>
@@ -275,18 +162,44 @@
       </section>
 
       <div class="section-head">
-        <h2 class="section-title"><span class="sec-num">04</span><span data-en="How I work" data-fa="روش کارم">How I work</span></h2>
+        <h2 class="section-title"><span class="sec-num">03</span><span data-en="How I work" data-fa="روش کارم">How I work</span></h2>
+        <span class="section-sub" data-en="Read the code before believing the README" data-fa="قبل از باور کردن README، خود کد را بخوان">Read the code before believing the README</span>
       </div>
-      <section class="panel ethos">
-        <p data-en="Small first. Honest by default. No telemetry, no fake stats, no bloat. Read the code before believing the README."
-           data-fa="اول کوچک، و به‌صورت پیش‌فرض صادق. بدون تله‌متری، بدون آمار ساختگی و بدون اضافات. قبل از باور کردن README، خود کد را بخوان.">Small first. Honest by default. No telemetry, no fake stats, no bloat. Read the code before believing the README.</p>
-      </section>
+      <div class="ethos-grid">
+        <article class="index-card">
+          <span class="index-num">01</span>
+          <h3 data-en="Small first" data-fa="اول کوچک و دقیق">Small first</h3>
+          <p data-en="Native desktop apps that do one job cleanly without Electron bloat, accounts, or background services you never asked for."
+             data-fa="ابزارهای دسکتاپ بومی که یک کار را تمیز انجام می‌دهند؛ بدون سنگینی اضافی، بدون نیاز به ساخت اکانت و بدون سرویس پس‌زمینه ناخواسته.">Native desktop apps that do one job cleanly without Electron bloat, accounts, or background services you never asked for.</p>
+        </article>
+        <article class="index-card">
+          <span class="index-num">02</span>
+          <h3 data-en="Honest by default" data-fa="صادق به‌صورت پیش‌فرض">Honest by default</h3>
+          <p data-en="Zero telemetry, zero fake metrics. Every release ships SHA-256 checksums and documents the exact files it touches."
+             data-fa="بدون تله‌متری و بدون آمار ساختگی. هر ریلیز همراه با چک‌سام SHA-256 و توضیح دقیق فایل‌هایی که لمس می‌کند منتشر می‌شود.">Zero telemetry, zero fake metrics. Every release ships SHA-256 checksums and documents the exact files it touches.</p>
+        </article>
+        <article class="index-card">
+          <span class="index-num">03</span>
+          <h3 data-en="Persian RTL native" data-fa="فارسی راست‌به‌چپ از پایه">Persian RTL native</h3>
+          <p data-en="Right-to-left layout, Vazirmatn typography, ZWNJ, and mixed Persian/English strings are built in from day one."
+             data-fa="چیدمان راست‌به‌چپ، تایپوگرافی وزیرمتن، نیم‌فاصله و متن‌های ترکیبی فارسی/انگلیسی از روز اول بخشی از طراحی هستند.">Right-to-left layout, Vazirmatn typography, ZWNJ, and mixed Persian/English strings are built in from day one.</p>
+        </article>
+      </div>
+
+      <div class="skills-row" role="list" aria-label="Skills">
+        <span class="skill-pill" role="listitem">C++20 / Win32</span>
+        <span class="skill-pill" role="listitem">Rust / Tauri</span>
+        <span class="skill-pill" role="listitem">Python</span>
+        <span class="skill-pill" role="listitem">Persian RTL</span>
+        <span class="skill-pill" role="listitem">Windows desktop</span>
+        <span class="skill-pill" role="listitem">Offline-first</span>
+      </div>
     </main>
 
     <footer>
       <span>Ata · Mars · 🦆🪐</span>
       <div class="footer-links">
-        <a href="https://github.com/itsatnorz">GitHub ↗</a>
+        <a href="https://github.com/itsatnorz" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://itsatnorz.github.io/">itsatnorz.github.io</a>
       </div>
     </footer>
