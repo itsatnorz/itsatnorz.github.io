@@ -42,6 +42,8 @@
   --sans: Inter, "Segoe UI", system-ui, -apple-system, "Vazirmatn", sans-serif;
   --sans-fa: "Vazirmatn", "Segoe UI", Tahoma, system-ui, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", "Vazirmatn", monospace;
+  --cursor-duck: url('/cursors/astronaut-duck-cursor-light-48.png') 5 8, url('/cursors/astronaut-duck-cursor-light-32.png') 3 5, auto;
+  --cursor-duck-open: url('/cursors/astronaut-duck-cursor-light-open-48.png') 5 8, url('/cursors/astronaut-duck-cursor-light-open-32.png') 3 5, auto;
 }
 
 /* Optional Night-Book dark theme (strictly opt-in; default is Warm Cream Paper) */
@@ -67,6 +69,8 @@
   --danger: #FF8F8F;
   --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.34);
   --shadow-lift: 0 16px 36px rgba(0, 0, 0, 0.48);
+  --cursor-duck: url('/cursors/astronaut-duck-cursor-dark-48.png') 5 8, url('/cursors/astronaut-duck-cursor-dark-32.png') 3 5, auto;
+  --cursor-duck-open: url('/cursors/astronaut-duck-cursor-dark-open-48.png') 5 8, url('/cursors/astronaut-duck-cursor-dark-open-32.png') 3 5, auto;
 }
 
 *, *::before, *::after {
@@ -309,7 +313,6 @@ code {
   background: var(--surface-card);
   color: var(--ink);
   font-size: 16px;
-  cursor: pointer;
   transition: border-color 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
 }
 
@@ -331,7 +334,6 @@ code {
   font-family: "Vazirmatn", var(--sans);
   font-size: 13.5px;
   font-weight: 700;
-  cursor: pointer;
   box-shadow: 2px 2px 0 rgba(233, 93, 44, 0.25);
   transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
 }
@@ -432,7 +434,6 @@ code {
   font-size: 14.5px;
   font-weight: 700;
   line-height: 1.2;
-  cursor: pointer;
   white-space: nowrap;
   transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
@@ -503,7 +504,6 @@ code {
   border: 0;
   background: transparent;
   box-shadow: none;
-  cursor: pointer;
   display: block;
   width: 100%;
   max-width: 440px;
@@ -1059,7 +1059,6 @@ code {
   font-family: "Vazirmatn", var(--sans);
   font-size: 13px;
   font-weight: 700;
-  cursor: pointer;
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
@@ -1250,7 +1249,6 @@ code {
   border-radius: 10px;
   overflow: hidden;
   background: #141824;
-  cursor: zoom-in;
 }
 
 .shot img {
@@ -1386,7 +1384,6 @@ code {
   font-family: "Vazirmatn", var(--mono);
   font-size: 12px;
   font-weight: 700;
-  cursor: pointer;
   transition: background-color 0.16s ease, transform 0.14s ease;
 }
 
@@ -1589,7 +1586,6 @@ footer {
   background: #1C212E;
   color: #F6F2E9;
   font-size: 18px;
-  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1732,7 +1728,6 @@ footer {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
   box-shadow: 3px 3px 0 rgba(233, 93, 44, 0.25);
   opacity: 0;
   transform: translateY(10px);
@@ -1811,6 +1806,27 @@ footer {
   margin-top: 24px;
 }
 
+/* Duck-themed text selection */
+::selection {
+  background: #FFB04A;
+  color: #181A1F;
+}
+
+::-moz-selection {
+  background: #FFB04A;
+  color: #181A1F;
+}
+
+[data-theme="night"] ::selection {
+  background: #FF8252;
+  color: #11151E;
+}
+
+[data-theme="night"] ::-moz-selection {
+  background: #FF8252;
+  color: #11151E;
+}
+
 /* Astronaut Duck Custom Cursors & Soft Cursor Glow (desktop pointer only) */
 .cursor-glow {
   position: fixed;
@@ -1821,7 +1837,7 @@ footer {
   margin: -90px 0 0 -90px;
   border-radius: 50%;
   pointer-events: none;
-  z-index: 998;
+  z-index: 9999;
   opacity: 0;
   background: radial-gradient(circle, rgba(34, 70, 184, 0.11) 0%, rgba(233, 93, 44, 0.05) 45%, transparent 72%);
   will-change: transform, opacity;
@@ -1833,35 +1849,26 @@ footer {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  [data-theme="night"] body {
-    cursor: url('/cursors/astronaut-duck-cursor-dark-48.png') 5 8, url('/cursors/astronaut-duck-cursor-dark-32.png') 3 5, auto;
+  html,
+  body,
+  body *,
+  body *::before,
+  body *::after,
+  body *:hover,
+  body *:focus,
+  body *:focus-visible {
+    cursor: var(--cursor-duck) !important;
   }
 
-  :root:not([data-theme="night"]) body {
-    cursor: url('/cursors/astronaut-duck-cursor-light-48.png') 5 8, url('/cursors/astronaut-duck-cursor-light-32.png') 3 5, auto;
-  }
-
-  a,
-  button,
-  [role="button"],
-  summary,
-  label[for] {
-    cursor: pointer;
-  }
-
-  input,
-  textarea,
-  [contenteditable="true"],
-  p,
-  li,
-  h1,
-  h2,
-  h3,
-  h4,
-  figcaption,
-  code,
-  pre {
-    cursor: text;
+  html:active,
+  html:active *,
+  body:active,
+  body:active *,
+  html.is-duck-active,
+  html.is-duck-active *,
+  html.is-duck-active *::before,
+  html.is-duck-active *::after {
+    cursor: var(--cursor-duck-open) !important;
   }
 }
 
