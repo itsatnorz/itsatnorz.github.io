@@ -128,6 +128,39 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
+/* Accessible Skip Link (hidden until keyboard focus) */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  inset-inline-start: 16px;
+  z-index: 1100;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #2246B8;
+  color: #FFFFFF;
+  font-family: "Vazirmatn", var(--sans);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 rgba(233, 93, 44, 0.35);
+  transition: top 0.14s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 16px;
+  color: #FFFFFF;
+  outline: 2.5px solid #E95D2C;
+  outline-offset: 2px;
+}
+
+/* CSS Containment for faster initial paint on below-the-fold sections */
+.gallery-sec,
+.demo-sec,
+.how-sec {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
+}
+
 img {
   max-width: 100%;
   height: auto;

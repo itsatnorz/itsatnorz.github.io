@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
+  <a class="skip-link" href="#main" data-en="Skip to content" data-fa="رفتن به محتوای اصلی">Skip to content</a>
   <div class="wrap">
     <header class="topbar">
       <a class="stamp-pill" href="/" aria-label="Ata home">Ata · itsatnorz 🦆</a>
@@ -25,11 +26,11 @@
       </div>
     </header>
 
-    <main>
+    <main id="main">
       <section class="notfound-wrap">
         <div class="notfound-art">
-          <img class="hero-art-img art-light" src="/assets/art/hero-origami-mars.webp" alt="Origami Mars planet with waving astronaut duck and floating coffee cloud" width="960" height="971" loading="eager">
-          <img class="hero-art-img art-dark" src="/assets/art/hero-origami-mars-dark.webp" alt="Origami Mars planet with waving astronaut duck and floating coffee cloud" width="960" height="971" loading="eager">
+          <img class="hero-art-img art-light" src="/assets/art/hero-origami-mars.webp" alt="Origami Mars planet with waving astronaut duck and floating coffee cloud" width="960" height="971" loading="eager" fetchpriority="high" decoding="async">
+          <img class="hero-art-img art-dark" src="/assets/art/hero-origami-mars-dark.webp" alt="Origami Mars planet with waving astronaut duck and floating coffee cloud" width="960" height="971" loading="lazy" decoding="async">
         </div>
         <h1 class="notfound-code">404</h1>
         <p class="notfound-lead"
@@ -51,6 +52,6 @@
       </div>
     </footer>
   </div>
-  <script src="/assets/site.js"></script>
+  <script src="/assets/site.js" defer></script>
 </body>
 </html>
